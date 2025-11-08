@@ -1,0 +1,57 @@
+// Angular import
+import { Component, OnInit, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterModule } from '@angular/router';
+import { RegistrationModel } from '../../../../model-view/registeration-model';
+import { RegisterService } from '../../../../service/register-service';
+import { HttpClientModule } from '@angular/common/http';
+
+@Component({
+  selector: 'app-auth-register',
+  imports: [RouterModule, FormsModule, HttpClientModule],
+  templateUrl: './auth-register.component.html',
+  styleUrl: './auth-register.component.scss',
+  providers:[RegisterService]
+})
+export class AuthRegisterComponent implements OnInit {
+  private registerService = inject(RegisterService); 
+  private router = inject(Router);
+
+  constructor() { }
+
+  ngOnInit() {
+    console.log('✅ Login تم تحميله!');
+      //The component has finished loading(like calling APIs or setting data)
+  }
+
+  input: RegistrationModel = new RegistrationModel();// object 
+
+  creatAccount() {
+    this.registerService.register(this.input).subscribe({
+      next: (res) => {
+        console.log('✅ Registration successful', res);
+
+        // 🔹 إعادة توجيه المستخدم إلى صفحة login
+        this.router.navigate(['/login']);
+      },
+      error: (err) => console.error('❌ Registration failed', err)
+    });
+  }//subscribe:Watch(track it) this action and tell me when it finishes —
+  //whether it succeeded or failed
+
+  // public method
+  SignUpOptions = [
+    {
+      image: 'assets/images/authentication/google.svg',
+      name: 'Google'
+    },
+    {
+      image: 'assets/images/authentication/twitter.svg',
+      name: 'Twitter'
+    },
+    {
+      image: 'assets/images/authentication/facebook.svg',
+      name: 'Facebook'
+    }
+  ];
+}

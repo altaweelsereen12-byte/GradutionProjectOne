@@ -32,7 +32,45 @@ Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "mantis-free-angular-admin-t
 		Release.AspNetCompiler.FixedNames = "false"
 		Release.AspNetCompiler.Debug = "False"
 		VWDPort = "51034"
+	EndProjectSection
+	ProjectSection(WebsiteProperties) = preProject
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.8"
+		Debug.AspNetCompiler.VirtualPath = "/localhost_51034"
+		Debug.AspNetCompiler.PhysicalPath = "..\..\..\Downloads\mantis-free-angular-admin-template-master\mantis-free-angular-admin-template-master\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_51034\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/localhost_51034"
+		Release.AspNetCompiler.PhysicalPath = "..\..\..\Downloads\mantis-free-angular-admin-template-master\mantis-free-angular-admin-template-master\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_51034\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "51034"
 		SlnRelativePath = "..\..\..\Downloads\mantis-free-angular-admin-template-master\mantis-free-angular-admin-template-master\"
+	EndProjectSection
+EndProject
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "mantis-free-angular-admin-template-master(1)", "mantis-free-angular-admin-template-master\", "{A9C75F86-28DC-15EC-B06C-E29BE3D02AA9}"
+	ProjectSection(WebsiteProperties) = preProject
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.8"
+		Debug.AspNetCompiler.VirtualPath = "/localhost_53101"
+		Debug.AspNetCompiler.PhysicalPath = "mantis-free-angular-admin-template-master\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_53101\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/localhost_53101"
+		Release.AspNetCompiler.PhysicalPath = "mantis-free-angular-admin-template-master\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_53101\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "53101"
 	EndProjectSection
 EndProject
 Global
@@ -61,6 +99,10 @@ Global
 		{6FCF889D-B867-DDB0-55ED-41025ED152A2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6FCF889D-B867-DDB0-55ED-41025ED152A2}.Release|Any CPU.ActiveCfg = Debug|Any CPU
 		{6FCF889D-B867-DDB0-55ED-41025ED152A2}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{A9C75F86-28DC-15EC-B06C-E29BE3D02AA9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A9C75F86-28DC-15EC-B06C-E29BE3D02AA9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A9C75F86-28DC-15EC-B06C-E29BE3D02AA9}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{A9C75F86-28DC-15EC-B06C-E29BE3D02AA9}.Release|Any CPU.Build.0 = Debug|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
