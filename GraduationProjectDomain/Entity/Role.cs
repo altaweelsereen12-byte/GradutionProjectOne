@@ -1,0 +1,23 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace GraduationProjectDomain.Entity
+{
+  
+        public class Role
+        {
+            public int Id { get; set; }
+
+            public string Name { get; set; } = null!;
+
+            public string? Description { get; set; }
+
+            // 🔗 Navigation property (one Role → many AdminUsers)
+            public ICollection<Admin> Admins { get; set; } 
+        }
+    
+
+}

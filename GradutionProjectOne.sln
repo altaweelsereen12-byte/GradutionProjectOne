@@ -1,0 +1,71 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36616.10
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ControlPanleAPI", "ControlPanleAPI\ControlPanleAPI.csproj", "{12556346-C1B6-45C4-885B-9CC0AAA9C6CE}"
+	ProjectSection(ProjectDependencies) = postProject
+		{AFF18429-E4D4-40A9-B8B9-954FAE641DEC} = {AFF18429-E4D4-40A9-B8B9-954FAE641DEC}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GraduationProjectDomain", "GraduationProjectDomain\GraduationProjectDomain.csproj", "{AFF18429-E4D4-40A9-B8B9-954FAE641DEC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GraduationProjectInfastructure", "GraduationProjectInfastructure\GraduationProjectInfastructure.csproj", "{A4F20CA8-81D4-48D9-96F4-0D65289E488C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GraduationProjectService", "GraduationProjectService\GraduationProjectService.csproj", "{BAD0A9F0-F05C-463E-A8AB-6E3FDD7B8DA3}"
+EndProject
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "mantis-free-angular-admin-template-master", "..\..\..\Downloads\mantis-free-angular-admin-template-master\mantis-free-angular-admin-template-master\", "{6FCF889D-B867-DDB0-55ED-41025ED152A2}"
+	ProjectSection(WebsiteProperties) = preProject
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.8"
+		Debug.AspNetCompiler.VirtualPath = "/localhost_51034"
+		Debug.AspNetCompiler.PhysicalPath = "..\..\..\Downloads\mantis-free-angular-admin-template-master\mantis-free-angular-admin-template-master\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_51034\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/localhost_51034"
+		Release.AspNetCompiler.PhysicalPath = "..\..\..\Downloads\mantis-free-angular-admin-template-master\mantis-free-angular-admin-template-master\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_51034\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "51034"
+		SlnRelativePath = "..\..\..\Downloads\mantis-free-angular-admin-template-master\mantis-free-angular-admin-template-master\"
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{12556346-C1B6-45C4-885B-9CC0AAA9C6CE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{12556346-C1B6-45C4-885B-9CC0AAA9C6CE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{12556346-C1B6-45C4-885B-9CC0AAA9C6CE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{12556346-C1B6-45C4-885B-9CC0AAA9C6CE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AFF18429-E4D4-40A9-B8B9-954FAE641DEC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AFF18429-E4D4-40A9-B8B9-954FAE641DEC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AFF18429-E4D4-40A9-B8B9-954FAE641DEC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AFF18429-E4D4-40A9-B8B9-954FAE641DEC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A4F20CA8-81D4-48D9-96F4-0D65289E488C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A4F20CA8-81D4-48D9-96F4-0D65289E488C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A4F20CA8-81D4-48D9-96F4-0D65289E488C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A4F20CA8-81D4-48D9-96F4-0D65289E488C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BAD0A9F0-F05C-463E-A8AB-6E3FDD7B8DA3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BAD0A9F0-F05C-463E-A8AB-6E3FDD7B8DA3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BAD0A9F0-F05C-463E-A8AB-6E3FDD7B8DA3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BAD0A9F0-F05C-463E-A8AB-6E3FDD7B8DA3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6FCF889D-B867-DDB0-55ED-41025ED152A2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6FCF889D-B867-DDB0-55ED-41025ED152A2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6FCF889D-B867-DDB0-55ED-41025ED152A2}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{6FCF889D-B867-DDB0-55ED-41025ED152A2}.Release|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {22EED7B6-6740-4F3E-8148-3590E73A177F}
+	EndGlobalSection
+EndGlobal
