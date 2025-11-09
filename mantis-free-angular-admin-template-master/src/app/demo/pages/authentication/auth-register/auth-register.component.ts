@@ -27,6 +27,12 @@ export class AuthRegisterComponent implements OnInit {
   input: RegistrationModel = new RegistrationModel();// object 
 
   creatAccount() {
+    //بتشيكي اذا كان الكونفيرم باسورد == بساسورد
+    if (this.input.passwordHash != this.input.confirmPassword) {
+      //add notification
+      return;
+
+    }
     this.registerService.register(this.input).subscribe({
       next: (res) => {
         console.log('✅ Registration successful', res);

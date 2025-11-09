@@ -44,7 +44,9 @@ export class AuthLoginComponent {
   }
 
 
-
+  forgotpassword() {
+    this.router.navigate(['/forgot-password']);
+  }
 
 
 

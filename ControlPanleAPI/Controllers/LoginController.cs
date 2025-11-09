@@ -32,5 +32,23 @@ namespace ControlPanleAPI.Controllers
          return true;
         }
 
+
+
+
+
+        [HttpPost]
+        [Route("SendVerificationCode")]
+        public async Task<ActionResult<(bool Success, string Message)>> SendVerificationCode([FromBody] ChangepasswordDto dto)
+        { return await _authService.SendVerificationCode(dto);
+            
+           
+        }
+        [HttpPost]
+        [Route("changePassword")]
+        public async Task<ActionResult<(bool Success, string Message)>> changePassword([FromBody] ChangepasswordDto dto)
+        { return await _authService.changePassword(dto);
+            
+           
+        }
     }
 }

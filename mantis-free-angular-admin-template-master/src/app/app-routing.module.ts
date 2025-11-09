@@ -35,7 +35,12 @@ const routes: Routes = [
         path: 'register',
         loadComponent: () =>
           import('./demo/pages/authentication/auth-register/auth-register.component').then((c) => c.AuthRegisterComponent)
-      }
+      },
+      {
+        path: 'forgotpassword',
+        loadComponent: () => import('./demo/pages/authentication/forgot-password.component/forgot-password.component').then((c) => c.ForgotPasswordComponent)
+      },
+    
     ]
   }
   

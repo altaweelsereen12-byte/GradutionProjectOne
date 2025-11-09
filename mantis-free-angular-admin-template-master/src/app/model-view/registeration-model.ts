@@ -7,4 +7,5 @@ export class RegistrationModel {
   firstName: string;
   lastName: string;
   address: string;
+  confirmPassword: string;
 }

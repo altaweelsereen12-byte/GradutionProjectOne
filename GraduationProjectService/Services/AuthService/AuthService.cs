@@ -10,6 +10,8 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.IdentityModel.Tokens.Jwt;
 using System.Linq;
+using System.Net;
+using System.Net.Mail;
 using System.Runtime.InteropServices;
 using System.Security.Claims;
 using System.Security.Cryptography;
@@ -21,7 +23,7 @@ namespace GraduationProjectService.Services.AuthService
     public class AuthService : IAuthService
     {
         private readonly IRepository<Admin> _adminRepository;
-        private readonly IConfiguration  _configuration;
+        private readonly IConfiguration _configuration;
 
         public AuthService(IRepository<Admin> adminRepository)
         {
@@ -39,7 +41,7 @@ namespace GraduationProjectService.Services.AuthService
 
             if (string.IsNullOrWhiteSpace(dto.Email))
                 return (false, "Please fill Email.");
-
+            // ضيفي هون تحقق من الباسورد باتترن 
             if (string.IsNullOrWhiteSpace(dto.PasswordHash))
                 return (false, "Please fill Password.");
 
@@ -68,7 +70,7 @@ namespace GraduationProjectService.Services.AuthService
                 CreatedBy = dto.IsUserRegister ? "BY_USER" : "BY_SuperAdmin",
                 RoleId = dto.IsUserRegister ? (int)RoleEnum.ProductOwner : (int)RoleEnum.SuperAdmin,
                 IsActive = true,
-                CreatedDate=DateTime.Now
+                CreatedDate = DateTime.Now
 
             };
 
@@ -133,7 +135,96 @@ namespace GraduationProjectService.Services.AuthService
             return new JwtSecurityTokenHandler().WriteToken(token);
         }
 
-       
+        // add forget password 
+        public async Task<(bool Success, string Message)> SendVerificationCode(ChangepasswordDto dto)
+        {
+            if (dto == null)
+                return (false, "please fill all information");
+            if (dto.Email == null)
+                return (false, "please fill all information");
+            var admain = _adminRepository.Query().FirstOrDefault(a => a.Email != null && a.Email.Trim().Equals(dto.Email.Trim()));
+            if (admain == null)
+                return (false, "email is not exist");
+
+            try
+            {
+                string fromEmail = "saltaweel85@gmail.com";
+                string appPassword = "ssalbfptsdcuophv"; // Use Gmail App Password if 2FA is on
+                Random rnd = new Random();
+                int code = rnd.Next(10000, 100000); // 5 أرقام دائمًا
+
+
+                var verificationCode = code.ToString();
+                admain.VerificationCode = verificationCode;
+                _adminRepository.Update(admain);
+                await _adminRepository.SaveAsync();
+
+
+                MailMessage mail = new MailMessage();
+                mail.From = new MailAddress(fromEmail);
+                mail.To.Add(dto.Email);
+                mail.Subject = "Email Verification";
+                mail.Body = $"Your verification code is: {verificationCode}";
+
+                SmtpClient smtp = new SmtpClient("smtp.gmail.com", 587);
+                smtp.Credentials = new NetworkCredential(fromEmail, appPassword);
+                smtp.EnableSsl = true;
+
+                smtp.Send(mail);
+                Console.WriteLine("Verification email sent successfully!");
+                return (true, "Success");
+
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error sending email: " + ex.Message);
+                return (false, ex.Message);
+
+            }
+        }
+
+
+
+
+        public async Task<(bool Success, string Message)> changePassword(ChangepasswordDto dto)
+        {
+            if (dto == null)
+                return (false, "please fill all information");
+            if(dto.Email == null)
+                return (false, "please fill your email");
+            if(dto.NewPassword == null)
+                return (false, "please fill all information");
+            if(dto.ConfirmPassword == null)
+                return (false, "please fill all information");
+            if(dto.Code==null)
+                return (false, "please fill all information");
+
+            var admain = _adminRepository.Query().FirstOrDefault(e => e.Email.Trim().Equals(dto.Email.Trim()));
+
+            if(admain == null)
+                return (false, "email is not exist");
+            if(admain.VerificationCode==null)
+                return (false, " not receive VerificationCode ");
+            if (! admain.VerificationCode.Equals(dto.Code.Trim()))
+                return (false, " wrong VerificationCode ");
+
+
+            if (dto.NewPassword.Trim() != dto.ConfirmPassword.Trim())
+                return (false, "NewPassword not match with ConfirmPassword");
+            admain.PasswordHash = HashPassword (dto.NewPassword);
+
+            _adminRepository.Update(admain);
+            await _adminRepository.SaveAsync();
+
+
+            return (true, "Success");
+
+
+
+
+
+
+        }
     }
 }
 

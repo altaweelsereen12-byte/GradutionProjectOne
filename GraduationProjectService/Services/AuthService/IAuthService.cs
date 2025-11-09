@@ -10,5 +10,7 @@ namespace GraduationProjectService.Services.AuthService
     public interface IAuthService
     {
         Task<(bool Success, string Message)> Register(AdminDto dto);
+        Task<(bool Success, string Message)> SendVerificationCode(ChangepasswordDto dto);
+        Task<(bool Success, string Message)> changePassword(ChangepasswordDto dto);
     }
 }
