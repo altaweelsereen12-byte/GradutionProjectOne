@@ -1,9 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { Injectable,inject  } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { loginModel } from '../model-view/login-model'
+import { UserToken, loginModel } from '../model-view/login-model'
 import { Observable } from 'rxjs';
 import { changepasswordModel } from '../model-view/change_password_model';
+import jwtDecode from 'jwt-decode';
 
 
 @Injectable({
@@ -12,10 +13,11 @@ import { changepasswordModel } from '../model-view/change_password_model';
 export class LoginService {
 
   private http = inject(HttpClient);
+  private tokenKey = 'jwtToken'; // مفتاح تخزين التوكن
 
   private loginUrl = 'https://localhost:44343/api/login/login'
-  login(loginInput: loginModel): Observable<boolean> {
-    return this.http.post<boolean>(this.loginUrl, loginInput);
+  login(loginInput: loginModel): Observable<any> {
+    return this.http.post<any>(this.loginUrl, loginInput);
 
   }
 
@@ -37,6 +39,26 @@ export class LoginService {
       headers: { 'Content-Type': 'application/json' }
 
     });
+  }
+  getToken(): string | null {
+    return localStorage.getItem(this.tokenKey);
+  }
+  isLoggedIn(): boolean {
+    return !!this.getToken();
+  }
+  getLoggedInUser(): UserToken | null {
+    const token = this.getToken();
+    if (!token) return null;
+
+    try {
+      const decoded = jwtDecode<UserToken>(token);
+      return decoded;
+    } catch {
+      return null;
+    }
+  }
+  logout() {
+    localStorage.removeItem(this.tokenKey);
   }
 
 }

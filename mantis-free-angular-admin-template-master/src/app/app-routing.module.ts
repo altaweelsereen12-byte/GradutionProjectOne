@@ -5,24 +5,45 @@ import { RouterModule, Routes } from '@angular/router';
 // Project import
 import { AdminComponent } from './theme/layouts/admin-layout/admin-layout.component';
 import { GuestLayoutComponent } from './theme/layouts/guest-layout/guest-layout.component';
+import { AuthGuard } from './guards/auth.guard';
 
-const routes: Routes = [
+export const routes: Routes = [
   {
     path: '',
     component: AdminComponent,
+    canActivateChild: [AuthGuard],
+
     children: [
       {
         path: '',
-        redirectTo: '/dashboard/default',
+        redirectTo: '/dashboard',
         pathMatch: 'full'
       },
       {
-        path: 'dashboard/default',
+        path: 'dashboard',
         loadComponent: () => import('./demo/dashboard/default/default.component').then((c) => c.DefaultComponent)
       }
    
     ]
   }, 
+  {
+    path: 'dashboard',
+    component: AdminComponent,
+    canActivateChild: [AuthGuard],
+
+    children: [
+      {
+        path: '',
+        redirectTo: '/dashboard',
+        pathMatch: 'full'
+      },
+      {
+        path: 'dashboard',
+        loadComponent: () => import('./demo/dashboard/default/default.component').then((c) => c.DefaultComponent)
+      }
+   
+    ]
+  },
   {
     path: '',
     component: GuestLayoutComponent,

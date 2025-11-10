@@ -25,9 +25,10 @@ namespace GraduationProjectService.Services.AuthService
         private readonly IRepository<Admin> _adminRepository;
         private readonly IConfiguration _configuration;
 
-        public AuthService(IRepository<Admin> adminRepository)
+        public AuthService(IRepository<Admin> adminRepository, IConfiguration configuration )
         {
             _adminRepository = adminRepository;
+            _configuration = configuration;
         }
 
         public async Task<(bool Success, string Message)> Register(AdminDto dto)
@@ -117,8 +118,8 @@ namespace GraduationProjectService.Services.AuthService
             var claims = new[]
             {
             new Claim(JwtRegisteredClaimNames.Sub, admin.Id.ToString()),
-            new Claim(JwtRegisteredClaimNames.UniqueName, admin.Username),
-            new Claim(ClaimTypes.Role, ((RoleEnum)admin.RoleId).ToString())
+            new Claim(JwtRegisteredClaimNames.UniqueName, admin.FirstName+" "+admin.LastName),
+            new Claim(JwtRegisteredClaimNames.GivenName, ((RoleEnum)admin.RoleId).ToString())
         };
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]));

@@ -21,6 +21,8 @@ export class AuthLoginComponent {
 
   private loginservice = inject(LoginService);
   private router = inject(Router);
+  private tokenKey = 'jwtToken'; // مفتاح تخزين التوكن
+
   constructor() { }
 
   loginInput: loginModel = new loginModel()//object
@@ -30,24 +32,36 @@ export class AuthLoginComponent {
     
   }
   createLogin() {
+    debugger
     this.loginservice.login(this.loginInput).subscribe({
-      next: (log) => {
-        console.log('✅ login successful', log);
+      next: (res) => {
+        debugger
+        if (res!=null && res.token) {
+          localStorage.setItem(this.tokenKey, res.token); // حفظ التوكن بعد تسجيل الدخول
 
-        // 🔹 إعادة توجيه المستخدم إلى صفحة login
-        this.router.navigate(['/login']);
+          this.router.navigate(['/dashboard']); // change to your route
+        }
       },
-      error: (err) => console.error('❌ login failed', err)
+        error: (err) => console.error('❌ login failed', err)
+      
     });
 
 
   }
-
+ 
+ 
 
   forgotpassword() {
     this.router.navigate(['/forgot-password']);
   }
 
+
+  getToken(): string | null {
+    return localStorage.getItem(this.tokenKey);
+  }
+  logout() {
+    localStorage.removeItem(this.tokenKey);
+  }
 
 
   // public method

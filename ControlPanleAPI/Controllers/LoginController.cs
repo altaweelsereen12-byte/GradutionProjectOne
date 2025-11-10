@@ -1,4 +1,5 @@
 ﻿using GraduationProjectDomain.Dtos;
+using GraduationProjectDomain.Entity;
 using GraduationProjectService.Services.AuthService;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -27,9 +28,13 @@ namespace ControlPanleAPI.Controllers
         }
         [HttpPost]
         [Route("login")]
-        public async Task<ActionResult<bool>> login([FromBody] loginDto login)
+        public async Task<IActionResult> login([FromBody] loginDto login)
         {
-         return true;
+            var (success, token,message) =await _authService.Login(login.Username,login.PasswordHash);
+            if (!success)
+                return BadRequest(new { message }); // HTTP 400
+
+            return Ok(new { token,message }); // HTTP 200
         }
 
 

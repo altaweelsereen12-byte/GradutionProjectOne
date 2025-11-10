@@ -28,11 +28,11 @@ export class AuthRegisterComponent implements OnInit {
 
   creatAccount() {
     //بتشيكي اذا كان الكونفيرم باسورد == بساسورد
-    if (this.input.passwordHash != this.input.confirmPassword) {
-      //add notification
-      return;
+    //if (this.input.passwordHash != this.input.confirmPassword) {
+    //  //add notification
+    //  return;
 
-    }
+    //}
     this.registerService.register(this.input).subscribe({
       next: (res) => {
         console.log('✅ Registration successful', res);
