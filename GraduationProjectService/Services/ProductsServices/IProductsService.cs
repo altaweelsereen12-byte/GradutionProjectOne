@@ -1,0 +1,18 @@
+﻿using GraduationProjectDomain.Dtos;
+using GraduationProjectDomain.Entity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace GraduationProjectService.Services.ProductsServices
+{
+    public interface IProductsService
+    {
+        List<MainProductsDto> MainProducts(MainProductsFilterDto dto);
+
+
+
+    }
+}

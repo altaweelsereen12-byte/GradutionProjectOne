@@ -12,36 +12,22 @@ export const routes: Routes = [
     path: '',
     component: AdminComponent,
     canActivateChild: [AuthGuard],
-
     children: [
       {
         path: '',
-        redirectTo: '/dashboard',
+        redirectTo: 'dashboard',
         pathMatch: 'full'
       },
       {
         path: 'dashboard',
-        loadComponent: () => import('./demo/dashboard/default/default.component').then((c) => c.DefaultComponent)
-      }
-   
-    ]
-  }, 
-  {
-    path: 'dashboard',
-    component: AdminComponent,
-    canActivateChild: [AuthGuard],
-
-    children: [
-      {
-        path: '',
-        redirectTo: '/dashboard',
-        pathMatch: 'full'
+        loadComponent: () =>
+          import('./demo/dashboard/default/default.component').then((c) => c.DefaultComponent)
       },
       {
-        path: 'dashboard',
-        loadComponent: () => import('./demo/dashboard/default/default.component').then((c) => c.DefaultComponent)
+        path: 'mainproducts',
+        loadComponent: () =>
+          import('./demo/pages/main-products.component/main-products.component').then((c) => c.MainProductsComponent)
       }
-   
     ]
   },
   {
@@ -50,7 +36,8 @@ export const routes: Routes = [
     children: [
       {
         path: 'login',
-        loadComponent: () => import('./demo/pages/authentication/auth-login/auth-login.component').then((c) => c.AuthLoginComponent)
+        loadComponent: () =>
+          import('./demo/pages/authentication/auth-login/auth-login.component').then((c) => c.AuthLoginComponent)
       },
       {
         path: 'register',
@@ -59,13 +46,13 @@ export const routes: Routes = [
       },
       {
         path: 'forgotpassword',
-        loadComponent: () => import('./demo/pages/authentication/forgot-password.component/forgot-password.component').then((c) => c.ForgotPasswordComponent)
-      },
-    
+        loadComponent: () =>
+          import('./demo/pages/authentication/forgot-password.component/forgot-password.component').then((c) => c.ForgotPasswordComponent)
+      }
     ]
   }
-  
 ];
+
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
