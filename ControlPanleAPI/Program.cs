@@ -2,10 +2,13 @@
 using GraduationProjectInfastructure;
 using GraduationProjectInfastructure.Interface;
 using GraduationProjectService.Services.AdminService;
+using GraduationProjectService.Services.UserService;
+
 using GraduationProjectService.Services.AuthService;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 using System.Reflection;
 using System.Text;
@@ -14,6 +17,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 // -------------------------------
 // Add Services
+
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 // -------------------------------
 
 // Controllers & API explorer
