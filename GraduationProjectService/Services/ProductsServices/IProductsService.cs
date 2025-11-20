@@ -12,7 +12,7 @@ namespace GraduationProjectService.Services.ProductsServices
     {
         List<MainProductsDto> MainProducts(MainProductsFilterDto dto);
 
-
-
+        Task<(bool Success, string Message)> Creat(CreatMainProductsDto dto);
+        Task<(bool Success, string Message)> Edit(EditMainProductsDto dto);
     }
 }

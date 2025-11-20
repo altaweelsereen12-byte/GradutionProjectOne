@@ -27,11 +27,7 @@ namespace GraduationProjectDomain.Entity
 
         public string? CreatedBy { get; set; }  // ? لما يكون يبقل نل 
 
-        // 🔗 Navigation property to Role (FK)
-
-        [ForeignKey("RoleId")]
-        public Role Role { get; set; }
-        public int RoleId { get; set; }
+    
     }
 
 }

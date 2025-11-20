@@ -21,4 +21,21 @@ namespace GraduationProjectDomain.Dtos
         public string? Description { get; set; }
     }
 
+
+    public class CreatMainProductsDto
+    {
+
+        public string? Name { get; set; }
+        public string? Description { get; set; }
+    }
+
+    public class EditMainProductsDto
+    {
+        public int Id { get; set; }
+
+        public string? Name { get; set; }
+        public string? Description { get; set; }
+    }
+
+
 }

@@ -7,6 +7,7 @@ import { RouterModule, Router } from '@angular/router';
 import { CardComponent } from '../../../theme/shared/components/card/card.component';
 import { MainProductsService } from '../../../service/main-products.service';
 import { MainProductsFilterModel, MainProductsModel } from '../../../model-view/Main_products_model';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-main-products.component',
@@ -16,33 +17,67 @@ import { MainProductsFilterModel, MainProductsModel } from '../../../model-view/
 })
 export class MainProductsComponent {
   private MainProductsService = inject(MainProductsService);
+  private modalService = inject(NgbModal);
   private router = inject(Router);
   MainProductsFilterInput: MainProductsFilterModel = new MainProductsFilterModel();
+  mainProductInput: MainProductsModel = new MainProductsModel();
   mainProductList: MainProductsModel[] = [];
+  currnteProduct: number;
   ngOnInit() {
     console.log('✅ تم تحميله!');
     this.getMainProductsList()
   }
 
-  
+
   getMainProductsList() {
     this.MainProductsService.mainProducts(this.MainProductsFilterInput).subscribe({
-      next: (res) => {
-        debugger
+      next: (res) => {        
         if (res) {
           this.mainProductList = res
-       
-
-         
         }
       },
-      error: (err) => console.error('❌ login failed', err)
+      error: (err) => console.error('❌  failed', err)
 
     });
 
-
-
   }
+
+  open(content: any, mainproduct: MainProductsModel = null) {
+    if (mainproduct) {
+      this.currnteProduct = mainproduct.id;
+      this.mainProductInput = structuredClone(mainproduct);
+    } else {
+      this.mainProductInput =new  MainProductsModel();
+    }
+    this.modalService.open(content);
+  }
+
+  save() {
+    if (!this.currnteProduct) {
+      this.MainProductsService.mainProductCreate(this.mainProductInput).subscribe({
+        next: (res) => {
+          //if (res) {
+          //}
+        },
+        error: (err) => console.error('❌  failed', err)
+
+      });
+
+    } else {
+      this.MainProductsService.mainProductEdit(this.mainProductInput).subscribe({
+        next: (res) => {
+          //if (res) {
+          //}
+        },
+        error: (err) => console.error('❌  failed', err)
+
+      });
+
+
+
+    }
+   
+ };
 
 
 
