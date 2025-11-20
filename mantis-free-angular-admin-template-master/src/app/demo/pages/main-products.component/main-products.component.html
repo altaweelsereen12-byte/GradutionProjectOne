@@ -1,13 +1,25 @@
 <div class="row">
   <div class="col-sm-12">
     <app-card cardTitle="Main Products">
-      <table class="table table-dark">
+      <div class="row">
+        <div class="col-12">
+          <button class="btn btn-primary" (click)="open(content)">
+            Add 
+          </button>
+
+
+        </div>
+
+
+
+      </div>
+      <table class="table table-hover">
         <thead>
           <tr>
             <th scope="col">#</th>
             <th scope="col">Name</th>
             <th scope="col">Descrption</th>
-            
+            <th></th>
           </tr>
         </thead>
         <tbody>
@@ -16,6 +28,11 @@
             <td>{{i}}</td>
             <td>{{m.name}}</td>
             <td>{{m.description}}</td>
+            <td>
+              <button class="btn btn-primary" (click)="open(content,m)">
+                Edit
+              </button>
+            </td>
           </tr>
      
         </tbody>
@@ -25,3 +42,27 @@
     </app-card>
   </div>
 </div>
+
+<ng-template #content let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title">Add Main Product </h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
+  </div>
+
+  <div class="modal-body">
+    <div class="mb-3">
+      <label>Name:</label>
+      <input type="text" class="form-control" [(ngModel)]="mainProductInput.name">
+    </div>
+
+    <div class="mb-3">
+      <label>Description:</label>
+      <textarea class="form-control" [(ngModel)]="mainProductInput.description"></textarea>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <button class="btn btn-secondary" (click)="modal.close()">Close</button>
+    <button class="btn btn-primary" (click)="save()">Save</button>
+  </div>
+</ng-template>
