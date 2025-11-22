@@ -20,4 +20,8 @@
     <ProjectReference Include="..\GraduationProjectService\GraduationProjectService.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Models\" />
+  </ItemGroup>
+
 </Project>

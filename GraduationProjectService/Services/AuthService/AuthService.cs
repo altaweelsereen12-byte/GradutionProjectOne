@@ -23,11 +23,14 @@ namespace GraduationProjectService.Services.AuthService
     public class AuthService : IAuthService
     {
         private readonly IRepository<Admin> _adminRepository;
+
+
         private readonly IConfiguration _configuration;
 
         public AuthService(IRepository<Admin> adminRepository, IConfiguration configuration )
         {
             _adminRepository = adminRepository;
+            
             _configuration = configuration;
         }
 
