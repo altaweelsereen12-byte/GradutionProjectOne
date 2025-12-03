@@ -2,55 +2,77 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-// Project import
+// Guards
+import { AuthGuard } from './guards/auth.guard';
+import { UserAuthGuard } from './guards/user-auth.guard';
+
+// Layouts
 import { AdminComponent } from './theme/layouts/admin-layout/admin-layout.component';
 import { GuestLayoutComponent } from './theme/layouts/guest-layout/guest-layout.component';
-import { AuthGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
+
+  /*** -------------------------
+   * 🔵 الضيوف (Guest)
+   * ------------------------- */
+  {
+    path: '',
+    component: GuestLayoutComponent,
+    children: [
+      {
+        path: '',
+        redirectTo: 'user-login',
+        pathMatch: 'full'
+      },
+      {
+        path: 'user-login',
+        loadComponent: () =>
+          import('src/app/user/user-login/user-login.component').then(m => m.UserLoginComponent)
+      },
+      {
+        path: 'user-register',
+        loadComponent: () =>
+          import('src/app/user/user-register/user-register.component').then(m => m.AuthRegisterComponent)
+      },
+      {
+        path: 'forgotpassword',
+        loadComponent: () =>
+          import('src/app/demo/pages/authentication/forgot-password.component/forgot-password.component').then(c => c.ForgotPasswordComponent)
+      }
+    ]
+  },
+
+  /*** -------------------------
+   * 🟢 المسؤول (Admin)
+   * ------------------------- */
   {
     path: '',
     component: AdminComponent,
     canActivateChild: [AuthGuard],
     children: [
       {
-        path: '',
-        redirectTo: 'dashboard',
-        pathMatch: 'full'
-      },
-      {
         path: 'dashboard',
         loadComponent: () =>
-          import('./demo/dashboard/default/default.component').then((c) => c.DefaultComponent)
+          import('./demo/dashboard/default/default.component').then(c => c.DefaultComponent)
       },
       {
         path: 'mainproducts',
         loadComponent: () =>
-          import('./demo/pages/main-products.component/main-products.component').then((c) => c.MainProductsComponent)
+          import('./demo/pages/main-products.component/main-products.component').then(c => c.MainProductsComponent)
       }
     ]
   },
+
+  /*** -------------------------
+   * 🟣 مستخدم بعد تسجيل الدخول
+   * ------------------------- */
   {
-    path: '',
-    component: GuestLayoutComponent,
-    children: [
-      {
-        path: 'login',
-        loadComponent: () =>
-          import('./demo/pages/authentication/auth-login/auth-login.component').then((c) => c.AuthLoginComponent)
-      },
-      {
-        path: 'register',
-        loadComponent: () =>
-          import('./demo/pages/authentication/auth-register/auth-register.component').then((c) => c.AuthRegisterComponent)
-      },
-      {
-        path: 'forgotpassword',
-        loadComponent: () =>
-          import('./demo/pages/authentication/forgot-password.component/forgot-password.component').then((c) => c.ForgotPasswordComponent)
-      }
-    ]
+    path: 'user-dashboard',
+    loadComponent: () =>
+      import('src/app/demo/dashboard/default/default.component').then(m => m.DefaultComponent),
+    canActivate: [UserAuthGuard]
   }
+
 ];
 
 
