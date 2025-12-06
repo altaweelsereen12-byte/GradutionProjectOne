@@ -15,10 +15,14 @@ export class LoginService {
   private http = inject(HttpClient);
   private tokenKey = 'jwtToken'; // مفتاح تخزين التوكن
 
-  private loginUrl = 'https://localhost:44343/api/login/login'
+  private loginUrl = 'https://localhost:44343/api/Login/login'
   login(loginInput: loginModel): Observable<any> {
-    return this.http.post<any>(this.loginUrl, loginInput);
+    const payload = JSON.parse(JSON.stringify(loginInput)); // ensures plain object
 
+    return this.http.post<any>(this.loginUrl, payload, {
+      headers: { 'Content-Type': 'application/json' }
+
+    });
   }
 
   

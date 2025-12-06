@@ -64,7 +64,7 @@ namespace GraduationProjectService.Services.AuthService
                 LastName = dto.LastName,
                 Address = dto.Address,
                 CreatedBy = "BY_USER",
-                RoleId = dto.RoleId , // أو 1 كـ Default
+                //RoleId = dto.RoleId , // أو 1 كـ Default
                 IsActive = true,
                 CreatedDate = DateTime.Now
             };
@@ -124,7 +124,7 @@ namespace GraduationProjectService.Services.AuthService
             {
                 new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
                 new Claim(JwtRegisteredClaimNames.UniqueName, user.FirstName + " " + user.LastName),
-                new Claim(JwtRegisteredClaimNames.GivenName, user.RoleId.ToString())
+               // new Claim(JwtRegisteredClaimNames.GivenName, user.RoleId.ToString())
             };
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]));
