@@ -94,7 +94,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+ a img {
+        max-height: 70px; // ضبط حجم شعار Hand2Hand
+      }
+
     }
+.auth-header img.logo {
+  width: 100px;      // عرض الشعار، عدلي الرقم حسب الحاجة
+  height: auto;      // للحفاظ على نسبة الطول للعرض
+  display: block;    // يسهّل التحكم بالمكان
+  margin: 0 auto;    // لتوسيط الشعار أفقياً
+}
+
   }
 }
 

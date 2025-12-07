@@ -48,18 +48,19 @@ export const routes: Routes = [
   {
     path: '',
     component: AdminComponent,
-    canActivateChild: [AuthGuard],
+    //canActivateChild: [AuthGuard],
     children: [
       {
         path: 'dashboard',
         loadComponent: () =>
           import('./demo/dashboard/default/default.component').then(c => c.DefaultComponent)
       },
-      {
-        path: 'mainproducts',
-        loadComponent: () =>
-          import('./demo/pages/main-products.component/main-products.component').then(c => c.MainProductsComponent)
-      }
+     {
+  path: 'mainproducts',
+  loadComponent: () =>
+    import('./demo/pages/main-products.component/main-products.component').then(c => c.MainProductsComponent)
+}
+
     ]
   },
 

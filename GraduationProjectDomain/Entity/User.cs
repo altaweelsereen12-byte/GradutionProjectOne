@@ -26,8 +26,9 @@ namespace GraduationProjectDomain.Entity
         public DateTime CreatedDate { get; set; }
 
         public string? CreatedBy { get; set; }  // ? لما يكون يبقل نل 
+        public int RoleId { get; set; }
 
-    
+
     }
 
 }
