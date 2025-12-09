@@ -15,6 +15,7 @@ namespace GraduationProjectDomain.Entity
         public virtual DbSet<User>   Users { get; set; }
 
         public virtual DbSet<MainProduct> MainProducts { get; set; }
+        public virtual DbSet<SubProduct> SubProductS { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
         }
