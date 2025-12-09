@@ -1,12 +1,12 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { OptionModel, OptionValueModel, ProductCreateDto } from '../../../../model-view/product_model';
+import { OptionModel, OptionValueModel, ProductCreateDto, SubProductModel } from '../../../../model-view/product_model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { MainProductsService } from '../../../../service/main-products.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule, ActivatedRoute } from '@angular/router';
 import { CardComponent } from '../../../../theme/shared/components/card/card.component';
 import { HttpClientModule } from '@angular/common/http';
+import { MainProductsService } from '../../../../service/main-products.service';
 
 @Component({
   selector: 'app-manage-product',
@@ -29,29 +29,67 @@ export class ManageProductComponent implements OnInit {
   product: ProductCreateDto = new ProductCreateDto();
   imagePreviews: string[] = [];
   id:number
+  subProducts: SubProductModel[];
+  isView: boolean = false;
   constructor() { }
 
   ngOnInit(): void {
     this.loadAllValues();
     this.loadAllOptions();
-
+    this.AllsubProducts()
     // التقاط ID من URL
     const idParam = this.route.snapshot.paramMap.get('id');
     if (idParam) {
       this.id = Number(idParam);
       this.loadProduct(this.id);
     }
+
+    this.isView = this.route.snapshot.data['isView'];
   }
+  getImageUrl(base64: string): string {
+    if (!base64) return '';
+
+    // إذا السلسلة تبدأ بـ "data:image/"، نرجعها كما هي
+    if (base64.startsWith('data:image/')) {
+      return base64;
+    }
+
+    // نحدد النوع بناءً على البادئة الخاصة بالـ base64
+    let prefix = 'data:image/';
+    if (base64.startsWith('iVBORw0KGgo')) {
+      prefix += 'png';
+    } else if (base64.startsWith('/9j/')) {
+      prefix += 'jpeg';
+    } else if (base64.startsWith('UklGR')) {
+      prefix += 'webp';
+    } else {
+      prefix += 'png'; // افتراضي
+    }
+
+    return `${prefix};base64,${base64}`;
+  }
+
 
   loadProduct(id: number) {
     this.ProductsService.getProduct(id).subscribe({
-      next: (res) => this.product = res,
+      next: (res) => {
+        this.product = res
+        if (this.product.images) {
+          this.product.images.forEach(x => {
+            this.imagePreviews.push(x.imageUrl);
+
+          })
+        }
+      },
       error: (err) => console.error(err)
     });
   }
 
   loadAllOptions() {
     this.ProductsService.getOptionSelect().subscribe(res => this.allOptions = res);
+  }
+  AllsubProducts() {
+    this.ProductsService.subProductsSelect().subscribe(res => this.subProducts = res);
   }
 
   loadAllValues() {
@@ -75,13 +113,25 @@ export class ManageProductComponent implements OnInit {
     const files = event.target.files;
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
-      this.product.images.push(file);
 
       const reader = new FileReader();
-      reader.onload = (e: any) => this.imagePreviews.push(e.target.result);
+      reader.onload = (e: any) => {
+        const base64 = e.target.result as string;
+        this.product.images.push({
+          id: null, // أو تتركها undefined إذا سيتم تحديدها من السيرفر
+          imageUrl: null,
+          file: file
+        });
+        // حفظ للعرض
+        this.imagePreviews.push(base64);
+
+        // حفظ بالمنتج كـ Base64
+     
+      };
       reader.readAsDataURL(file);
     }
   }
+
 
   removeImage(img: string) {
     const index = this.imagePreviews.indexOf(img);
@@ -98,11 +148,85 @@ export class ManageProductComponent implements OnInit {
   removeVariant(index: number) {
     this.product.variants.splice(index, 1);
   }
+  createFormData(product: ProductCreateDto): FormData {
+  const formData = new FormData();
+
+  formData.append('name', product.name || '');
+  formData.append('description', product.description || '');
+  formData.append('basePrice', product.basePrice?.toString() || '0');
+  formData.append('subProduct', product.subProduct.toString());
+
+  // Option Value Ids
+  product.optionValueIds.forEach((id, index) => {
+    formData.append(`optionValueIds[${index}]`, id.toString());
+  });
+
+  // Variants
+  product.variants.forEach((variant, vIndex) => {
+    if (variant.sku) formData.append(`variants[${vIndex}].sku`, variant.sku);
+    formData.append(`variants[${vIndex}].price`, variant.price.toString());
+    formData.append(`variants[${vIndex}].quantity`, variant.quantity.toString());
+    if (variant.barcode) formData.append(`variants[${vIndex}].barcode`, variant.barcode);
+    variant.optionValueIds.forEach((id, iIndex) => {
+      formData.append(`variants[${vIndex}].optionValueIds[${iIndex}]`, id.toString());
+    });
+  });
+
+  // Images
+  product.images.forEach((img, iIndex) => {
+    if (img.file) {
+      formData.append(`images[${iIndex}].file`, img.file, img.file.name);
+    }
+    if (img.imageUrl) {
+      formData.append(`images[${iIndex}].imageUrl`, img.imageUrl);
+    }
+  });
+
+  return formData;
+}
 
   submit() {
+    const formData = new FormData();
+
+    // الحقول العادية
+    formData.append('name', this.product.name || '');
+    formData.append('description', this.product.description || '');
+    formData.append('basePrice', this.product.basePrice?.toString() || '0');
+    formData.append('subProduct', this.product.subProduct.toString());
+    if (this.product.id)
+    formData.append('id', this.product.id.toString());
+
+    // OptionValueIds
+    this.product.optionValueIds.forEach((id, index) => {
+      formData.append(`optionValueIds[${index}]`, id.toString());
+    });
+
+    // Variants
+    this.product.variants.forEach((variant, vIndex) => {
+      formData.append(`variants[${vIndex}].price`, variant.price.toString());
+      formData.append(`variants[${vIndex}].quantity`, variant.quantity.toString());
+      if (variant.sku) formData.append(`variants[${vIndex}].sku`, variant.sku);
+      if (variant.barcode) formData.append(`variants[${vIndex}].barcode`, variant.barcode);
+      if (variant.imageUrl) formData.append(`variants[${vIndex}].imageUrl`, variant.imageUrl);
+
+      variant.optionValueIds.forEach((optId, oIndex) => {
+        formData.append(`variants[${vIndex}].optionValueIds[${oIndex}]`, optId.toString());
+      });
+    });
+
+    // الصور
+    this.product.images.forEach((img, index) => {
+      if (img.file) {
+        formData.append('Images', img.file); // فقط Images بدون index
+      }
+     
+
+     
+    });
+
     if (this.product.id) {
       // إذا عندنا id → تعديل المنتج
-      this.ProductsService.UpdateProduct(this.product).subscribe({
+      this.ProductsService.UpdateProduct(formData).subscribe({
         next: (res) => {
           alert('Product updated successfully!');
           console.log(res);
@@ -114,7 +238,7 @@ export class ManageProductComponent implements OnInit {
       });
     } else {
       // إذا ما عندنا id → إنشاء منتج جديد
-      this.ProductsService.createProduct(this.product).subscribe({
+      this.ProductsService.createProduct(formData).subscribe({
         next: (res) => {
           alert('Product added successfully!');
           console.log(res);

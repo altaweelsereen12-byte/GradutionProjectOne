@@ -1,19 +1,22 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { MainProductsFilterModel, MainProductsModel } from '../model-view/Main_products_model';
 import { Observable } from 'rxjs';
-import { OptionModel, OptionValueModel,  ProductCreateDto, ProductResultItemDto, SearchFilterModel, SearchProductResultDto } from '../model-view/product_model';
+import { OptionModel, OptionValueModel,  ProductCreateDto, ProductResultItemDto, SearchFilterModel, SearchProductResultDto, SubProductModel } from '../model-view/product_model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class MainProductsService {
   [x: string]: any;
+  private tokenKey = 'jwtToken'; // مفتاح تخزين التوكن
+
   private http = inject(HttpClient);
   private mainProductsUrl = 'https://localhost:44343/api/Products/listProducts'
   private CreateModelUrl = 'https://localhost:44343/api/Products/Create'
   private EditModelUrl ='https://localhost:44343/api/Products/Edit'
   private OptionListlUrl ='https://localhost:44343/api/Products/option'
+  private subProductlUrl ='https://localhost:44343/api/Products/getsubProducts'
   private OptionValuesListlUrl ='https://localhost:44343/api/Products/optionValues'
   private ProductsSearchlUrl = 'https://localhost:44343/api/products/search'
   private ProductsCreateUrl = 'https://localhost:44343/api/products/CreateProduct'
@@ -37,6 +40,11 @@ export class MainProductsService {
 
 
   }
+  subProductsSelect() {
+    return this.http.get<SubProductModel[]>(this.subProductlUrl);
+
+
+  }
   getOptionValuesSelect() {
     return this.http.get<OptionValueModel[]>(this.OptionValuesListlUrl);
 
@@ -46,16 +54,30 @@ export class MainProductsService {
     return this.http.post <SearchProductResultDto<ProductResultItemDto>>(this.ProductsSearchlUrl, searchFilter);
 
   }
-
-  createProduct(product: ProductCreateDto): Observable<any> {
-    return this.http.post<any>(this.ProductsCreateUrl, product);
+  getToken(): string | null {
+    return localStorage.getItem(this.tokenKey);
   }
+  createProduct(product: FormData): Observable<any> {
+    const token = this.getToken();
+
+    const headers = new HttpHeaders({
+
+      Authorization: `Bearer ${token}`
+    });
+
+    return this.http.post<any>(
+      this.ProductsCreateUrl,
+      product,
+      { headers }
+    );
+  
+}
 
   getProduct(id: number): Observable<any> {
     return this.http.get<any>(this.getProductUrl +'/'+id);
   }
 
-  UpdateProduct(product: ProductCreateDto): Observable<any> {
+  UpdateProduct(product: FormData): Observable<any> {
     return this.http.post<any>(this.UpdateProductUrl, product);
   }
 

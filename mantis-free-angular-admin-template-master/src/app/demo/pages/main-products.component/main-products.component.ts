@@ -5,9 +5,9 @@ import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule, Router } from '@angular/router';
 import { CardComponent } from '../../../theme/shared/components/card/card.component';
-import { MainProductsService } from '../../../service/main-products.service';
 import { MainProductsFilterModel, MainProductsModel } from '../../../model-view/Main_products_model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { MainProductsService } from '../../../service/main-products.service';
 
 @Component({
   selector: 'app-main-products.component',

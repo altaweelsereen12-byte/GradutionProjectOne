@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { OptionModel, OptionValueModel, ProductCreateDto, ProductResultItemDto, SearchFilterModel, SearchProductResultDto } from '../../../model-view/product_model';
+import { OptionModel, OptionValueModel, ProductCreateDto, ProductResultItemDto, SearchFilterModel, SearchProductResultDto, SubProductModel } from '../../../model-view/product_model';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { HttpClientModule } from '@angular/common/http';
@@ -7,12 +7,14 @@ import { Component, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CardComponent } from '../../../theme/shared/components/card/card.component';
-import { MainProductsService } from '../../../service/main-products.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { MainProductsService } from '../../../service/main-products.service';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 @Component({
   selector: 'app-product.component',
-  imports: [RouterModule, FormsModule, HttpClientModule, CommonModule, CardComponent],
+  imports: [RouterModule, FormsModule, HttpClientModule, CommonModule,
+    FontAwesomeModule,CardComponent],
   templateUrl: './product.component.html',
   styleUrl: './product.component.scss'
 })
@@ -31,7 +33,7 @@ export class ProductComponent {
   imagePreviews: string[] = [];
     route: any;
   id: number;
-
+  subProducts: SubProductModel[]
   constructor() {
     this.filters = new SearchFilterModel();
     this.filters.pageSize = 10;
@@ -43,9 +45,25 @@ export class ProductComponent {
   ngOnInit() {
     this.loadAllOptions();
     this.searchProducts();
-
+    this.subProductsSelect();
   }
+  getImageUrl(base64: string): string {
+    let prefix = 'data:image/';
+    if (base64) {
+      if (base64.startsWith('iVBORw0KGgo')) {
+        prefix += 'png';
+      } else if (base64.startsWith('/9j/')) {
+        prefix += 'jpeg';
+      } else if (base64.startsWith('UklGR')) {
+        prefix += 'webp';
+      } else {
+        prefix += 'png'; // افتراضي
+      }
 
+      return `${prefix};base64,${base64}`;
+    }
+    return '';
+  }
 
   getTotalQuantity(variants: any[]): number {
     return variants.reduce((sum, v) => sum + v.quantity, 0);
@@ -59,6 +77,10 @@ export class ProductComponent {
     // مثال: جلب الخيارات من API
     this.ProductsService.getOptionValuesSelect().subscribe(res => this.allOptionValues = res);
   }
+  subProductsSelect() {
+    // مثال: جلب الخيارات من API
+    this.ProductsService.subProductsSelect().subscribe(res => this.subProducts = res);
+  }
 
 
   
@@ -70,7 +92,7 @@ export class ProductComponent {
             ...p,
             currentSlide: 0 // إضافة خاصية currentSlide لكل منتج
           }));
-
+          console.log(this.resultProduct.totalPages)
           this.resultProduct.totalPages = Math.ceil(res.totalCount / this.filters.pageSize);
           this.resultProduct.page = res.page;
         }

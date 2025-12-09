@@ -1,4 +1,5 @@
 ﻿using GraduationProjectDomain.Entity;
+using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -22,6 +23,7 @@ namespace GraduationProjectDomain.Dtos
     {
         public int Id { get; set; }
         public string ImageUrl { get; init; } 
+        public IFormFile File { get; set; }
     }
     public class VariantDto
     {
@@ -34,13 +36,14 @@ namespace GraduationProjectDomain.Dtos
         public int[] OptionValueIds { get; init; } = Array.Empty<int>();
     }
     public class ProductCreateDto
-    {
+    {public int ? Id { get; set; }     
         public string Name { get; init; } = null!;
         public string? Description { get; init; }
         public decimal BasePrice { get; init; }
+        public int SubProduct  { get; init; }
         public int[] OptionValueIds { get; init; } = Array.Empty<int>(); // القيم المتاحة لهذا المنتج
         public VariantDto[] Variants { get; init; } = Array.Empty<VariantDto>();
-        public List<ImageBase64Dto> Images { get; init; } = new(); // صور المنتج
+        public List<IFormFile> Images { get; init; } = new(); // صور المنتج
 
     }
     public class ProductUpdateDto

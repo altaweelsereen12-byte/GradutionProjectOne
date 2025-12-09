@@ -1,4 +1,4 @@
-import { enableProdMode, importProvidersFrom } from '@angular/core';
+import { enableProdMode, } from '@angular/core';
 
 import { environment } from './environments/environment';
 import { BrowserModule, bootstrapApplication } from '@angular/platform-browser';
@@ -17,7 +17,8 @@ bootstrapApplication(AppComponent, {
   providers: [
     provideRouter(routes),
     provideHttpClient(
-      withInterceptors([JwtInterceptor]) // ⬅️ سجل الـ interceptor هنا
-    )
+      withInterceptors([JwtInterceptor])
+    ),
+    provideAnimations()
   ]
 });

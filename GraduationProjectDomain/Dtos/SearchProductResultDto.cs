@@ -19,7 +19,8 @@ namespace GraduationProjectDomain.Dtos
         public string Name { get; set; }
         public string Description { get; set; }
         public decimal BasePrice { get; set; }
-        public SubProductrResultDto SubProduct { get; set; }
+        public SubProductrResultDto SubProductResult { get; set; }
+        public int SubProduct { get; set; }
         public IEnumerable<VariantDto> Variants { get; set; }
         public IEnumerable<int> OptionValueIds { get; set; }
         public List<ImageBase64Dto> Images { get; init; } = new(); // صور المنتج

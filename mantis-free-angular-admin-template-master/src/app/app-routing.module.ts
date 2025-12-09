@@ -36,7 +36,15 @@ export const routes: Routes = [
       {
         path: 'product/manage',
         loadComponent: () =>
-          import('./demo/pages/product.component/manage-product.component/manage-product.component').then((c) => c.ManageProductComponent)
+          import('./demo/pages/product.component/manage-product.component/manage-product.component').then((c) => c.ManageProductComponent),
+
+      },
+      {
+        path: 'product/view/manage/:id',
+        loadComponent: () =>
+          import('./demo/pages/product.component/manage-product.component/manage-product.component').then((c) => c.ManageProductComponent),
+        data: { isView: true }  
+
       },
 
       {

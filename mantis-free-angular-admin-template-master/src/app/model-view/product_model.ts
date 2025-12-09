@@ -13,6 +13,10 @@ export class OptionModel {
   name: string
   values: OptionValueModel[]=[]
 }
+export class SubProductModel {
+  id: number;
+  name: string
+}
 export class OptionValueModel {
 
   id: number;
@@ -34,11 +38,13 @@ export class ProductResultItemDto {
   variants: VariantDto[];
   optionValueIds: number[];
   images: ImageBase64Dto[] = []
+  subProduct: SubProductModel
   currentSlide:any
 }
 export class ImageBase64Dto{
   id: number;
   imageUrl: string;
+  file: File;
 }
 export class VariantDto {
   id?: number;
@@ -58,4 +64,6 @@ export class ProductCreateDto {
   optionValueIds: number[] = []; // القيم المتاحة لهذا المنتج
   variants: VariantDto[] = [];
   images: ImageBase64Dto[] = []; // صور المنتج
+  subProduct: number
+
 }

@@ -25,6 +25,7 @@ namespace GraduationProjectDomain.Entity
         [Column(TypeName = "decimal(10,2)")]
         public decimal BasePrice { get; set; }
         public SubProduct SubProduct { get; set; }
+        public int SubProductId { get; set; }
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
