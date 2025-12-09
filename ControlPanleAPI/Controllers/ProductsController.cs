@@ -62,7 +62,7 @@ namespace ControlPanleAPI.Controllers
                 Name = p.Name,
                 Description = p.Description,
                 BasePrice = p.BasePrice,
-                SubProduct=new SubProductDto
+                SubProduct=new SubProductrResultDto
                 {
                     Id=p.SubProduct?.Id,
                     Name=p.SubProduct?.Name,
@@ -125,7 +125,7 @@ namespace ControlPanleAPI.Controllers
                     Name = p.Name,
                     Description = p.Description,
                     BasePrice = p.BasePrice,
-                    SubProduct = new SubProductDto
+                    SubProduct = new SubProductrResultDto
                     {
                         Id = p.SubProduct.Id,
                         Name = p.SubProduct.Name,

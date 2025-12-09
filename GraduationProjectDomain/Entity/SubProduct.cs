@@ -14,9 +14,7 @@ namespace GraduationProjectDomain.Entity
         public bool IsDeleted { get; set; }
         public int MainProductId { get; set; }
 
-        public string? Name { get; set; } = null!;
 
-        public string? Description { get; set; } = null!;
 
         public DateTime CreatedDate { get; set; }
 
