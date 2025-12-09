@@ -129,7 +129,7 @@ namespace ControlPanleAPI.Controllers
                     {
                         Id = p.SubProduct.Id,
                         Name = p.SubProduct.Name,
-                        MainProduct = p.SubProduct.MainProduct.Adapt<MainProductsDto>(),
+                        MainProduct = p.SubProduct.MainProduct.Adapt<MainProductsDto>(), 
                     },
                     Images = p.ProductImages.Adapt<List<ImageBase64Dto>>(),
                     Variants = p.Variants.Select(v => new VariantDto
