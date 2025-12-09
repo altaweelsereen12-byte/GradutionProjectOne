@@ -1,0 +1,254 @@
+<div class="row">
+  <div class="col-12">
+    <app-card cardTitle="Products">
+      <div class="col-12 d-flex justify-content-end">
+
+        <button class="btn btn-primary" [routerLink]="['/product/manage']">
+          Add Product
+        </button>
+      
+
+      </div>
+
+      <!-- ===== Search Products ===== -->
+      <div class="search-container">
+        <form (ngSubmit)="searchProducts()" #form="ngForm" class="search-form">
+
+          <!-- Keyword -->
+          <div class="form-group">
+            <label>Search by keyword</label>
+            <input type="text" [(ngModel)]="filters.query" name="query" placeholder="Product name or description" />
+          </div>
+
+          <!-- Price Range -->
+          <div class="form-group price-range">
+            <div>
+              <label>Min Price</label>
+              <input type="number" [(ngModel)]="filters.minPrice" name="minPrice" />
+            </div>
+            <div>
+              <label>Max Price</label>
+              <input type="number" [(ngModel)]="filters.maxPrice" name="maxPrice" />
+            </div>
+          </div>
+
+          <!-- Options -->
+          <div class="form-group options-filter">
+            <label>Product Option</label>
+            <select [(ngModel)]="filters.optionValueIds">
+              <option value="" disabled selected>اختر قيمة</option>
+              <optgroup *ngFor="let option of allOptions" [label]="option.name">
+                <option *ngFor="let val of option.values" [value]="val.id">{{ val.value }}</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <!-- Sorting -->
+          <div class="form-group">
+            <label>Sort By</label>
+            <select [(ngModel)]="filters.sortBy" name="sortBy">
+              <option value="">Newest</option>
+              <option value="priceAsc">Lowest Price</option>
+              <option value="priceDesc">Highest Price</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-search">Search</button>
+        </form>
+      </div>
+
+      <!-- ===== Products Grid ===== -->
+      <div class="products-grid" *ngIf="resultProduct?.items">
+        <div class="product-card" *ngFor="let product of resultProduct.items">
+
+          <!-- ===== Product Images Slider ===== -->
+          <!-- ===== Product Images Slider ===== -->
+          <div class="image-slider" *ngIf="product.images?.length">
+            <button class="nav-btn prev" (click)="prevSlide(product)">&#10094;</button>
+            <button class="nav-btn next" (click)="nextSlide(product)">&#10095;</button>
+
+            <div class="slide" *ngFor="let img of product.images; let i = index" [class.active]="i === product.currentSlide">
+              <img [src]="img.imageUrl" alt="Product Image">
+            </div>
+          </div>
+
+          <div class="card-header">
+            <h3>{{ product.name }}</h3>
+            <span class="price">{{ product.basePrice | currency:'USD' }}</span>
+          </div>
+
+          <p class="desc">{{ product.description }}</p>
+
+          <div class="card-footer">
+            <span class="qty">Quantity: {{ getTotalQuantity(product.variants) }}</span>
+            <button [routerLink]="['/product/manage', product.id]">View Details</button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== Pagination ===== -->
+      <div class="pagination" *ngIf="totalPages > 1">
+        <button (click)="prevPage()" [disabled]="page === 1">Previous</button>
+        <span>Page {{ page }} of {{ totalPages }}</span>
+        <button (click)="nextPage()" [disabled]="page === totalPages">Next</button>
+      </div>
+
+    </app-card>
+  </div>
+</div>
+<ng-template #addProductModal let-modal>
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content custom-modal shadow-lg">
+
+      <!-- HEADER -->
+      <div class="modal-header custom-modal-header">
+        <h5 class="modal-title fw-bold">Add New Product</h5>
+        <button type="button" class="btn-close btn-close-white" (click)="modal.dismiss()"></button>
+      </div>
+
+      <form (ngSubmit)="submit()" autocomplete="off">
+
+        <!-- BODY -->
+        <div class="modal-body p-4 custom-modal-body">
+
+          <!-- PRODUCT BASIC INFO -->
+          <div class="section-card p-4 mb-4">
+            <h6 class="section-title mb-3">Basic Information</h6>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Product Name</label>
+                <input type="text" class="form-control" [(ngModel)]="product.name"
+                       name="name" required />
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Base Price</label>
+                <input type="number" class="form-control" [(ngModel)]="product.basePrice"
+                       name="basePrice" required />
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-semibold">Description</label>
+                <textarea class="form-control" rows="4"
+                          [(ngModel)]="product.description"
+                          name="description"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- IMAGES -->
+          <div class="section-card p-4 mb-4">
+            <h6 class="section-title mb-3">Product Images</h6>
+
+            <input type="file" multiple class="form-control"
+                   (change)="onImagesSelected($event)" />
+
+            <div class="row mt-3 g-3">
+              <div class="col-4 col-md-2" *ngFor="let img of imagePreviews">
+                <div class="image-box position-relative">
+                  <img [src]="img" class="img-fluid rounded border" />
+                  <button type="button"
+                          class="btn btn-sm btn-danger image-remove-btn"
+                          (click)="removeImage(img)">
+                    &times;
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- OPTION VALUES -->
+          <div class="section-card p-4 mb-4">
+            <h6 class="section-title mb-3">Option Values</h6>
+
+            <select class="form-select" multiple
+                    [(ngModel)]="product.optionValueIds"
+                    name="options">
+              <option *ngFor="let opt of allOptionValues"
+                      [value]="opt.id">
+                {{ opt.value }}
+              </option>
+            </select>
+          </div>
+
+          <!-- VARIANTS -->
+          <div class="section-card p-4 mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h6 class="section-title m-0">Variants</h6>
+              <button type="button" class="btn btn-primary btn-sm"
+                      (click)="addVariant()">
+                + Add Variant
+              </button>
+            </div>
+
+            <!-- VARIANT CARDS -->
+            <div *ngFor="let v of product.variants; let i = index"
+                 class="variant-card p-3 mb-3 border rounded bg-white position-relative">
+
+              <button type="button"
+                      class="btn btn-sm btn-outline-danger position-absolute top-0 end-0 m-2"
+                      (click)="removeVariant(i)">
+                Remove
+              </button>
+
+              <div class="row g-3 mt-1">
+                <div class="col-md-3">
+                  <input type="text" placeholder="SKU"
+                         [(ngModel)]="v.sku"
+                         name="sku{{ i }}"
+                         class="form-control" />
+                </div>
+
+                <div class="col-md-3">
+                  <input type="number" placeholder="Price"
+                         [(ngModel)]="v.price"
+                         name="price{{ i }}"
+                         class="form-control" />
+                </div>
+
+                <div class="col-md-3">
+                  <input type="number" placeholder="Qty"
+                         [(ngModel)]="v.quantity"
+                         name="qty{{ i }}"
+                         class="form-control" />
+                </div>
+
+                <div class="col-md-3">
+                  <input type="text" placeholder="Barcode"
+                         [(ngModel)]="v.barcode"
+                         name="barcode{{ i }}"
+                         class="form-control" />
+                </div>
+              </div>
+
+              <div class="mt-3">
+                <label class="form-label fw-semibold">Option Values</label>
+                <select class="form-select" multiple
+                        [(ngModel)]="v.optionValueIds"
+                        name="varopt{{ i }}">
+                  <option *ngFor="let opt of allOptionValues"
+                          [value]="opt.id">
+                    {{ opt.value }}
+                  </option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="modal-footer custom-modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Cancel</button>
+          <button type="submit" class="btn btn-success px-4"
+                  [disabled]="!product.name || !product.basePrice">
+            Save Product
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</ng-template>

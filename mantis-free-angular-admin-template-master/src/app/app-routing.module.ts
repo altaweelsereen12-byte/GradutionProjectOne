@@ -27,9 +27,29 @@ export const routes: Routes = [
         path: 'mainproducts',
         loadComponent: () =>
           import('./demo/pages/main-products.component/main-products.component').then((c) => c.MainProductsComponent)
+      },
+      {
+        path: 'products',
+        loadComponent: () =>
+          import('./demo/pages/product.component/product.component').then((c) => c.ProductComponent)
+      },
+      {
+        path: 'product/manage',
+        loadComponent: () =>
+          import('./demo/pages/product.component/manage-product.component/manage-product.component').then((c) => c.ManageProductComponent)
+      },
+
+      {
+        path: 'product/manage/:id',
+        loadComponent: () =>
+          import('./demo/pages/product.component/manage-product.component/manage-product.component').then(
+            (c) => c.ManageProductComponent
+          )
       }
+
     ]
   },
+
   {
     path: '',
     component: GuestLayoutComponent,

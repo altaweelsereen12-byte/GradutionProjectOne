@@ -1,0 +1,162 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import { OptionModel, OptionValueModel, ProductCreateDto, ProductResultItemDto, SearchFilterModel, SearchProductResultDto } from '../../../model-view/product_model';
+import { CommonModule } from '@angular/common';
+import { ActivatedRoute } from '@angular/router';
+import { HttpClientModule } from '@angular/common/http';
+import { Component, inject } from '@angular/core';
+import { RouterModule } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { CardComponent } from '../../../theme/shared/components/card/card.component';
+import { MainProductsService } from '../../../service/main-products.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+
+@Component({
+  selector: 'app-product.component',
+  imports: [RouterModule, FormsModule, HttpClientModule, CommonModule, CardComponent],
+  templateUrl: './product.component.html',
+  styleUrl: './product.component.scss'
+})
+export class ProductComponent {
+  private ProductsService = inject(MainProductsService);
+
+  filters: SearchFilterModel = new SearchFilterModel()
+  resultProduct: SearchProductResultDto<ProductResultItemDto> = new SearchProductResultDto<ProductResultItemDto>()
+  allOptions: OptionModel[] = []; // جلب جميع الخيارات المتاحة من API أو ثابتة
+  allOptionValues: OptionValueModel[] = []; // جلب جميع الخيارات المتاحة من API أو ثابتة
+  products: any[] = [];
+  totalPages: number = 1;
+  page: number = 1;
+  private modalService = inject(NgbModal);
+  product: ProductCreateDto = new ProductCreateDto();
+  imagePreviews: string[] = [];
+    route: any;
+  id: number;
+
+  constructor() {
+    this.filters = new SearchFilterModel();
+    this.filters.pageSize = 10;
+    this.filters.page = 1;
+
+}
+
+
+  ngOnInit() {
+    this.loadAllOptions();
+    this.searchProducts();
+
+  }
+
+
+  getTotalQuantity(variants: any[]): number {
+    return variants.reduce((sum, v) => sum + v.quantity, 0);
+  }
+  loadAllOptions() {
+    // مثال: جلب الخيارات من API
+    this.ProductsService.getOptionSelect().subscribe(res => this.allOptions = res);
+  }
+
+  loadAllValues() {
+    // مثال: جلب الخيارات من API
+    this.ProductsService.getOptionValuesSelect().subscribe(res => this.allOptionValues = res);
+  }
+
+
+  
+    searchProducts() {
+      this.resultProduct.items = [];
+      this.ProductsService.searchProduct(this.filters).subscribe(res => {
+        if (res) {
+          this.resultProduct.items = res.items.map((p: any) => ({
+            ...p,
+            currentSlide: 0 // إضافة خاصية currentSlide لكل منتج
+          }));
+
+          this.resultProduct.totalPages = Math.ceil(res.totalCount / this.filters.pageSize);
+          this.resultProduct.page = res.page;
+        }
+      });
+    }
+
+  
+  prevSlide(product: any) {
+    if (!product.images || !product.images.length) return;
+
+    if (product.currentSlide > 0) {
+      product.currentSlide--;
+    } else {
+      product.currentSlide = product.images.length - 1; // العودة للصورة الأخيرة
+    }
+  }
+
+  nextSlide(product: any) {
+    if (!product.images || !product.images.length) return;
+
+    if (product.currentSlide < product.images.length - 1) {
+      product.currentSlide++;
+    } else {
+      product.currentSlide = 0; // العودة للصورة الأولى
+    }
+  }
+
+
+  prevPage() {
+    if (this.page > 1) {
+      this.filters.page--;
+      this.searchProducts();
+    }
+  }
+
+
+  nextPage() {
+    if (this.page < this.totalPages) {
+      this.filters.page++;
+      this.searchProducts();
+    }
+  }
+  open(content: any, product: ProductCreateDto = null) {
+    if (product) {
+      this.product.id = product.id;
+      this.product = structuredClone(product);
+    } else {
+      this.product = new ProductCreateDto();
+    }
+    this.modalService.open(content);
+  }
+
+  onImagesSelected(event: any) {
+    const files = event.target.files;
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      this.product.images.push(file);
+
+      const reader = new FileReader();
+      reader.onload = (e: any) => this.imagePreviews.push(e.target.result);
+      reader.readAsDataURL(file);
+    }
+  }
+
+  removeImage(img: string) {
+    const index = this.imagePreviews.indexOf(img);
+    if (index >= 0) {
+      this.imagePreviews.splice(index, 1);
+      this.product.images.splice(index, 1);
+    }
+  }
+
+  addVariant() {
+    this.product.variants.push({ sku: '', price: 0, quantity: 0, barcode: '', optionValueIds: [] });
+  }
+
+  removeVariant(index: number) {
+    this.product.variants.splice(index, 1);
+  }
+
+  submit() {
+   
+
+    //this.productService.createProduct(formData).subscribe(res => {
+    //  alert('Product added successfully!');
+    //});
+  }
+  saveProduct() { }
+}

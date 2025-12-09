@@ -33,6 +33,8 @@ builder.Services.AddDbContext<HandToHandContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("HandToHandConnection")));
 
 // Dependency Injection
+builder.Services.AddHttpContextAccessor();
+
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<IAdminService, AdminService>();
 builder.Services.AddScoped<IAuthService, AuthService>();

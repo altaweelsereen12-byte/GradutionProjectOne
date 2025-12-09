@@ -14,5 +14,8 @@ namespace GraduationProjectService.Services.ProductsServices
 
         Task<(bool Success, string Message)> Creat(CreatMainProductsDto dto);
         Task<(bool Success, string Message)> Edit(EditMainProductsDto dto);
+        Task<Product> CreateProductAsync(ProductCreateDto dto);
+        Task<Product> UpdateProductAsync(ProductUpdateDto dto);
+        Task<(List<Product>, int)> SearchProductsAsync(ProductSearchDto dto);
     }
 }

@@ -1,0 +1,61 @@
+export class SearchFilterModel{
+  query: string
+  minPrice: number
+  maxPrice: number;
+  optionValueIds: []
+  sortBy: string;
+  page: number;
+  pageSize: number;
+
+}
+export class OptionModel {
+  id: number;
+  name: string
+  values: OptionValueModel[]=[]
+}
+export class OptionValueModel {
+
+  id: number;
+  value: string
+  optionId:number
+}
+export class SearchProductResultDto<T> {
+  totalCount: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+  items: T[];
+}
+export class ProductResultItemDto {
+  id: number;
+  name: string;
+  description: string;
+  basePrice: number;
+  variants: VariantDto[];
+  optionValueIds: number[];
+  images: ImageBase64Dto[] = []
+  currentSlide:any
+}
+export class ImageBase64Dto{
+  id: number;
+  imageUrl: string;
+}
+export class VariantDto {
+  id?: number;
+  sku?: string;
+  price: number;
+  quantity: number;
+  barcode?: string;
+  imageUrl?: string;
+  optionValueIds: number[];
+}
+
+export class ProductCreateDto {
+  id?: number;
+  name?: string;
+  description?: string;
+  basePrice?: number;
+  optionValueIds: number[] = []; // القيم المتاحة لهذا المنتج
+  variants: VariantDto[] = [];
+  images: ImageBase64Dto[] = []; // صور المنتج
+}
