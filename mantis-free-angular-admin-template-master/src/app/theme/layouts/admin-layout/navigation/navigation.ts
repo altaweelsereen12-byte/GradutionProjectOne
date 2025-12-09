@@ -37,27 +37,27 @@ export const NavigationItems: NavigationItem[] = [
     ]
   },
   {
-    id: 'authentication',
-    title: 'Authentication',
+    id: 'Product details',
+    title: 'Product details',
     type: 'group',
     icon: 'icon-navigation',
     children: [
       {
-        id: 'login',
-        title: 'Login',
+        id: 'Main Product',
+        title: 'Main Product',
         type: 'item',
         classes: 'nav-item',
-        url: '/login',
-        icon: 'login',
+        url: '/mainproducts',
+        icon: 'Main Product',
         target: true,
         breadcrumbs: false
       },
       {
-        id: 'register',
-        title: 'Register',
+        id: 'Sub Product',
+        title: 'Sub Product',
         type: 'item',
         classes: 'nav-item',
-        url: '/register',
+        url: '/Sub-Product',
         icon: 'profile',
         target: true,
         breadcrumbs: false

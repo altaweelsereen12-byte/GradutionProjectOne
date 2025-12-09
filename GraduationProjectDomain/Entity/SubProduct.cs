@@ -14,6 +14,14 @@ namespace GraduationProjectDomain.Entity
         public bool IsDeleted { get; set; }
         public int MainProductId { get; set; }
 
-        public MainProduct? MainProduct { get; set; } // العلاقة بين الجدولين
+        public string? Name { get; set; } = null!;
+
+        public string? Description { get; set; } = null!;
+
+        public DateTime CreatedDate { get; set; }
+
+        public MainProduct MainProduct { get; set; }    
+        public string? CreatedBy { get; set; }
+
     }
 }
