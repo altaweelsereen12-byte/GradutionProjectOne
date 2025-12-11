@@ -125,6 +125,9 @@ namespace GraduationProjectService.Services.ProductsServices
         }
         public async Task<(List<Product>, int)> SearchProductsAsync(ProductSearchDto dto)
         {
+            var adminId  = _http.HttpContext?.User?
+    .FindFirstValue(ClaimTypes.NameIdentifier); 
+           
             var query = _ProductRepository.Query()
                 .Include(p => p.Variants)
                 .Include(p => p.ProductOptionValues)

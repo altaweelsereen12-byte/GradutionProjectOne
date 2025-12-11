@@ -19,7 +19,8 @@
           <div class="col-md-6">
             <label class="form-label fw-semibold">Base Price</label>
             <input type="number" class="form-control" [(ngModel)]="product.basePrice"
-                   name="basePrice" required [disabled]="isView"/>
+                   name="basePrice" required [disabled]="isView"
+                   min="1" step="any"/>
           </div>
 
           <div class="col-12">
@@ -105,30 +106,35 @@
               <input type="text" placeholder="SKU"
                      [(ngModel)]="v.sku"
                      name="sku{{ i }}"
-                     class="form-control" [disabled]="isView"/>
+                     class="form-control" [disabled]="isView"
+                     required minlength="3" maxlength="20" />
             </div>
 
             <div class="col-md-3">
               <input type="number" placeholder="Price"
                      [(ngModel)]="v.price"
                      name="price{{ i }}"
-                     class="form-control" [disabled]="isView"/>
+                     class="form-control" [disabled]="isView"
+                     required min="1" step="any" />
             </div>
 
             <div class="col-md-3">
               <input type="number" placeholder="Qty"
                      [(ngModel)]="v.quantity"
                      name="qty{{ i }}"
-                     class="form-control" [disabled]="isView"/>
+                     class="form-control" [disabled]="isView"
+                     required min="1" step="1" />
             </div>
 
             <div class="col-md-3">
               <input type="text" placeholder="Barcode"
                      [(ngModel)]="v.barcode"
                      name="barcode{{ i }}"
-                     class="form-control" [disabled]="isView"/>
+                     class="form-control" [disabled]="isView"
+                      pattern="[0-9]{8,15}" />
             </div>
           </div>
+
 
           <div class="mt-3">
             <label class="form-label fw-semibold">Option Values</label>
@@ -140,7 +146,7 @@
                   {{ opt.value }}
                 </option>
               </ng-container>
-           
+
             </select>
           </div>
         </div>
@@ -152,7 +158,9 @@
       <div class="d-flex justify-content-end mt-4">
   
         <button type="submit" class="btn btn-success" *ngIf="!isView"
-                [disabled]="!product.name || !product.basePrice">
+                [disabled]="!product.name || !product.basePrice||!product.optionValueIds ||
+                product.optionValueIds.length==0 
+               ">
           Save Product
         </button>
       </div>

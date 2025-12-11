@@ -7,6 +7,7 @@ import { RouterModule, ActivatedRoute } from '@angular/router';
 import { CardComponent } from '../../../../theme/shared/components/card/card.component';
 import { HttpClientModule } from '@angular/common/http';
 import { MainProductsService } from '../../../../service/main-products.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-manage-product',
@@ -20,7 +21,7 @@ export class ManageProductComponent implements OnInit {
   private ProductsService = inject(MainProductsService);
   private modalService = inject(NgbModal);
   private route = inject(ActivatedRoute); // صححت
-
+  toastr = inject(ToastrService);
   allOptionValues: OptionValueModel[] = [];
   allOptions: OptionModel[] = [];
   products: any[] = [];
@@ -194,7 +195,7 @@ export class ManageProductComponent implements OnInit {
     formData.append('basePrice', this.product.basePrice?.toString() || '0');
     formData.append('subProduct', this.product.subProduct.toString());
     if (this.product.id)
-    formData.append('id', this.product.id.toString());
+      formData.append('id', this.product.id.toString());
 
     // OptionValueIds
     this.product.optionValueIds.forEach((id, index) => {
@@ -219,38 +220,51 @@ export class ManageProductComponent implements OnInit {
       if (img.file) {
         formData.append('Images', img.file); // فقط Images بدون index
       }
-     
 
-     
+
+
     });
 
     if (this.product.id) {
-      // إذا عندنا id → تعديل المنتج
+      // تعديل المنتج
       this.ProductsService.UpdateProduct(formData).subscribe({
         next: (res) => {
-          alert('Product updated successfully!');
+          if (res && res.id) {
+            this.toastr.success('Product updated successfully ✔️');
+            console.log(res);
+          } else {
+            this.toastr.error('Failed to update product ❌');
+
+          }
+          this.toastr.success('Product updated successfully ✔️');
           console.log(res);
         },
         error: (err) => {
           console.error('Error updating product:', err);
-          alert('Failed to update product!');
+          this.toastr.error(err.error.error);
         }
       });
     } else {
-      // إذا ما عندنا id → إنشاء منتج جديد
+      // إنشاء منتج جديد
       this.ProductsService.createProduct(formData).subscribe({
         next: (res) => {
-          alert('Product added successfully!');
-          console.log(res);
+          if (res && res.id) {
+            this.toastr.success('Product added successfully ✔️');
+
+            //يرحعك على الصفحة الليست 
+            console.log(res);
+          } else {
+            this.toastr.error(res.error);
+
+          }
         },
         error: (err) => {
           console.error('Error creating product:', err);
-          alert('Failed to create product!');
+          this.toastr.error(err.error.error);
         }
       });
     }
   }
-
 
 
   saveProduct() {

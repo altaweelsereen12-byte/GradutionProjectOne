@@ -9,6 +9,7 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 import { JwtInterceptor } from './app/service/jwt.interceptor';
 import { routes } from './app/app-routing.module';
+import { provideToastr } from 'ngx-toastr';
 
 if (environment.production) {
   enableProdMode();
@@ -19,6 +20,31 @@ bootstrapApplication(AppComponent, {
     provideHttpClient(
       withInterceptors([JwtInterceptor])
     ),
-    provideAnimations()
+    provideAnimations(),
+    provideToastr({
+      positionClass: 'toast-top-right',
+      timeOut: 3000,
+      progressBar: true,
+      closeButton: true,
+    })
+
   ]
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

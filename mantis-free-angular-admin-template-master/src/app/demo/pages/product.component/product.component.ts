@@ -10,7 +10,7 @@ import { CardComponent } from '../../../theme/shared/components/card/card.compon
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { MainProductsService } from '../../../service/main-products.service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-
+import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-product.component',
   imports: [RouterModule, FormsModule, HttpClientModule, CommonModule,
@@ -29,11 +29,14 @@ export class ProductComponent {
   totalPages: number = 1;
   page: number = 1;
   private modalService = inject(NgbModal);
+  toastr = inject(ToastrService);
+
   product: ProductCreateDto = new ProductCreateDto();
   imagePreviews: string[] = [];
     route: any;
   id: number;
   subProducts: SubProductModel[]
+
   constructor() {
     this.filters = new SearchFilterModel();
     this.filters.pageSize = 10;
