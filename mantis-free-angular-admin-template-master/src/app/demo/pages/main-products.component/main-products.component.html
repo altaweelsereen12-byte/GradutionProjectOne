@@ -3,6 +3,7 @@
     <app-card cardTitle="Main Products">
       <div class="row">
         <div class="col-12">
+
           <button class="btn btn-primary" (click)="open(content)">
             Add 
           </button>
@@ -52,7 +53,13 @@
   <div class="modal-body">
     <div class="mb-3">
       <label>Name:</label>
-      <input type="text" class="form-control" [(ngModel)]="mainProductInput.name">
+      <input type="text" class="form-control" [(ngModel)]="mainProductInput.name"
+             name="name"
+             required
+             #name="ngModel">
+      <div *ngIf="name.invalid && name.touched" class="text-danger mt-1">
+        Name is required
+      </div>
     </div>
 
     <div class="mb-3">

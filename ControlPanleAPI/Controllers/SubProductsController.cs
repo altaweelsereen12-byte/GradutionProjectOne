@@ -32,7 +32,7 @@ namespace ControlPanelAPI.Controllers
                     Id = sp.Id,
                     Name = sp.Name,
                     Description = sp.Description,
-                    IsDeleted = sp.IsDeleted,
+                    //IsDeleted = sp.IsDeleted,
                     MainProductId = sp.MainProductId
                 });
             }
@@ -47,7 +47,6 @@ namespace ControlPanelAPI.Controllers
             {
                 Name = dto.Name,
                 Description = dto.Description,
-                IsDeleted = dto.IsDeleted,
                 MainProductId = dto.MainProductId
             };
 
@@ -63,7 +62,6 @@ namespace ControlPanelAPI.Controllers
                 Id = dto.Id,
                 Name = dto.Name,
                 Description = dto.Description,
-                IsDeleted = dto.IsDeleted,
                 MainProductId = dto.MainProductId
             };
 

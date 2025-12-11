@@ -125,6 +125,9 @@ namespace GraduationProjectService.Services.ProductsServices
         }
         public async Task<(List<Product>, int)> SearchProductsAsync(ProductSearchDto dto)
         {
+            var adminId  = _http.HttpContext?.User?
+    .FindFirstValue(ClaimTypes.NameIdentifier); 
+           
             var query = _ProductRepository.Query()
                 .Include(p => p.Variants)
                 .Include(p => p.ProductOptionValues)
@@ -166,12 +169,20 @@ namespace GraduationProjectService.Services.ProductsServices
 
             return (products, totalCount);
         }
-
+        public string ConvertToBase64(IFormFile file)
+        {
+            using (var ms = new MemoryStream())
+            {
+                file.CopyTo(ms);
+                byte[] fileBytes = ms.ToArray();
+                return Convert.ToBase64String(fileBytes);
+            }
+        }
         public async Task<Product> CreateProductAsync(ProductCreateDto dto)
         {
             // Ownership check done by Validator for seller presence; but here we can load seller
             var adminId = _http.HttpContext?.User?
-            .FindFirstValue(JwtRegisteredClaimNames.Sub);
+    .FindFirstValue(ClaimTypes.NameIdentifier);
 
             try
             {
@@ -180,7 +191,8 @@ namespace GraduationProjectService.Services.ProductsServices
                     AdminId = int.Parse(adminId),
                     Name = dto.Name,
                     Description = dto.Description,
-                    BasePrice = dto.BasePrice
+                    BasePrice = dto.BasePrice,
+                    SubProductId=dto.SubProduct,
                 };
 
                 _ProductRepository.Add(product);
@@ -189,10 +201,14 @@ namespace GraduationProjectService.Services.ProductsServices
                 {
                     foreach (var img in dto.Images)
                     {
+                        using var ms = new MemoryStream();
+                        await img.CopyToAsync(ms);
+                        var base64 = Convert.ToBase64String(ms.ToArray());
+
                         _ProductImagesRepository.Add(new ProductImage
                         {
                             ProductId = product.Id,
-                            ImageUrl = img.ImageUrl,
+                            ImageUrl = base64,
                             CreatedAt = DateTime.Now
                         });
                     }
@@ -271,94 +287,139 @@ namespace GraduationProjectService.Services.ProductsServices
                 throw;
             }
         }
-        public async Task<Product> UpdateProductAsync(ProductUpdateDto dto)
+        public async Task<Product> UpdateProductAsync( ProductCreateDto dto)
         {
-            // جلب المنتج مع المتغيرات والخيارات
-            var product = await _ProductRepository.Query()
-                .Include(p => p.Variants).ThenInclude(v => v.VariantOptions)
-                .Include(p => p.ProductOptionValues)
-                .FirstOrDefaultAsync(p => p.Id == dto.Id);
+            var product =  _ProductRepository.Query().FirstOrDefault(x=>x.Id==dto.Id);
+            if (product == null) throw new Exception("Product not found");
 
-            if (product == null)
-                throw new Exception("Product not found.");
+            // Update basic info
+            product.Name = dto.Name;
+            product.Description = dto.Description;
+            product.BasePrice = dto.BasePrice;
+            product.SubProductId = dto.SubProduct;
 
+            _ProductRepository.Update(product);
+            await _ProductRepository.SaveAsync();
 
-            // Concurrency check
-            
-            try
+            // Update images
+            if (dto.Images?.Any() == true)
             {
-                // تحديث الخصائص الأساسية
-                product.Name = dto.Name;
-                product.Description = dto.Description;
-                product.BasePrice = dto.BasePrice;
+                // حذف الصور القديمة
+                var oldImages = _ProductImagesRepository.Query()
+                                    .Where(pi => pi.ProductId == product.Id)
+                                    .ToList();
+                _ProductImagesRepository.Delete(oldImages);
+                await _ProductImagesRepository.SaveAsync();
 
-                // تحديث ProductOptionValues
-
-
-
-                _ProductOptionValueRepository.Delete(product.ProductOptionValues);
-                if (dto.OptionValueIds?.Any() == true)
+                // إضافة الصور الجديدة
+                foreach (var img in dto.Images)
                 {
-                    foreach (var valId in dto.OptionValueIds)
+                    using var ms = new MemoryStream();
+                    await img.CopyToAsync(ms);
+                    var base64 = Convert.ToBase64String(ms.ToArray());
+
+                    _ProductImagesRepository.Add(new ProductImage
                     {
-                        _ProductOptionValueRepository.Add(new ProductOptionValue
+                        ProductId = product.Id,
+                        ImageUrl = base64,
+                        CreatedAt = DateTime.Now
+                    });
+                }
+                await _ProductImagesRepository.SaveAsync();
+            }
+
+            // Update product option values
+            if (dto.OptionValueIds?.Any() == true)
+            {
+                var existingOptionValues = _OptionValuesRepository.Query()
+                    .Where(v => dto.OptionValueIds.Contains(v.Id))
+                    .Select(v => v.Id)
+                    .ToList();
+
+                var missing = dto.OptionValueIds.Except(existingOptionValues).ToList();
+                if (missing.Any())
+                    throw new Exception($"Some option values not found: {string.Join(',', missing)}");
+
+                // حذف القديم وربط الجديد
+                var oldOptions = _ProductOptionValueRepository.Query()
+                                    .Where(pv => pv.ProductId == product.Id)
+                                    .ToList();
+                _ProductOptionValueRepository.Delete(oldOptions);
+
+                foreach (var valId in existingOptionValues)
+                {
+                    _ProductOptionValueRepository.Add(new ProductOptionValue
+                    {
+                        ProductId = product.Id,
+                        OptionValueId = valId
+                    });
+                }
+                await _ProductOptionValueRepository.SaveAsync();
+            }
+
+            // Update variants
+            foreach (var v in dto.Variants)
+            {
+                ProductVariant variant = null;
+                if (v.Id > 0)
+                {
+                    // تعديل Variant موجود
+                    variant =  _ProductVariantsRepository.Query().FirstOrDefault(x => x.Id==v.Id.Value);
+                    if (variant == null) throw new Exception($"Variant not found: {v.Id}");
+                }
+                else
+                {
+                    // إضافة Variant جديد
+                    variant = new ProductVariant { ProductId = product.Id };
+                    _ProductVariantsRepository.Add(variant);
+                }
+
+                // تحقق من SKU uniqueness
+                if (!string.IsNullOrEmpty(v.SKU))
+                {
+                    var exists = await _ProductVariantsRepository
+                        .Any(x => x.SKU == v.SKU && x.Id != variant.Id);
+                    if (exists) throw new Exception($"SKU already exists: {v.SKU}");
+                }
+
+                variant.SKU = v.SKU;
+                variant.Price = v.Price;
+                variant.Quantity = v.Quantity;
+                variant.Barcode = v.Barcode;
+                variant.ImageUrl = v.ImageUrl;
+
+                _ProductVariantsRepository.Update(variant);
+                await _ProductVariantsRepository.SaveAsync();
+
+                // Update variant options
+                if (v.OptionValueIds?.Any() == true)
+                {
+                    var vals = _OptionValuesRepository.Query()
+                                .Where(ov => v.OptionValueIds.Contains(ov.Id))
+                                .Select(ov => ov.Id)
+                                .ToList();
+                    if (vals.Count != v.OptionValueIds.Length)
+                        throw new Exception("Invalid option value id in variant");
+
+                    // حذف القديم وربط الجديد
+                    var oldVariantOptions = _VariantOptionRepository.Query()
+                                                .Where(vo => vo.VariantId == variant.Id)
+                                                .ToList();
+                    _VariantOptionRepository.Delete(oldVariantOptions);
+
+                    foreach (var valId in vals)
+                    {
+                        _VariantOptionRepository.Add(new VariantOption
                         {
-                            ProductId = product.Id,
+                            VariantId = variant.Id,
                             OptionValueId = valId
                         });
                     }
+                    await _VariantOptionRepository.SaveAsync();
                 }
-
-                // تحديث Variants
-                foreach (var variantDto in dto.Variants)
-                {
-                    var variant = product.Variants.FirstOrDefault(v => v.Id == variantDto.Id);
-                    if (variant == null)
-                    {
-                        // إضافة Variant جديد
-                        variant = new ProductVariant
-                        {
-                            ProductId = product.Id,
-                            SKU = variantDto.SKU,
-                            Price = variantDto.Price,
-                            Quantity = variantDto.Quantity
-                        };
-                        _ProductVariantsRepository.Add(variant);
-                        await _ProductVariantsRepository.SaveAsync();
-                    }
-                    else
-                    {
-                        // تعديل Variant موجود
-                        variant.SKU = variantDto.SKU;
-                        variant.Price = variantDto.Price;
-                        variant.Quantity = variantDto.Quantity;
-                    }
-
-                    // تعديل VariantOptions
-                    
-                    _VariantOptionRepository.Delete(variant.VariantOptions);
-                    if (variantDto.OptionValueIds?.Any() == true)
-                    {
-                        foreach (var valId in variantDto.OptionValueIds)
-                        {
-                            _VariantOptionRepository.Add(new VariantOption
-                            {
-                                VariantId = variant.Id,
-                                OptionValueId = valId
-                            });
-                        }
-                    }
-                }
-
-                await _ProductRepository.SaveAsync();
-                await _VariantOptionRepository.SaveAsync();
-
-                return product;
             }
-            catch
-            {
-                throw;
-            }
+
+            return product;
         }
 
 

@@ -119,7 +119,7 @@ namespace GraduationProjectService.Services.AuthService
         private string GenerateJwtToken(Admin admin)
         {
             var claims = new[]
-            {
+            {new Claim(ClaimTypes.NameIdentifier, admin.Id.ToString()),
             new Claim(JwtRegisteredClaimNames.Sub, admin.Id.ToString()),
             new Claim(JwtRegisteredClaimNames.UniqueName, admin.FirstName+" "+admin.LastName),
             new Claim(JwtRegisteredClaimNames.GivenName, ((RoleEnum)admin.RoleId).ToString())

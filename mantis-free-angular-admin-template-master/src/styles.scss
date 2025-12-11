@@ -36,3 +36,71 @@ File: style.css
 @import 'scss/themes/layouts/footer/footer.scss';
 
 @import 'scss/themes/preset-style.scss';
+
+/* يظهر الخطأ فقط بعد التفاعل مع الحقل */
+input.ng-invalid.ng-touched,
+textarea.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched {
+  border: 2px solid #e74c3c; // إطار أحمر عند الخطأ
+  background-color: #fdecea; // خلفية فاتحة
+  color: #c0392b;
+  border-radius: 4px;
+  padding: 0.5rem;
+  transition: border 0.3s, background-color 0.3s;
+}
+.form-control .ng-invalid {
+  border: 2px solid #e74c3c; // إطار أحمر عند الخطأ
+  background-color: #fdecea; // خلفية فاتحة
+  color: #c0392b;
+  border-radius: 4px;
+  padding: 0.5rem;
+  transition: border 0.3s, background-color 0.3s;
+}
+/* الحقول الصحيحة بعد التفاعل */
+input.ng-valid.ng-touched,
+textarea.ng-valid.ng-touched,
+select.ng-valid.ng-touched {
+  border: 2px solid #2ecc71;
+  background-color: #eafaf1;
+  color: #27ae60;
+}
+
+/* الحقول عند الفتح (لم يتم لمسها بعد) */
+input.ng-invalid:not(.ng-touched),
+textarea.ng-invalid:not(.ng-touched),
+select.ng-invalid:not(.ng-touched) {
+  border: 1px solid #ccc; // إطار عادي بدون خطأ
+  background-color: #fff; // خلفية عادية
+}
+/* ------------------- */
+/* الحقول عند التحميل لأول مرة */
+.form-control.ng-untouched.ng-pristine.ng-invalid {
+  border: 1px solid #ccc; /* إطار طبيعي */
+  background-color: #fff; /* خلفية طبيعية */
+  color: #000; /* نص طبيعي */
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+  transition: all 0.3s ease-in-out;
+}
+
+/* الحقول بعد التفاعل وتركها فارغة */
+.form-control.ng-invalid.ng-touched {
+  border: 2px solid #e74c3c; /* إطار أحمر */
+  background-color: #fdecea; /* خلفية فاتحة */
+  color: #c0392b; /* نص أحمر */
+}
+
+/* الحقول الصحيحة بعد التفاعل لا يتغير لونها (تبقى عادية) */
+.form-control.ng-valid.ng-touched {
+  border: 1px solid #ccc; /* نفس الإطار الطبيعي */
+  background-color: #fff; /* نفس الخلفية */
+  color: #000; /* نفس النص */
+}
+
+/* رسالة الخطأ */
+.invalid-message {
+  color: #e74c3c;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+  font-style: italic;
+}

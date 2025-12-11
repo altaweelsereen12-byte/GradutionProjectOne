@@ -17,16 +17,19 @@ namespace ControlPanleAPI.Controllers
         private readonly IRepository<Product> _ProductsRepository;
         private readonly IRepository<Option> _OptionRepository;
         private readonly IRepository<OptionValue> _OptionValueRepository;
+        private readonly IRepository<SubProduct> _SubProductRepository;
 
     public ProductsController(IProductsService ProductsService,
         IRepository<Product> ProductsRepository,
         IRepository<Option> OptionRepository,
-        IRepository<OptionValue> OptionValueRepository) {
+        IRepository<OptionValue> OptionValueRepository,
+        IRepository<SubProduct> SubProductRepository) {
 
             _ProductsService = ProductsService;
             _OptionRepository= OptionRepository;    
             _ProductsRepository = ProductsRepository;
             _OptionValueRepository = OptionValueRepository;
+            _SubProductRepository = SubProductRepository;
         }
 
 
@@ -62,7 +65,8 @@ namespace ControlPanleAPI.Controllers
                 Name = p.Name,
                 Description = p.Description,
                 BasePrice = p.BasePrice,
-                SubProduct=new SubProductrResultDto
+                SubProduct= p.SubProduct.Id,
+                SubProductResult= new SubProductrResultDto
                 {
                     Id=p.SubProduct?.Id,
                     Name=p.SubProduct?.Name,
@@ -99,7 +103,7 @@ namespace ControlPanleAPI.Controllers
         [HttpPost]
         [Route("CreateProduct")]//name api
 
-        public async Task<IActionResult> CreateProduct([FromBody] ProductCreateDto dto)
+        public async Task<IActionResult> CreateProduct([FromForm] ProductCreateDto dto)
         {
             // Model validation handled by FluentValidation pipeline (registered)
             try
@@ -125,12 +129,8 @@ namespace ControlPanleAPI.Controllers
                     Name = p.Name,
                     Description = p.Description,
                     BasePrice = p.BasePrice,
-                    SubProduct = new SubProductrResultDto
-                    {
-                        Id = p.SubProduct.Id,
-                        Name = p.SubProduct.Name,
-                        MainProduct = p.SubProduct.MainProduct.Adapt<MainProductsDto>(), 
-                    },
+                    SubProduct =  p.SubProduct.Id,
+                    SubProductResult = p.Adapt<SubProductrResultDto>(),
                     Images = p.ProductImages.Adapt<List<ImageBase64Dto>>(),
                     Variants = p.Variants.Select(v => new VariantDto
                     {
@@ -161,6 +161,20 @@ namespace ControlPanleAPI.Controllers
             return Ok(option);
         }
         [HttpGet]
+        [Route("getsubProducts")]//name api
+        public async Task<IActionResult> SubProducts()
+        {
+            var option = _SubProductRepository.Query().Select(x => new SubProductDto
+            {
+                Id = x.Id,
+                Name = x.Name,
+            });
+
+
+            return Ok(option);
+        }
+
+        [HttpGet]
         [Route("optionValues")]//name api
         public async Task<IActionResult> optionValues()
         {
@@ -179,7 +193,7 @@ namespace ControlPanleAPI.Controllers
         [HttpPost]
         [Route("UpdateProduct")]//name api
 
-        public async Task<IActionResult> UpdateProduct([FromBody] ProductUpdateDto dto)
+        public async Task<IActionResult> UpdateProduct([FromForm] ProductCreateDto dto)
         {
           
 
