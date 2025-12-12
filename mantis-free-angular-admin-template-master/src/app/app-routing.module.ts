@@ -11,7 +11,7 @@ export const routes: Routes = [
   {
     path: '',
     component: AdminComponent,
-    canActivateChild: [AuthGuard],
+    //canActivateChild: [AuthGuard],
     children: [
       {
         path: '',
@@ -26,35 +26,38 @@ export const routes: Routes = [
       {
         path: 'mainproducts',
         loadComponent: () =>
-          import('./demo/pages/main-products.component/main-products.component').then((c) => c.MainProductsComponent)
+          import('./demo/pages/main-products.component/main-products.component').then(
+            (c) => c.MainProductsComponent
+          )
       },
       {
         path: 'products',
         loadComponent: () =>
-          import('./demo/pages/product.component/product.component').then((c) => c.ProductComponent)
+          import('./demo/pages/product.component/product.component').then(
+            (c) => c.ProductComponent
+          )
       },
       {
         path: 'product/manage',
         loadComponent: () =>
-          import('./demo/pages/product.component/manage-product.component/manage-product.component').then((c) => c.ManageProductComponent),
-
+          import('./demo/pages/product.component/manage-product.component/manage-product.component').then(
+            (c) => c.ManageProductComponent
+          )
       },
-      {
-        path: 'product/view/manage/:id',
-        loadComponent: () =>
-          import('./demo/pages/product.component/manage-product.component/manage-product.component').then((c) => c.ManageProductComponent),
-        data: { isView: true }  
-
-      },
-
       {
         path: 'product/manage/:id',
         loadComponent: () =>
           import('./demo/pages/product.component/manage-product.component/manage-product.component').then(
             (c) => c.ManageProductComponent
           )
+      },
+      {
+        path: 'sub-products',
+        loadComponent: () =>
+          import('./demo/pages/sub-products/sub-products-list.component').then(
+            (c) => c.SubProductsListComponent
+          )
       }
-
     ]
   },
 
@@ -65,25 +68,30 @@ export const routes: Routes = [
       {
         path: 'login',
         loadComponent: () =>
-          import('./demo/pages/authentication/auth-login/auth-login.component').then((c) => c.AuthLoginComponent)
+          import('./demo/pages/authentication/auth-login/auth-login.component').then(
+            (c) => c.AuthLoginComponent
+          )
       },
       {
         path: 'register',
         loadComponent: () =>
-          import('./demo/pages/authentication/auth-register/auth-register.component').then((c) => c.AuthRegisterComponent)
+          import('./demo/pages/authentication/auth-register/auth-register.component').then(
+            (c) => c.AuthRegisterComponent
+          )
       },
       {
         path: 'forgotpassword',
         loadComponent: () =>
-          import('./demo/pages/authentication/forgot-password.component/forgot-password.component').then((c) => c.ForgotPasswordComponent)
+          import('./demo/pages/authentication/forgot-password.component/forgot-password.component').then(
+            (c) => c.ForgotPasswordComponent
+          )
       }
     ]
   }
 ];
 
-
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
 })
-export class AppRoutingModule {}
+export class AppRoutingModule { }
