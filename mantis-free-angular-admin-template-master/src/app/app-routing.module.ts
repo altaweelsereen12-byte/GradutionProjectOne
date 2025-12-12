@@ -59,7 +59,16 @@ export const routes: Routes = [
   path: 'mainproducts',
   loadComponent: () =>
     import('./demo/pages/main-products.component/main-products.component').then(c => c.MainProductsComponent)
+} ,
+{
+  path: 'admin-list',
+  loadComponent: () => import('./demo/pages/admin-list.component/admin-list.component').then(c => c.AdminListComponent)
+},
+{
+  path: 'admin-profile',
+  loadComponent: () => import('./demo/pages/admin-profile.component/admin-profile.component').then(c => c.AdminProfileComponent)
 }
+
 
     ]
   },

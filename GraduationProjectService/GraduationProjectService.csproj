@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\GraduationProjectInfastructure\GraduationProjectInfastructure.csproj" />
+    <ProjectReference Include="..\GraduationProjectDomain\GraduationProjectDomain.csproj" />
   </ItemGroup>
 
 </Project>

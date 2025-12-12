@@ -28,6 +28,46 @@ namespace ControlPanleAPI.Controllers
         {
             return _adminService.AdminList();
         }
+        // 2️⃣ جلب إدمن بالـ Id → مهم لصفحة admin-profile
+[HttpGet("getAdmin/{id}")]
+public Admin GetAdminById(int id)
+{
+    return _adminService.GetAdminById(id);
+}
+
+    // 3️⃣  إنشاء وإضافة إدمن جديد
+[HttpPost("createAdmin")]
+public IActionResult CreateAdmin([FromBody] AdminDto dto)
+{
+    var result = _adminService.CreateAdmin(dto);
+    if (result == null)
+        return BadRequest("Failed to create admin");
+
+    return Ok(result);
+}
+    // 4️⃣ لاحقاً: تحديث بيانات الإدمن
+[HttpPut("updateAdmin/{id}")]
+public IActionResult UpdateAdmin(int id, [FromBody] AdminDto dto)
+{
+    var result = _adminService.UpdateAdmin(id, dto);
+    if (result == null)
+        return NotFound("Admin not found");
+
+    return Ok(result);
+}
+
+//حذف ادمن 
+[HttpDelete("deleteAdmin/{id}")] 
+public IActionResult DeleteAdmin(int id)
+{
+    var result = _adminService.DeleteAdmin(id);
+    if(!result) return NotFound("Admin not found");
+    return Ok();
+}
+
+
+
+
 
 
         // -------------------------------
