@@ -24,8 +24,10 @@ namespace GraduationProjectDomain.Entity
         public virtual DbSet<Option> Options { get; set; }
         public virtual DbSet<SubProduct> SubProducts { get; set; }
         public virtual DbSet<ProductImage>  ProductImages { get; set; }
+       
         protected override void OnModelCreating(ModelBuilder modelBuilder)
-        {
+        { 
+            modelBuilder.Entity<MainProduct>() .HasQueryFilter(p => !p.IsDeleted);
         }
     }
 }

@@ -3,7 +3,7 @@ import { OptionModel, OptionValueModel, ProductCreateDto, SubProductModel } from
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterModule, ActivatedRoute } from '@angular/router';
+import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { CardComponent } from '../../../../theme/shared/components/card/card.component';
 import { HttpClientModule } from '@angular/common/http';
 import { MainProductsService } from '../../../../service/main-products.service';
@@ -20,8 +20,10 @@ export class ManageProductComponent implements OnInit {
 
   private ProductsService = inject(MainProductsService);
   private modalService = inject(NgbModal);
-  private route = inject(ActivatedRoute); // صححت
+  private route = inject(ActivatedRoute);
+  // صححت
   toastr = inject(ToastrService);
+  private router = inject(Router);
   allOptionValues: OptionValueModel[] = [];
   allOptions: OptionModel[] = [];
   products: any[] = [];
@@ -250,6 +252,10 @@ export class ManageProductComponent implements OnInit {
         next: (res) => {
           if (res && res.id) {
             this.toastr.success('Product added successfully ✔️');
+            setTimeout(() => {
+              this.router.navigate(['/products']);
+            }, 3000);
+
 
             //يرحعك على الصفحة الليست 
             console.log(res);

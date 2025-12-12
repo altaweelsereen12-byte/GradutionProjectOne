@@ -2,7 +2,8 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { MainProductsFilterModel, MainProductsModel } from '../model-view/Main_products_model';
 import { Observable } from 'rxjs';
-import { OptionModel, OptionValueModel,  ProductCreateDto, ProductResultItemDto, SearchFilterModel, SearchProductResultDto, SubProductModel } from '../model-view/product_model';
+import { OptionModel, OptionValueModel,  ProductResultItemDto, SearchFilterModel, SearchProductResultDto, SubProductModel } from '../model-view/product_model';
+import { admainModel } from '../model-view/admain_model';
 
 @Injectable({
   providedIn: 'root'
@@ -22,6 +23,8 @@ export class MainProductsService {
   private ProductsCreateUrl = 'https://localhost:44343/api/products/CreateProduct'
   private getProductUrl = 'https://localhost:44343/api/products/GetProduct'
   private UpdateProductUrl ='https://localhost:44343/api/products/UpdateProduct'
+  private admainUrl = 'https://localhost:44343/api/Admin/listAdmins '
+  private DeleteUrl ='https://localhost:44343/api/Products/Delete'
 
   mainProducts(mainProductInput: MainProductsFilterModel): Observable<MainProductsModel[]> {
     return this.http.post<MainProductsModel[]>(this.mainProductsUrl, mainProductInput);
@@ -35,6 +38,7 @@ export class MainProductsService {
     return this.http.post<any>(this.EditModelUrl, mainProductInput);
 
   } 
+
   getOptionSelect() {
     return this.http.get<OptionModel[]>(this.OptionListlUrl);
 
@@ -42,6 +46,11 @@ export class MainProductsService {
   }
   subProductsSelect() {
     return this.http.get<SubProductModel[]>(this.subProductlUrl);
+
+
+  }
+  admainsSelect() {
+    return this.http.get<admainModel[]>(this.admainUrl);
 
 
   }
@@ -80,6 +89,11 @@ export class MainProductsService {
   UpdateProduct(product: FormData): Observable<any> {
     return this.http.post<any>(this.UpdateProductUrl, product);
   }
+
+  deleteMainProduct(id: number): Observable<any> {
+    return this.http.get<any>(this.DeleteUrl+ '/' + id);
+  }
+
 
 
   constructor() { }

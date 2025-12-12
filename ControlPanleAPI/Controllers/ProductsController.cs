@@ -100,6 +100,18 @@ namespace ControlPanleAPI.Controllers
 
         }
 
+        [HttpGet]
+        [Route("Delete/{id}")] // اسم الـ API
+        public async Task<IActionResult> Delete( int id)
+        {
+            var (success, message) = await _ProductsService.Delete(id); 
+            return Ok(new { success = success, message = message });
+        }
+
+
+
+
+
         [HttpPost]
         [Route("CreateProduct")]//name api
 
@@ -218,6 +230,34 @@ namespace ControlPanleAPI.Controllers
 
 
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 

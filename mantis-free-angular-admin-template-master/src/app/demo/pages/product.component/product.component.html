@@ -1,15 +1,13 @@
 <div class="row">
   <div class="col-12">
     <app-card cardTitle="Products">
-      <div class="col-12 d-flex justify-content-end">
+      <div class="col-12 d-flex justify-content-end gap-2">
 
-        <button class="btn btn-primary" [routerLink]="['/product/manage']">
-          Add Product
-        </button>
-      
-
-      </div>
-
+       
+        <div class="col-12 d-flex justify-content-end"> <button class="btn btn-outline-primary"
+           [routerLink]="['/product/manage']"> <i class="fa-solid fa-plus"></i>Add </button>
+        </div>
+        </div>
       <!-- ===== Search Products ===== -->
       <div class="search-container">
         <form (ngSubmit)="searchProducts()" #form="ngForm" class="search-form">
@@ -20,15 +18,34 @@
             <input type="text" [(ngModel)]="filters.query" name="query" placeholder="Product name or description" />
           </div>
 
+          <div class="form-group">
+            <label>Sub Products </label>
+            <select [(ngModel)]="filters.subProduct" class="form-select" name="subProduct">
+              <option *ngFor="let sp of subProducts" [value]="sp.id">
+                {{ sp.name }}
+              </option>
+            </select>
+
+          </div>
+          <div class="form-group">
+            <label>Admains </label>
+            <select [(ngModel)]="filters.admainId" class="form-select" name="admains">
+              <option *ngFor="let sp of admains" [value]="sp.id">
+                {{ sp.username }}
+              </option>
+            </select>
+
+          </div>
           <!-- Price Range -->
           <div class="form-group price-range">
             <div>
               <label>Min Price</label>
-              <input type="number" [(ngModel)]="filters.minPrice" name="minPrice"required />
+              <input type="number" [(ngModel)]="filters.minPrice" name="minPrice" required min="0" step="any" />
             </div>
+
             <div>
               <label>Max Price</label>
-              <input type="number" [(ngModel)]="filters.maxPrice" name="maxPrice" />
+              <input type="number" [(ngModel)]="filters.maxPrice" name="maxPrice" min="0" step="any" />
             </div>
           </div>
 
@@ -52,8 +69,13 @@
               <option value="priceDesc">Highest Price</option>
             </select>
           </div>
+          <div class="col-12 d-flex justify-content-end">
+            <button type="submit" class=" btn-search">
+              <i class="fa-solid fa-magnifying-glass"></i>
 
-          <button type="submit" class="btn-search">Search</button>
+            </button>
+          </div>
+
         </form>
       </div>
 
@@ -81,15 +103,15 @@
 
           <div class="card-footer">
             <span class="qty">Quantity: {{ getTotalQuantity(product.variants) }}</span>
-              <button class="btn btn-link m-1" [routerLink]="['/product/view/manage', product.id]">
-                <i class="fa-solid fa-eye"></i>
-              </button>
-              <button class="btn btn-link" [routerLink]="['/product/manage', product.id]">
-                <i class="fa-solid fa-pen-to-square"></i>
+            <button class="btn btn-link m-1" [routerLink]="['/product/view/manage', product.id]">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+            <button class="btn btn-link" [routerLink]="['/product/manage', product.id]">
+              <i class="fa-solid fa-pen-to-square"></i>
 
-              </button>
-           
-           
+            </button>
+
+
           </div>
 
         </div>

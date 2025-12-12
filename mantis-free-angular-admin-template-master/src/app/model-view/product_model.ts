@@ -6,6 +6,8 @@ export class SearchFilterModel{
   sortBy: string;
   page: number;
   pageSize: number;
+  subProduct: number;
+  admainId: number;
 
 }
 export class OptionModel {

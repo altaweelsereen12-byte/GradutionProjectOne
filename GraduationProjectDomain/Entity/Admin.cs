@@ -9,7 +9,9 @@ namespace GraduationProjectDomain.Entity
 { 
         public class Admin
         {
-            public int Id { get; set; }
+     
+
+        public int Id { get; set; }
 
             public string Username { get; set; } = null!;
 

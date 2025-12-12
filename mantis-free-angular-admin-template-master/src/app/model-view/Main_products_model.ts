@@ -6,6 +6,7 @@ export class MainProductsModel {
   description: string;
   createdDate: Date;
   createdBy: number;
+  isDeleted: boolean;
 }
 export class MainProductsFilterModel {
  

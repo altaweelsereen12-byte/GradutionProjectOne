@@ -15,6 +15,7 @@ namespace GraduationProjectService.Services.ProductsServices
 {
     public class ProductsService : IProductsService
     {
+
         private readonly IRepository<MainProduct> _MainProductsRepository;
         private readonly IRepository<Admin> _AdminRepository;
         private readonly IRepository<Product> _ProductRepository;
@@ -123,16 +124,77 @@ namespace GraduationProjectService.Services.ProductsServices
 
 
         }
+
+        public async Task<(bool Success, string Message)> Delete(int id)
+        {
+            // تحقق إذا المعرف موجود
+            var mainProduct = _MainProductsRepository.Query().FirstOrDefault(a => a.Id == id);
+
+            if (mainProduct == null)
+            {
+                return (false, "Product does not exist");
+            }
+
+            // الحذف المنطقي
+            mainProduct.IsDeleted = true;
+
+            _MainProductsRepository.Delete(mainProduct);
+            await _MainProductsRepository.SaveAsync();
+
+            return (true, "Product deleted successfully");
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         public async Task<(List<Product>, int)> SearchProductsAsync(ProductSearchDto dto)
         {
-            var adminId  = _http.HttpContext?.User?
-    .FindFirstValue(ClaimTypes.NameIdentifier); 
-           
+            var adminId = _http.HttpContext?.User?.FindFirstValue(ClaimTypes.NameIdentifier);
+                bool isSuperAdmin = false;
+
+            var adminDetails = _AdminRepository.Query()
+                .FirstOrDefault(d => d.Id == int.Parse(adminId));
+
+            if (adminDetails != null)
+            {
+               
+                if (adminDetails.RoleId == 1)
+                {
+                     isSuperAdmin=true;
+                }
+
+                else isSuperAdmin= false;
+            }
+
+          
+
+
             var query = _ProductRepository.Query()
                 .Include(p => p.Variants)
                 .Include(p => p.ProductOptionValues)
-                .Include(p=>p.ProductImages)
+                .Include(p=>p.ProductImages)                             
+                .Include(x => x.SubProduct).ThenInclude(x=>x.MainProduct)
+
                 .AsQueryable();
+
+            if (isSuperAdmin != false)
+            {
+                query = query.Where(i => i.AdminId == int.Parse(adminId));
+            }
 
             // البحث بالاسم أو الوصف
             if (!string.IsNullOrWhiteSpace(dto.Query))
@@ -145,6 +207,11 @@ namespace GraduationProjectService.Services.ProductsServices
                 query = query.Where(p => p.BasePrice >= dto.MinPrice.Value);
             if (dto.MaxPrice.HasValue)
                 query = query.Where(p => p.BasePrice <= dto.MaxPrice.Value);
+            if( dto.SubProduct.HasValue)
+                query = query.Where(p => p.SubProductId >= dto.SubProduct.Value);
+            if(dto.AdminId.HasValue)
+                query = query.Where(p => p.AdminId >= dto.AdminId.Value);
+
 
             // فلترة حسب خيارات (OptionValueIds)
             if (dto.OptionValueIds != null && dto.OptionValueIds.Any())
