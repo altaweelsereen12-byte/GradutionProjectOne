@@ -50,9 +50,10 @@ export const routes: Routes = [
           import('./demo/pages/product.component/manage-product.component/manage-product.component').then(
             (c) => c.ManageProductComponent
           )
+      
       },
       {
-        path: 'sub-products',
+        path: 'subproducts',
         loadComponent: () =>
           import('./demo/pages/sub-products/sub-products-list.component').then(
             (c) => c.SubProductsListComponent

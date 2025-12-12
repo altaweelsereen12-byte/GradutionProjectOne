@@ -42,11 +42,11 @@
 
       .auth-form {
         flex-direction: column;
-        background: url('../../../../../assets/images/authentication/img-auth-bg.svg');
+        background: url('../../../../../assets/images/p7.png');
         min-height: 100vh;
         padding: 24px;
         background-repeat: no-repeat;
-        background-size: auto 82%;
+        background-size: auto 60%;
         background-position: left bottom;
         position: relative;
         justify-content: space-between;
@@ -62,7 +62,7 @@
           width: 100%;
           height: 100%;
           background: rgba($white, 0.2);
-          backdrop-filter: blur(16px);
+          backdrop-filter: blur(3px);
         }
       }
     }

@@ -1,3 +1,5 @@
+import { MainProductsModel } from "./Main_products_model";
+
 export class SearchFilterModel{
   query: string
   minPrice: number
@@ -18,6 +20,9 @@ export class OptionModel {
 export class SubProductModel {
   id: number;
   name: string
+  description: string
+  mainProductId: number;
+  mainProduct: MainProductsModel;
 }
 export class OptionValueModel {
 

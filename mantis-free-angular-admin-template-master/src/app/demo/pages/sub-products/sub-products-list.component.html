@@ -1,34 +1,99 @@
-<div class="card">
-  <div class="card-body">
-    <h5 class="card-title mb-4">Sub Products</h5>
 
-    <table class="table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Name</th>
-          <th>Description</th>
-          <th>Is Deleted</th>
-        </tr>
-      </thead>
-      <tbody>
+<div class="row">
+  <div class="col-sm-12">
+    <app-card cardTitle="Main Products">
+      <div class="row mb-2">
+        <div class="col-12 d-flex justify-content-end gap-2">
 
-        @if (subProducts.length > 0) {
-        <tr *ngFor="let sp of subProducts">
-          <td>{{ sp.id }}</td>
-          <td>{{ sp.name }}</td>
-          <td>{{ sp.description }}</td>
-          <td>{{ sp.isDeleted }}</td>
-        </tr>
-        } @else {
-        <tr>
-          <td colspan="4" class="text-center text-muted">
-            No sub products found.
-          </td>
-        </tr>
-        }
+          <!-- زر إضافة -->
+          <button class="btn btn-outline-primary justify-content-end" (click)="open(content)">
+            <i class="fa-solid fa-plus"></i>Add
+          </button>
 
-      </tbody>
-    </table>
+          <div *ngIf="isLoadingSearch" class="loader-overlay">
+            <nz-spin nzSize="large"></nz-spin>
+          </div>
+
+
+        </div>
+      </div>
+
+      <!-- جدول المنتجات -->
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">Main Product</th>
+            <th scope="col">Descrption</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let m of subProducts; let i = index">
+            <td>{{ m.id }}</td>
+            <td>{{ m.name }}</td>
+            <td>{{ m.mainProduct?.name }}</td>
+            <td>{{ m.description }}</td>
+            <td>
+              <button class="btn btn-link" (click)="open(content, m)">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button class="btn btn-link text-danger" (click)="deleteSubProduct(m?.id)">
+                <i nz-icon nzType="delete"></i>
+
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+    </app-card>
   </div>
 </div>
+
+<!-- Modal -->
+<ng-template #content let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title">Add Main Product </h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
+  </div>
+
+  <div class="modal-body">
+
+    <div class="form-group">
+      <label>Main Products </label>
+      <select [(ngModel)]="subProductInput.mainProductId" class="form-select" name="subProduct">
+        <option *ngFor="let sp of mainproducts" [value]="sp.id">
+          {{ sp.name }}
+        </option>
+      </select>
+
+    </div>
+    <div class="mb-3">
+      <label>Name:</label>
+      <input type="text" class="form-control" [(ngModel)]="subProductInput.name"
+             name="name"
+             required
+             #name="ngModel">
+      <div *ngIf="name.invalid && name.touched" class="text-danger mt-1">
+        Name is required
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label>Description:</label>
+      <textarea class="form-control" [(ngModel)]="subProductInput.description"></textarea>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <button class="btn btn-secondary" (click)="modal.close()">Close</button>
+    <button class="btn btn-primary" (click)="save()">Save</button>
+  </div>
+</ng-template>
+
+
+
+
+

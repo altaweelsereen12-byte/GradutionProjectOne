@@ -25,6 +25,8 @@ export class MainProductsService {
   private UpdateProductUrl ='https://localhost:44343/api/products/UpdateProduct'
   private admainUrl = 'https://localhost:44343/api/Admin/listAdmins '
   private DeleteUrl ='https://localhost:44343/api/Products/Delete'
+  private mainProductListUrl ='https://localhost:44343/api/Products/mainProductList'
+  private baseUrl = 'https://localhost:44343/api/products';
 
   mainProducts(mainProductInput: MainProductsFilterModel): Observable<MainProductsModel[]> {
     return this.http.post<MainProductsModel[]>(this.mainProductsUrl, mainProductInput);
@@ -41,6 +43,11 @@ export class MainProductsService {
 
   getOptionSelect() {
     return this.http.get<OptionModel[]>(this.OptionListlUrl);
+
+
+  }
+  getAllMainProduct() {
+    return this.http.get<MainProductsModel[]>(this.mainProductListUrl);
 
 
   }
@@ -94,7 +101,36 @@ export class MainProductsService {
     return this.http.get<any>(this.DeleteUrl+ '/' + id);
   }
 
+  // جلب السب برودكت حسب المين برودكت
+  getAll(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/listsubProduct`);
+  }
 
+  // إضافة سب برودكت
+  add(model: any): Observable<any> {
+    return this.http.post<any>(`${this.baseUrl}/addsubProduct`, model);
+
+    //const token = this.getToken();
+
+    //const headers = new HttpHeaders({
+
+    //  Authorization: `Bearer ${token}`
+    //});
+
+    //return this.http.post<any>(
+    //  `${this.baseUrl}/addsubProduct`,
+    //  model,
+    //  { headers }
+    //)
+  }
+
+  // تعديل سب برودكت
+  edit(model: any): Observable<any> {
+    return this.http.put<any>(`${this.baseUrl}/editsubProduct`, model);
+  }
+  delete(id: number): Observable<any> {
+    return this.http.get<any>(`${this.baseUrl}/deletesubProduct/` + id);
+  }
 
   constructor() { }
 

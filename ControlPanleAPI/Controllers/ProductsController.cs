@@ -18,18 +18,21 @@ namespace ControlPanleAPI.Controllers
         private readonly IRepository<Option> _OptionRepository;
         private readonly IRepository<OptionValue> _OptionValueRepository;
         private readonly IRepository<SubProduct> _SubProductRepository;
+        private readonly IRepository<MainProduct> _MainProductRepository;
 
     public ProductsController(IProductsService ProductsService,
         IRepository<Product> ProductsRepository,
         IRepository<Option> OptionRepository,
         IRepository<OptionValue> OptionValueRepository,
-        IRepository<SubProduct> SubProductRepository) {
+        IRepository<SubProduct> SubProductRepository,
+        IRepository<MainProduct> MainProductRepository) {
 
             _ProductsService = ProductsService;
             _OptionRepository= OptionRepository;    
             _ProductsRepository = ProductsRepository;
             _OptionValueRepository = OptionValueRepository;
             _SubProductRepository = SubProductRepository;
+            _MainProductRepository = MainProductRepository;
         }
 
 
@@ -134,7 +137,7 @@ namespace ControlPanleAPI.Controllers
         public async Task<IActionResult> GetProduct(int id)
         {
             var product = await _ProductsRepository.Query()
-                .Where(p => p.Id == id)
+                .Where(p => p.Id == id )
                 .Select(p => new ProductResultItemDto
                 {
                     Id = p.Id,
@@ -167,6 +170,19 @@ namespace ControlPanleAPI.Controllers
                 Id = x.Id,
                 Name = x.Name,
                 Values= x.Values.Adapt<List<OptionValueDto>>()
+            });
+             
+
+            return Ok(option);
+        }
+        [HttpGet]
+        [Route("mainProductList")]//name api
+        public async Task<IActionResult> MainProductList()
+        {
+            var option = _MainProductRepository.Query().Select(x => new MainProductsDto
+            {
+                Id = x.Id,
+                Name = x.Name,
             });
              
 
@@ -227,7 +243,55 @@ namespace ControlPanleAPI.Controllers
             }
         }
 
+        [HttpGet("listsubProduct")]
+        public async Task<ActionResult<List<SubProductDto>>> List(int? mainProductId)
+        {
+            var items = await _ProductsService.ListByMainProductAsync(mainProductId);
 
+            var result =items.Select(x=>new SubProductDto {                 
+                    Id = x.Id,
+                    Name = x.Name,
+                    Description = x.Description,
+                    MainProductId = x.MainProductId,
+                    MainProduct=x.MainProduct.Adapt<MainProductsDto>()
+                    
+                });
+            
+
+            return Ok(result);
+        }
+
+        [HttpPost]
+        [Route("addsubProduct")]//name api
+
+        public async Task<IActionResult> AddsubProduct([FromBody]SubProductDto dto)
+        {
+            var entity = new SubProduct
+            {
+                Name = dto.Name,
+                Description = dto.Description,
+                MainProductId = dto.MainProductId.Value
+            };
+
+
+            var (success, message) = await _ProductsService.AddsubpeoductAsync(entity);
+            return Ok(new { success = success, message = message });
+        }
+
+        [HttpPut("editsubProduct")]
+        public async Task<IActionResult> EditsubProduct(SubProductDto dto)
+        {
+            var entity = new SubProduct
+            {
+                Id = dto.Id.Value,
+                Name = dto.Name,
+                Description = dto.Description,
+                MainProductId = dto.MainProductId.Value
+            };
+
+            var (success, message) = await _ProductsService.EditsubproductAsync(entity);
+            return Ok(new { success = success, message = message });
+        }
 
     }
 

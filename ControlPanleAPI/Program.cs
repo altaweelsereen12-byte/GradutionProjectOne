@@ -2,16 +2,14 @@
 using GraduationProjectInfastructure;
 using GraduationProjectInfastructure.Interface;
 using GraduationProjectService.Services.AdminService;
-using GraduationProjectService.Services.UserService;
-
 using GraduationProjectService.Services.AuthService;
 using GraduationProjectService.Services.ProductsServices;
+using GraduationProjectService.Services.UserService;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using System.Reflection;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
