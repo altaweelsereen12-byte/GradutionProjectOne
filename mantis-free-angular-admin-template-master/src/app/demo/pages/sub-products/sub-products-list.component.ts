@@ -54,11 +54,17 @@ export class SubProductsListComponent implements OnInit {
   }
 
   loadMainProduct(): void {
+    this.isLoadingSearch = true;
+
     this.subProductService.getAllMainProduct().subscribe({
       next: (data) => {
+        this.isLoadingSearch = false;
+
         this.mainproducts = data;
       },
       error: (err) => {
+        this.isLoadingSearch = false;
+
         console.error('Error loading sub products', err);
       }
     });

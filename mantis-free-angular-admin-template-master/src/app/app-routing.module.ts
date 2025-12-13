@@ -11,7 +11,7 @@ export const routes: Routes = [
   {
     path: '',
     component: AdminComponent,
-    //canActivateChild: [AuthGuard],
+    canActivateChild: [AuthGuard],
     children: [
       {
         path: '',
@@ -50,6 +50,15 @@ export const routes: Routes = [
           import('./demo/pages/product.component/manage-product.component/manage-product.component').then(
             (c) => c.ManageProductComponent
           )
+      
+      },
+      {
+        path: 'product/view/manage/:id',
+        loadComponent: () =>
+          import('./demo/pages/product.component/manage-product.component/manage-product.component').then(
+            (c) => c.ManageProductComponent
+          ),
+        data: { isView:true }
       
       },
       {

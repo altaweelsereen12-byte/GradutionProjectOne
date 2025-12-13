@@ -18,12 +18,12 @@
           &:focus,
           &:hover {
             > a {
-              background: rgba(var(--bs-primary-rgb), 0.1);
+              background: #ededec;
             }
 
             &.coded-trigger {
               > a {
-                color: var(--bs-blue);
+                color: #e9e9de;
                 background: none;
               }
 
@@ -34,7 +34,7 @@
                     &:focus,
                     &:hover {
                       > a {
-                        background: rgba(var(--bs-primary-rgb), 0.1);
+                        background: rgb(120 146 92);
                       }
                     }
                   }
@@ -47,36 +47,37 @@
         .coded-submenu > app-nav-item li {
           &.active {
             > a {
-              background: rgba(var(--bs-primary-rgb), 0.1);
-              color: var(--bs-blue);
+              background: rgb(120 146 92);
+              color: #e9e9de;
 
               &:before {
-                background: var(--bs-blue);
+                background: #2d3a1f;
               }
             }
           }
         }
       }
+
       > app-nav-item {
         li {
           &.nav-item {
             &.active,
             &:focus,
             &:hover {
-              background: rgba(var(--bs-primary-rgb), 0.1);
+              background: rgb(120 146 92);
             }
 
             &.active {
               > a {
-                color: var(--bs-blue);
+                color: #e9e9de;
 
                 .coded-micon {
-                  color: var(--bs-blue);
+                  color: #e9e9de;
                 }
               }
 
               &:before {
-                background: var(--bs-blue);
+                background: #2d3a1f;
               }
             }
           }

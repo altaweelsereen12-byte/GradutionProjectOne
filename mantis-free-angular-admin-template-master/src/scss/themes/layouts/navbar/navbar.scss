@@ -1,8 +1,8 @@
 .pc-header {
-  background: var(--pc-header-background);
-  color: var(--pc-header-color);
+  background: #afbe9f;
+  color: #68796e;
   min-height: $header-height;
-  border-bottom: 1px solid rgb(240, 240, 240);
+  border-bottom: 1px solid rgb(212 218 203);
   position: fixed;
   left: $sidebar-width;
   right: 0;
@@ -120,7 +120,7 @@
     }
 
     > i {
-      color: var(--pc-header-color);
+      color: #646b5f;
       font-size: 16px;
     }
 
@@ -269,12 +269,15 @@
   .dropdown-user-profile {
     min-width: 290px;
     max-width: 100%;
+
     .drp-tabs {
       border-bottom: 0;
       display: flex;
       margin-bottom: 10px;
+
       .nav-item {
         margin-bottom: -0px;
+
         .nav-link {
           position: relative;
           padding: 0.7rem;
@@ -283,13 +286,16 @@
           display: flex;
           align-items: center;
           justify-content: center;
+
           i {
             font-size: 18px;
             margin: 0 4px;
           }
+
           .material-icons-two-tone {
             font-size: 20px;
           }
+
           &:after {
             content: '';
             background: $primary;
@@ -307,6 +313,7 @@
       .nav-link:hover {
         border-color: transparent;
         color: $primary;
+
         .material-icons-two-tone {
           background-color: $primary;
         }
@@ -316,20 +323,24 @@
       .nav-link.active {
         border-color: transparent;
         color: $primary;
+
         .material-icons-two-tone {
           background-color: $primary;
         }
+
         &:after {
           left: 0;
           right: 0;
         }
       }
     }
+
     .tab-content {
       .dropdown-item {
         i {
           font-size: 14px;
         }
+
         svg {
           margin-right: 0px;
           width: 14px;
@@ -379,6 +390,7 @@
         margin-right: 16px;
       }
     }
+
     @media (max-width: 575.98px) {
       min-width: 100%;
     }

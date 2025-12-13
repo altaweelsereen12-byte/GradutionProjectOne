@@ -56,14 +56,7 @@ select.ng-invalid.ng-touched {
   padding: 0.5rem;
   transition: border 0.3s, background-color 0.3s;
 }
-/* الحقول الصحيحة بعد التفاعل */
-input.ng-valid.ng-touched,
-textarea.ng-valid.ng-touched,
-select.ng-valid.ng-touched {
-  border: 2px solid #2ecc71;
-  background-color: #eafaf1;
-  color: #27ae60;
-}
+
 
 /* الحقول عند الفتح (لم يتم لمسها بعد) */
 input.ng-invalid:not(.ng-touched),
@@ -103,4 +96,22 @@ select.ng-invalid:not(.ng-touched) {
   font-size: 0.85rem;
   margin-top: 0.25rem;
   font-style: italic;
+}
+a:hover {
+  color: #ededec!important
+}
+.page-header .breadcrumb .breadcrumb-item a:hover {
+  color: #78925c!important
+}
+.dropdown .dropdown-item.active, .dropdown .dropdown-item:active, .dropdown .dropdown-item:focus, .dropdown .dropdown-item:hover {
+  color: #78925c !important
+}
+.pc-header .dropdown-user-profile .drp-tabs .nav-item.show .nav-link, .pc-header .dropdown-user-profile .drp-tabs .nav-link.active {
+  color: #78925c !important
+}
+.pc-header .pc-head-link.active, .pc-header .pc-head-link:active, .pc-header .pc-head-link:focus, .pc-header .pc-head-link:hover {
+  color: #78925c !important
+}
+.ant-spin-dot-item {
+  background-color: #3e5726!important
 }

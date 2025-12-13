@@ -8,11 +8,16 @@ import { CardComponent } from '../../../../theme/shared/components/card/card.com
 import { HttpClientModule } from '@angular/common/http';
 import { MainProductsService } from '../../../../service/main-products.service';
 import { ToastrService } from 'ngx-toastr';
+import { NzIconModule } from 'ng-zorro-antd/icon';
+import { NzSpinModule } from 'ng-zorro-antd/spin';
 
 @Component({
   selector: 'app-manage-product',
   standalone: true,
-  imports: [RouterModule, FormsModule, HttpClientModule, CommonModule, CardComponent],
+  imports: [RouterModule, FormsModule,
+    HttpClientModule, CommonModule,
+    CardComponent, NzSpinModule,
+    NzIconModule],
   templateUrl: './manage-product.component.html',
   styleUrls: ['./manage-product.component.scss'] // صححت من styleUrl
 })
@@ -34,6 +39,8 @@ export class ManageProductComponent implements OnInit {
   id:number
   subProducts: SubProductModel[];
   isView: boolean = false;
+  isLoadingSearch = false;
+
   constructor() { }
 
   ngOnInit(): void {
@@ -74,8 +81,12 @@ export class ManageProductComponent implements OnInit {
 
 
   loadProduct(id: number) {
+    this.isLoadingSearch = true;
+
     this.ProductsService.getProduct(id).subscribe({
       next: (res) => {
+        this.isLoadingSearch = false;
+
         this.product = res
         if (this.product.images) {
           this.product.images.forEach(x => {
@@ -189,6 +200,9 @@ export class ManageProductComponent implements OnInit {
 }
 
   submit() {
+
+    this.isLoadingSearch = true;
+
     const formData = new FormData();
 
     // الحقول العادية
@@ -232,9 +246,13 @@ export class ManageProductComponent implements OnInit {
       this.ProductsService.UpdateProduct(formData).subscribe({
         next: (res) => {
           if (res && res.id) {
+            this.isLoadingSearch = false;
+
             this.toastr.success('Product updated successfully ✔️');
             console.log(res);
           } else {
+            this.isLoadingSearch = false;
+
             this.toastr.error('Failed to update product ❌');
 
           }
@@ -242,6 +260,8 @@ export class ManageProductComponent implements OnInit {
           console.log(res);
         },
         error: (err) => {
+          this.isLoadingSearch = false;
+
           console.error('Error updating product:', err);
           this.toastr.error(err.error.error);
         }
@@ -251,6 +271,8 @@ export class ManageProductComponent implements OnInit {
       this.ProductsService.createProduct(formData).subscribe({
         next: (res) => {
           if (res && res.id) {
+            this.isLoadingSearch = false;
+
             this.toastr.success('Product added successfully ✔️');
             setTimeout(() => {
               this.router.navigate(['/products']);
@@ -260,11 +282,15 @@ export class ManageProductComponent implements OnInit {
             //يرحعك على الصفحة الليست 
             console.log(res);
           } else {
+            this.isLoadingSearch = false;
+
             this.toastr.error(res.error);
 
           }
         },
         error: (err) => {
+          this.isLoadingSearch = false;
+
           console.error('Error creating product:', err);
           this.toastr.error(err.error.error);
         }

@@ -12,9 +12,11 @@ import { MainProductsService } from '../../../service/main-products.service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { ToastrService } from 'ngx-toastr';
 import { admainModel } from '../../../model-view/admain_model';
+import { NzIconModule } from 'ng-zorro-antd/icon';
+import { NzSpinModule } from 'ng-zorro-antd/spin';
 @Component({
   selector: 'app-product.component',
-  imports: [RouterModule, FormsModule, HttpClientModule, CommonModule,
+  imports: [RouterModule, FormsModule, NzSpinModule, NzIconModule, HttpClientModule, CommonModule,
     FontAwesomeModule,CardComponent],
   templateUrl: './product.component.html',
   styleUrl: './product.component.scss'
@@ -31,6 +33,7 @@ export class ProductComponent {
   page: number = 1;
   private modalService = inject(NgbModal);
   toastr = inject(ToastrService);
+  isLoadingSearch = false;
 
   product: ProductCreateDto = new ProductCreateDto();
   imagePreviews: string[] = [];
@@ -83,7 +86,9 @@ export class ProductComponent {
     this.ProductsService.getOptionValuesSelect().subscribe(res => this.allOptionValues = res);
   }
   
-    searchProducts() {
+  searchProducts() {
+    this.isLoadingSearch = true;
+
       this.resultProduct.items = [];
       this.ProductsService.searchProduct(this.filters).subscribe(res => {
         if (res) {
@@ -91,6 +96,8 @@ export class ProductComponent {
             ...p,
             currentSlide: 0 // إضافة خاصية currentSlide لكل منتج
           }));
+          this.isLoadingSearch = false;
+
           console.log(this.resultProduct.totalPages)
           this.resultProduct.totalPages = Math.ceil(res.totalCount / this.filters.pageSize);
           this.resultProduct.page = res.page;
