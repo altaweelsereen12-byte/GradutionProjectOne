@@ -50,10 +50,12 @@
         background-position: left bottom;
         position: relative;
         justify-content: space-between;
+
         > * {
           position: relative;
           z-index: 5;
         }
+
         &:after {
           content: '';
           position: absolute;
@@ -66,6 +68,7 @@
         }
       }
     }
+
     .auth-form {
       display: flex;
       align-items: center;
@@ -75,7 +78,8 @@
       .card {
         width: 100%;
         max-width: 495px;
-        box-shadow: none;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        border-radius:15px
       }
 
       img + span {
@@ -88,6 +92,7 @@
         }
       }
     }
+
     .auth-footer,
     .auth-header {
       width: 100%;
@@ -110,3 +115,30 @@ form i {
   top: 203px;
   right: 45px;
 }
+.loader-overlay {
+  position: fixed; /* يغطي الشاشة كاملة */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.7); /* خلفية نصف شفافة */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* فوق كل شيء */
+}
+
+.container {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+  padding: 30px 50px;
+  margin: 20px 0;
+}
+
+nz-spin {
+  display: inline-block;
+  margin-right: 16px;
+}
+
+

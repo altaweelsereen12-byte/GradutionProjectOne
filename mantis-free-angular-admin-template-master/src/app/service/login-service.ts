@@ -28,18 +28,18 @@ export class LoginService {
   
   private sendvercodeUrl = 'https://localhost:44343/api/login/SendVerificationCode'
 
-  sendVerificationCode(vc: changepasswordModel): Observable<boolean> {
+  sendVerificationCode(vc: changepasswordModel): Observable<any> {
     const payload = JSON.parse(JSON.stringify(vc)); // ensures plain object
-    return this.http.post<boolean>(this.sendvercodeUrl, payload, {
+    return this.http.post<any>(this.sendvercodeUrl, payload, {
       headers: { 'Content-Type': 'application/json' }
 
     });
   }
   private changePasswordUrl = 'https://localhost:44343/api/login/changePassword'
 
-  changePassword(cp: changepasswordModel): Observable<boolean> {
+  changePassword(cp: changepasswordModel): Observable<any> {
     const payload = JSON.parse(JSON.stringify(cp)); // ensures plain object
-    return this.http.post<boolean>(this.changePasswordUrl, payload, {
+    return this.http.post<any>(this.changePasswordUrl, payload, {
       headers: { 'Content-Type': 'application/json' }
 
     });

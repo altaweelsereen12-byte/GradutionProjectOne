@@ -1,4 +1,8 @@
 <div class="auth-main">
+  <div *ngIf="isLoadingSearch" class="loader-overlay">
+    <nz-spin nzSize="large"></nz-spin>
+  </div>
+
   <div class="auth-wrapper v3">
     <div class="auth-form forgot-password">
       <div class="auth-header">
@@ -7,8 +11,8 @@
       <div class="card my-5 ">
         <div class="card-body">
           <div class="d-flex justify-content-between align-items-end mb-4">
-            <h3 class="mb-0"><b>Login</b></h3>
-            <a [routerLink]="['/register']" class="link-primary">Don't have an account?</a>
+            <h3 class="mb-3"><img src="assets/images/login1.png" alt="logo" width="160" height="60" /></h3>
+            <a [routerLink]="['/register']" class="link-primary ">Don't have an account?</a>
           </div>
 
           <div class="form-group mb-3 mt-5">
@@ -45,17 +49,17 @@
           <div class="row mt-3">
 
           </div>
-          </div>
         </div>
-        <div class="auth-footer row">
-          <div class="col my-1">
-            <p class="m-0">
-              Copyright ©
-              <a href="https://codedthemes.com/" target="_blank">Sharumi</a>
-            </p>
-          </div>
-          
+      </div>
+      <div class="auth-footer row">
+        <div class="col my-1">
+          <p class="m-0">
+            Copyright ©
+            <a href="https://codedthemes.com/" target="_blank">Sharumi</a>
+          </p>
         </div>
+
       </div>
     </div>
   </div>
+</div>
