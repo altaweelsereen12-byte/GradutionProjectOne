@@ -53,6 +53,7 @@ Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "handTohand.web", "handTohan
 		Release.AspNetCompiler.FixedNames = "false"
 		Release.AspNetCompiler.Debug = "False"
 		VWDPort = "63290"
+		SlnRelativePath = "handTohand.web\"
 	EndProjectSection
 EndProject
 Global
