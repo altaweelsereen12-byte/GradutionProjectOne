@@ -9,4 +9,4 @@ export class AdminDto {
   Address?: string;
   //IsUserRegister?: boolean;
   RoleId ?: number; 
-}
+}        

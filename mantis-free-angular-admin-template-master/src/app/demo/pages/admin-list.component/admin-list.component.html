@@ -102,7 +102,7 @@
     </app-card>
   </div>
 </div>
-
+  
 <!-- نافذة إضافة/تعديل الإدمن -->
 <ng-template #content let-modal>
   <div class="modal-header bg-primary text-white">
@@ -149,7 +149,7 @@
       <input type="password" class="form-control" [(ngModel)]="currentAdminInput.PasswordHash">
     </div>
   </div>
-
+ 
   <div class="modal-footer">
     <button type="button" class="btn btn-secondary" (click)="closeModal()">Cancel</button>
     <button type="button" class="btn btn-primary" (click)="save()">Save</button>

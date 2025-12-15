@@ -10,7 +10,7 @@ import { LoginService } from '../../../service/login-service';
 import { AdminDto } from '../../../model-view/admin.model';
 import { AdminService } from '../../../service/admin.service';   // ⭐ تمت الإضافة
 
-@Component({
+@Component({      
   selector: 'app-admin-profile',
   imports: [RouterModule, FormsModule, HttpClientModule, CommonModule, CardComponent],
   templateUrl: './admin-profile.component.html',

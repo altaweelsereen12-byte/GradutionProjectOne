@@ -30,7 +30,7 @@ namespace GraduationProjectDomain.Entity
             public string? CreatedBy { get; set; }  // ? لما يكون يبقل نل 
              
             // public bool IsUserRegister { get; set; }
-
+   
         // 🔗 Navigation property to Role (FK)
 
         [ForeignKey("RoleId")]

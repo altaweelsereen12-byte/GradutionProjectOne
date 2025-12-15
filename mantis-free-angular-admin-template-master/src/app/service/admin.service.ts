@@ -20,7 +20,7 @@ private apiUrl = 'https://localhost:7170/api/Admin';
   /** 🟩 تحديث بيانات الإدمن */
   updateAdmin(id: number, admin: AdminDto): Observable<AdminDto> {
     return this.http.put<AdminDto>(`${this.apiUrl}/updateAdmin/${id}`, admin);
-  }
+  }      
 
   /** 🟧 إنشاء إدمن جديد */
   createAdmin(admin: AdminDto): Observable<AdminDto> {
