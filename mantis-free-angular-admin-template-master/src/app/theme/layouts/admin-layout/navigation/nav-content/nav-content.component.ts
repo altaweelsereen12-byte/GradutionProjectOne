@@ -26,7 +26,17 @@ import {
   TagsOutline,
   BranchesOutline,
   InboxOutline,
-  ShopOutline
+  ShopOutline,
+  SettingOutline,
+  OrderedListOutline,
+  ShoppingCartOutline,
+  ClockCircleOutline,
+  CarOutline,
+  CheckCircleOutline,
+  CloseCircleOutline,
+  LineChartOutline,
+  SyncOutline,
+  UserOutline
 } from '@ant-design/icons-angular/icons';
 import { NgScrollbarModule } from 'ngx-scrollbar';
 
@@ -71,7 +81,17 @@ export class NavContentComponent implements OnInit {
         TagsOutline,
         ShopOutline,
         BranchesOutline,
-        InboxOutline
+        InboxOutline,
+        SettingOutline,
+        OrderedListOutline,
+        ShoppingCartOutline,
+        ClockCircleOutline,
+        SyncOutline,
+        CarOutline,
+        CheckCircleOutline,
+        CloseCircleOutline,
+        UserOutline,
+        LineChartOutline,
 
       ]
     );

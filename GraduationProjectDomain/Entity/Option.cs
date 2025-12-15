@@ -13,6 +13,7 @@ namespace GraduationProjectDomain.Entity
 
         [Required, MaxLength(100)]
         public string Name { get; set; } = null!;
+        public bool IsDeleted { get; set; } = false;
 
         public ICollection<OptionValue> Values { get; set; } = new List<OptionValue>();
     }

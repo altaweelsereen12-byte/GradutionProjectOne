@@ -24,6 +24,8 @@ namespace GraduationProjectDomain.Entity
         public virtual DbSet<Option> Options { get; set; }
         public virtual DbSet<SubProduct> SubProducts { get; set; }
         public virtual DbSet<ProductImage>  ProductImages { get; set; }
+        public virtual DbSet<Order>  Orders { get; set; }
+        public virtual DbSet<OrderItem>   OrderItems { get; set; }
        
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         { 

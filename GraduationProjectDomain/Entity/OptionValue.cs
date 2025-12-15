@@ -17,5 +17,7 @@ namespace GraduationProjectDomain.Entity
 
         [Required, MaxLength(100)]
         public string Value { get; set; } = null!;
+        public bool IsDeleted { get; set; } = false;
+
     }
 }

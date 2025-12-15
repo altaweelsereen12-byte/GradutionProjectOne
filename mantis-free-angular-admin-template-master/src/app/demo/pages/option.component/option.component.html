@@ -1,0 +1,79 @@
+<!-- Loader -->
+<div *ngIf="isLoadingSearch" class="loader-overlay d-flex justify-content-center align-items-center">
+  <nz-spin nzSize="large"></nz-spin>
+</div>
+
+<div class="row">
+  <div class="col-12">
+    <app-card cardTitle="Options">
+
+      <div class="d-flex justify-content-between mb-2">
+        <input type="text" [(ngModel)]="search" placeholder="Search..." class="form-control w-25" />
+        <button class="btn btn-outline-primary" (click)="openAddModal()"><i class="fa fa-plus"></i> Add Option</button>
+      </div>
+
+      <table class="table table-bordered table-hover">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Values</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let option of options; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ option.name }}</td>
+            <td>
+              <ul>
+                <li *ngFor="let val of option.values">{{ val.value }}</li>
+              </ul>
+            </td>
+            <td>
+              <button class="btn btn-sm btn-link me-1" (click)="openEditModal(option)">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button class="btn btn-sm btn-link text-danger" (click)="deleteOption(option)">
+                <i nz-icon nzType="delete"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      </app-card>
+  </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade show" [style.display]="showModal ? 'block' : 'none'" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-white text-danger">
+          <h5 class="modal-title">{{ selectedOption?.id ? 'Edit Option' : 'Add Option' }}</h5>
+          <button type="button" class="btn-close btn-close-white" (click)="showModal=false"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label>Name</label>
+            <input type="text" class="form-control" [(ngModel)]="selectedOption.name">
+          </div>
+          <div class="d-flex col-md-12 justify-content-end">
+            <button class="btn btn-sm btn-outline-success" (click)="addValue()">Add Value</button>
+          </div>
+          <div class="mb-3">
+            <label>Values</label>
+            <div *ngFor="let val of selectedOption.values; let i = index" class="d-flex mb-1">
+              <input type="text" class="form-control me-2" [(ngModel)]="val.value">
+              <button class="btn btn-link btn-sm" (click)="removeValue(i)"><i class="fa fa-trash text-danger"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" (click)="showModal=false">Close</button>
+          <button class="btn btn-primary" (click)="saveOption()">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop fade show" *ngIf="showModal"></div>

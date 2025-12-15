@@ -3,6 +3,7 @@ using GraduationProjectInfastructure;
 using GraduationProjectInfastructure.Interface;
 using GraduationProjectService.Services.AdminService;
 using GraduationProjectService.Services.AuthService;
+using GraduationProjectService.Services.OrderService;
 using GraduationProjectService.Services.ProductsServices;
 using GraduationProjectService.Services.UserService;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -38,6 +39,7 @@ builder.Services.AddScoped<IAdminService, AdminService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IProductsService, ProductsService>(); // put it 
 builder.Services.AddScoped<IUserAuthService, UserAuthService>();
+builder.Services.AddScoped<IOrderService, OrderService>();
 
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 builder.Services.AddSingleton<IConfiguration>(builder.Configuration);

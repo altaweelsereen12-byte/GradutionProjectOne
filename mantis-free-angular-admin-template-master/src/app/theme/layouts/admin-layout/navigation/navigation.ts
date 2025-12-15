@@ -27,10 +27,10 @@ export const NavigationItems: NavigationItem[] = [
     children: [
       {
         id: 'default',
-        title: 'Default',
+        title: 'Dashboard',
         type: 'item',
         classes: 'nav-item',
-        url: '/dashboard/default',
+        url: '/',
         icon: 'dashboard',
         breadcrumbs: true
       }
@@ -80,18 +80,38 @@ export const NavigationItems: NavigationItem[] = [
    
  
   {
-    id: 'other',
-    title: 'Other',
+    id: 'Settings',
+    title: 'Settings',
     type: 'group',
     icon: 'icon-navigation',
     children: [
       {
-        id: 'sample-page',
-        title: 'Sample Page',
+        id: 'options',
+        title: 'Options',
         type: 'item',
-        url: '/sample-page',
+        url: '/options',
         classes: 'nav-item',
-        icon: 'chrome'
+        icon: 'setting',
+        target: false,
+        breadcrumbs: true
+      }
+    ]
+  },
+  {
+    id: 'Orders',
+    title: 'Orders',
+    type: 'group',
+    icon: 'icon-navigation',
+    children: [
+      {
+        id: 'orders',
+        title: 'Orders',
+        type: 'item',
+        url: '/orders',
+        classes: 'nav-item',
+        icon: 'ordered-list',
+        target: false,
+        breadcrumbs: true
       }
     ]
   }

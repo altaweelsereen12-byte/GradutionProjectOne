@@ -67,6 +67,20 @@ export const routes: Routes = [
           import('./demo/pages/sub-products/sub-products-list.component').then(
             (c) => c.SubProductsListComponent
           )
+      },
+      {
+        path: 'orders',
+        loadComponent: () =>
+          import('./demo/pages/order.component/order.component').then(
+            (c) => c.OrderComponent
+          )
+      },
+      {
+        path: 'options',
+        loadComponent: () =>
+          import('./demo/pages/option.component/option.component').then(
+            (c) => c.OptionComponent
+          )
       }
     ]
   },

@@ -1,6 +1,7 @@
 ﻿using GraduationProjectDomain.Dtos;
 using GraduationProjectService.Services.UserService;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace ControlPanleAPI.Controllers
 {
@@ -36,5 +37,8 @@ namespace ControlPanleAPI.Controllers
             await _userService.ChangePasswordAsync(dto);
             return Ok("Password changed");
         }
+
+
+      
     }
 }
