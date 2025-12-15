@@ -18,6 +18,9 @@ namespace GraduationProjectDomain.Dtos
         public string? SortBy { get; init; } // "popular", "priceAsc", "priceDesc"
         public int Page { get; init; } = 1;
         public int PageSize { get; init; } = 10;
+        public int? SubProduct { get; set; }
+        public int? AdminId { get; set; }
+
     }
     public class ImageBase64Dto
     {

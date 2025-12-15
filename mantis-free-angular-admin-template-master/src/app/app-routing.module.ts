@@ -11,7 +11,7 @@ export const routes: Routes = [
   {
     path: '',
     component: AdminComponent,
-    //canActivateChild: [AuthGuard],
+    canActivateChild: [AuthGuard],
     children: [
       {
         path: '',
@@ -50,9 +50,19 @@ export const routes: Routes = [
           import('./demo/pages/product.component/manage-product.component/manage-product.component').then(
             (c) => c.ManageProductComponent
           )
+      
       },
       {
-        path: 'sub-products',
+        path: 'product/view/manage/:id',
+        loadComponent: () =>
+          import('./demo/pages/product.component/manage-product.component/manage-product.component').then(
+            (c) => c.ManageProductComponent
+          ),
+        data: { isView:true }
+      
+      },
+      {
+        path: 'subproducts',
         loadComponent: () =>
           import('./demo/pages/sub-products/sub-products-list.component').then(
             (c) => c.SubProductsListComponent

@@ -5,12 +5,15 @@ import { loginModel } from '../../../../model-view/login-model';
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { LoginService } from '../../../../service/login-service';
+import { NzSpinModule } from 'ng-zorro-antd/spin';
+import { ToastrService } from 'ngx-toastr';
+import { CommonModule } from '@angular/common';
 
 
 @Component({
 
   selector: 'app-auth-login',
-  imports: [RouterModule, FormsModule, HttpClientModule],
+  imports: [RouterModule, FormsModule, CommonModule, HttpClientModule, NzSpinModule],
   templateUrl: './auth-login.component.html',
   styleUrl: './auth-login.component.scss',
   providers: [LoginService]
@@ -22,6 +25,8 @@ export class AuthLoginComponent {
   private loginservice = inject(LoginService);
   private router = inject(Router);
   private tokenKey = 'jwtToken'; // مفتاح تخزين التوكن
+  isLoadingSearch = false;
+  toastr = inject(ToastrService);
 
   constructor() { }
 
@@ -32,18 +37,28 @@ export class AuthLoginComponent {
     
   }
   createLogin() {
-    debugger
+    this.isLoadingSearch = true;
+
     this.loginservice.login(this.loginInput).subscribe({
       next: (res) => {
-        debugger
-        if (res!=null && res.token) {
+        this.isLoadingSearch = false;
+
+        if (res != null && res.success && res.token) {
           localStorage.setItem(this.tokenKey, res.token); // حفظ التوكن بعد تسجيل الدخول
 
           this.router.navigate(['/dashboard']); // change to your route
+        } else {
+          this.isLoadingSearch = false;
+
+          this.toastr.error(res.message)
+
         }
       },
-        error: (err) => console.error('❌ login failed', err)
-      
+      error: (err) => {
+        this.isLoadingSearch = false;
+        console.log(err)
+        this.toastr.error('❌ login failed', err.error.message)
+      }
     });
 
 

@@ -32,7 +32,7 @@ export const NavigationItems: NavigationItem[] = [
         classes: 'nav-item',
         url: '/dashboard/default',
         icon: 'dashboard',
-        breadcrumbs: false
+        breadcrumbs: true
       }
     ]
   },
@@ -40,7 +40,7 @@ export const NavigationItems: NavigationItem[] = [
     id: 'Product details',
     title: 'Product details',
     type: 'group',
-    icon: 'icon-navigation',
+    icon: 'shopping-cart',
     children: [
       {
         id: 'Main Product',
@@ -48,23 +48,37 @@ export const NavigationItems: NavigationItem[] = [
         type: 'item',
         classes: 'nav-item',
         url: '/mainproducts',
-        icon: 'Main Product',
-        target: true,
-        breadcrumbs: false
+        icon: 'shop',
+
+        target: false,
+        breadcrumbs: true
       },
       {
         id: 'Sub Product',
         title: 'Sub Product',
         type: 'item',
         classes: 'nav-item',
-        url: '/Sub-Product',
-        icon: 'profile',
-        target: true,
-        breadcrumbs: false
+        url: '/subproducts',
+        icon: 'branches'
+        ,
+        target: false,
+        breadcrumbs: true
+      },
+      {
+        id: 'Product',
+        title: 'Products',
+        type: 'item',
+        classes: 'nav-item',
+        url: '/products',
+        icon: 'shopping',
+        target: false,
+        breadcrumbs: true
       }
     ]
   },
-
+      
+   
+ 
   {
     id: 'other',
     title: 'Other',

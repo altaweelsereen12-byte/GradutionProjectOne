@@ -8,10 +8,10 @@ namespace GraduationProjectDomain.Dtos
 {
     public class SubProductDto
     {
-        public int Id { get; set; }
-        public string Name { get; set; }
-        public string Description { get; set; }
-        public bool IsDeleted { get; set; }
-        public int MainProductId { get; set; }
+        public int ?Id { get; set; }
+        public string ?Name { get; set; }
+        public string? Description { get; set; }
+        public int? MainProductId { get; set; }
+        public MainProductsDto MainProduct { get; set; }
     }
 }

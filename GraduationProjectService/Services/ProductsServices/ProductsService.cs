@@ -15,6 +15,7 @@ namespace GraduationProjectService.Services.ProductsServices
 {
     public class ProductsService : IProductsService
     {
+
         private readonly IRepository<MainProduct> _MainProductsRepository;
         private readonly IRepository<Admin> _AdminRepository;
         private readonly IRepository<Product> _ProductRepository;
@@ -23,6 +24,7 @@ namespace GraduationProjectService.Services.ProductsServices
         private readonly IRepository<ProductVariant> _ProductVariantsRepository;
         private readonly IRepository<VariantOption> _VariantOptionRepository;
         private readonly IRepository<ProductImage> _ProductImagesRepository;
+        private readonly IRepository<SubProduct> _subProductRepository;
         private readonly IHttpContextAccessor _http;
 
 
@@ -34,7 +36,8 @@ namespace GraduationProjectService.Services.ProductsServices
             IRepository<ProductOptionValue> ProductOptionValueRepository,
             IRepository<ProductVariant> ProductVariantsRepository,
             IRepository<VariantOption> VariantOptionRepository,
-            IRepository<ProductImage> ProductImagesRepository)
+            IRepository<ProductImage> ProductImagesRepository,
+            IRepository<SubProduct> subProductRepository)
         {
             _MainProductsRepository = MainProductsRepository;
             _AdminRepository = AdminRepository;
@@ -44,16 +47,17 @@ namespace GraduationProjectService.Services.ProductsServices
             _ProductOptionValueRepository = ProductOptionValueRepository;
             _ProductVariantsRepository= ProductVariantsRepository; 
             _VariantOptionRepository = VariantOptionRepository;
-            _ProductImagesRepository= ProductImagesRepository;  
+            _ProductImagesRepository= ProductImagesRepository;
+            _subProductRepository = subProductRepository;
         }
 
 
 
-
+        #region Main Product
 
         public List<MainProductsDto> MainProducts(MainProductsFilterDto dto)
         {
-            var q = _MainProductsRepository.Query();
+            var q = _MainProductsRepository.Query().Where(x=>!x.IsDeleted);
 
             if (dto != null)
             {
@@ -72,7 +76,12 @@ namespace GraduationProjectService.Services.ProductsServices
 
         public async Task<(bool Success, string Message)> Creat(CreatMainProductsDto dto)
         {
+            var adminId = _http.HttpContext?.User?
+.FindFirstValue(ClaimTypes.NameIdentifier);
 
+
+            var adminDetails = _AdminRepository.Query()
+                .FirstOrDefault(d => d.Id == int.Parse(adminId));
             if (dto == null)
             {
                 return (false, "please enter all the required data");
@@ -87,14 +96,14 @@ namespace GraduationProjectService.Services.ProductsServices
             }
 
 
-            MainProduct mp = new MainProduct() { Name = dto.Name, Description = dto.Description, CreatedDate = DateTime.Now, CreatedBy = "admain" };
+            MainProduct mp = new MainProduct() { Name = dto.Name, Description = dto.Description,
+                CreatedDate = DateTime.Now, CreatedBy = adminDetails?.Username??"" };
             _MainProductsRepository.Add(mp);
             await _MainProductsRepository.SaveAsync();
             return (true, "Add Success");
 
 
         }
-
 
         public async Task<(bool Success, string Message)> Edit(EditMainProductsDto dto)
         {
@@ -123,16 +132,62 @@ namespace GraduationProjectService.Services.ProductsServices
 
 
         }
+
+        public async Task<(bool Success, string Message)> Delete(int id)
+        {
+            // تحقق إذا المعرف موجود
+            var mainProduct = _MainProductsRepository.Query().FirstOrDefault(a => a.Id == id);
+
+            if (mainProduct == null)
+            {
+                return (false, "Product does not exist");
+            }
+
+            // الحذف المنطقي
+            mainProduct.IsDeleted = true;
+
+            _MainProductsRepository.Delete(mainProduct);
+            await _MainProductsRepository.SaveAsync();
+
+            return (true, "Product deleted successfully");
+        }
+        #endregion
+
+        #region Product
         public async Task<(List<Product>, int)> SearchProductsAsync(ProductSearchDto dto)
         {
-            var adminId  = _http.HttpContext?.User?
-    .FindFirstValue(ClaimTypes.NameIdentifier); 
-           
+            var adminId = _http.HttpContext?.User?.FindFirstValue(ClaimTypes.NameIdentifier);
+                bool isSuperAdmin = false;
+
+            var adminDetails = _AdminRepository.Query()
+                .FirstOrDefault(d => d.Id == int.Parse(adminId));
+
+            if (adminDetails != null)
+            {
+               
+                if (adminDetails.RoleId == 1)
+                {
+                     isSuperAdmin=true;
+                }
+
+                else isSuperAdmin= false;
+            }
+
+          
+
+
             var query = _ProductRepository.Query()
                 .Include(p => p.Variants)
                 .Include(p => p.ProductOptionValues)
-                .Include(p=>p.ProductImages)
+                .Include(p=>p.ProductImages)                             
+                .Include(x => x.SubProduct).ThenInclude(x=>x.MainProduct)
+
                 .AsQueryable();
+
+            if (isSuperAdmin != false)
+            {
+                query = query.Where(i => i.AdminId == int.Parse(adminId));
+            }
 
             // البحث بالاسم أو الوصف
             if (!string.IsNullOrWhiteSpace(dto.Query))
@@ -145,6 +200,11 @@ namespace GraduationProjectService.Services.ProductsServices
                 query = query.Where(p => p.BasePrice >= dto.MinPrice.Value);
             if (dto.MaxPrice.HasValue)
                 query = query.Where(p => p.BasePrice <= dto.MaxPrice.Value);
+            if( dto.SubProduct.HasValue)
+                query = query.Where(p => p.SubProductId >= dto.SubProduct.Value);
+            if(dto.AdminId.HasValue)
+                query = query.Where(p => p.AdminId >= dto.AdminId.Value);
+
 
             // فلترة حسب خيارات (OptionValueIds)
             if (dto.OptionValueIds != null && dto.OptionValueIds.Any())
@@ -431,6 +491,105 @@ namespace GraduationProjectService.Services.ProductsServices
             variant.Quantity -= qty;
             await _ProductVariantsRepository.SaveAsync();
         }
+
+        #endregion
+
+        #region Sub Product
+        public async Task<List<SubProduct>> ListByMainProductAsync(int? mainProductId)
+        {
+            var query = _subProductRepository.Query()
+                .Include(x=>x.MainProduct);
+            var result = query.ToList(); 
+            if (mainProductId.HasValue)
+            {
+                result = query.Where(sp => sp.MainProductId == mainProductId).ToList(); 
+               
+            }
+            return result.ToList();
+        }
+
+        public async Task<(bool Success, string Message)> AddsubpeoductAsync(SubProduct dto)
+        {
+            var adminId = _http.HttpContext?.User?
+.FindFirstValue(ClaimTypes.NameIdentifier);
+
+
+            var adminDetails = _AdminRepository.Query()
+                .FirstOrDefault(d => d.Id == int.Parse(adminId));
+            if (dto == null)
+            {
+                return (false, "please enter all the required data");
+            }
+            if (string.IsNullOrEmpty(dto.Name))
+            {
+                return (false, "please enter all the required data");
+            }
+            if (await _subProductRepository.Any(x => x.Name.Trim().Equals(dto.Name.Trim())))
+            {
+                return (false, "The Name already exist ");
+            }
+
+
+            SubProduct mp = new SubProduct() { Name = dto.Name,
+                Description = dto.Description,
+                MainProductId=dto.MainProductId,
+                CreatedDate = DateTime.Now,
+                CreatedBy = adminDetails?.Username??"" };
+
+            _subProductRepository.Add(mp);
+            await _subProductRepository.SaveAsync();
+
+            return (true, "Add Success");
+        }
+
+        public async Task<(bool Success, string Message)> EditsubproductAsync(SubProduct dto)
+        {
+         
+            if (dto == null)
+            {
+                return (false, "please enter all the required data");
+            }
+            if (string.IsNullOrEmpty(dto.Name))
+            {
+                return (false, "please enter all the required data");
+            }
+            if (await _MainProductsRepository.Any(x => x.Id != dto.Id && x.Name.Trim().Equals(dto.Name.Trim())))
+            {
+                return (false, "The Name already exist ");
+            }
+            var mainProduct = _subProductRepository.Query().FirstOrDefault(a => a.Id == dto.Id);
+            if (mainProduct == null)
+            {
+                return (false, "proudct is not exist");
+            }
+            mainProduct.Name = dto.Name;
+            mainProduct.Description = dto.Description;
+            _subProductRepository.Update(dto);
+            await _subProductRepository.SaveAsync();
+            return (true, "Add Success");
+
+
+        }
+            
+        public async Task<(bool Success, string Message)> DeleteSubProduct(int id)
+        {  // تحقق إذا المعرف موجود
+            var mainProduct = _subProductRepository.Query().FirstOrDefault(a => a.Id == id);
+
+            if (mainProduct == null)
+            {
+                return (false, "Product does not exist");
+            }
+
+            // الحذف المنطقي
+            mainProduct.IsDeleted = true;
+
+            _subProductRepository.Delete(mainProduct);
+            await _subProductRepository.SaveAsync();
+
+            return (true, "Product deleted successfully");
+           
+        }
+        #endregion
     }
 }
 

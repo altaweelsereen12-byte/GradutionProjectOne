@@ -35,6 +35,27 @@ Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "mantis-free-angular-admin-t
 		SlnRelativePath = "mantis-free-angular-admin-template-master\"
 	EndProjectSection
 EndProject
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "handTohand.web", "handTohand.web\", "{45D6C715-4D4B-0CEF-7096-8ED412F05D26}"
+	ProjectSection(WebsiteProperties) = preProject
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.8"
+		Debug.AspNetCompiler.VirtualPath = "/localhost_61855"
+		Debug.AspNetCompiler.PhysicalPath = "handTohand.web\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_61855\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/localhost_61855"
+		Release.AspNetCompiler.PhysicalPath = "handTohand.web\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_61855\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "61855"
+		SlnRelativePath = "handTohand.web\"
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -61,6 +82,10 @@ Global
 		{A9C75F86-28DC-15EC-B06C-E29BE3D02AA9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A9C75F86-28DC-15EC-B06C-E29BE3D02AA9}.Release|Any CPU.ActiveCfg = Debug|Any CPU
 		{A9C75F86-28DC-15EC-B06C-E29BE3D02AA9}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{45D6C715-4D4B-0CEF-7096-8ED412F05D26}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{45D6C715-4D4B-0CEF-7096-8ED412F05D26}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{45D6C715-4D4B-0CEF-7096-8ED412F05D26}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{45D6C715-4D4B-0CEF-7096-8ED412F05D26}.Release|Any CPU.Build.0 = Debug|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,5 +1,5 @@
 .pc-sidebar {
-  background: var(--pc-sidebar-background);
+  background: #afbe9f;
   width: $sidebar-width;
   position: fixed;
   top: 0;
@@ -9,8 +9,8 @@
   box-shadow: var(--pc-sidebar-shadow);
   display: block;
   height: 100vh;
-  color: var(--pc-sidebar-color);
-  border-right: 1px solid rgb(240, 240, 240);
+  color: #68796e;
+  border-right: 1px solid rgb(212 218 203);
 
   a {
     color: #262626;
@@ -47,6 +47,7 @@
   .user-profile-section {
     padding: 10px 24px;
     border-top: 2px solid rgb(240, 240, 240);
+
     .dropdown-toggle::after {
       display: none;
     }
@@ -96,6 +97,7 @@
       }
     }
   }
+
   .navbar-content {
     // position: relative;
     // height: calc(100vh - 60px);
@@ -131,9 +133,7 @@
             opacity: 0;
             visibility: hidden;
             transform-origin: 50% 50%;
-            transition:
-              transform 0.3s,
-              opacity 0.3s;
+            transition: transform 0.3s, opacity 0.3s;
             transform-style: preserve-3d;
             transform: rotateX(-90deg);
             position: absolute;
@@ -164,6 +164,7 @@
                 margin: 0;
                 display: block;
               }
+
               .coded-submenu > {
                 app-nav-item li {
                   > a {
@@ -191,12 +192,12 @@
         }
 
         &.coded-menu-caption {
-          font-size: 0.75rem;
+          font-size: 0.90rem;
           font-weight: 500;
           padding: 12px 24px 12px;
           text-transform: capitalize;
           position: relative;
-          color: $gray-600;
+          color: #e9e9de;
 
           &.first-group {
             padding: 0px 24px 12px;
@@ -247,6 +248,7 @@
       > app-nav-group > app-nav-item {
         li {
           position: relative;
+
           &:before {
             content: '';
             position: absolute;
