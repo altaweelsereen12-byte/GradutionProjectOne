@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace GraduationProjectInfastructure.Interface
 {
-    public interface IUnitOfWork : System.IDisposable
+    public interface IUnitOfWork //: System.IDisposable
     {
            int SaveChanges();                // للمزامنة العادية
         Task<int> SaveChangesAsync();     // للعمليات Asynchronous

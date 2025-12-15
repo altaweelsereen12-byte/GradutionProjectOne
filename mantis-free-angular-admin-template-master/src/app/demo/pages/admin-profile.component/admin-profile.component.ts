@@ -37,11 +37,11 @@ export class AdminProfileComponent {
     this.isLoading = true;
     const user = this.loginService.getLoggedInUser();
 
-    if (!user) {
+    /*if (!user) {
       this.showErrorAlert('يجب تسجيل الدخول أولاً');
       this.router.navigate(['/user-login']);
       return;
-    }
+    }*/
   const adminId = Number(user.sub); // رقم الإدمن من JWT
 
     // ⭐ تعبئة القيم بناءً على UserToken

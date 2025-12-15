@@ -1,6 +1,5 @@
 ﻿using GraduationProjectDomain.Entity;
 using GraduationProjectInfastructure.Interface;
-//using GraduationProjectDomain.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,9 +8,9 @@ using System.Threading.Tasks;
 
 namespace GraduationProjectInfastructure
 {
-    public class UnitOfWork: IUnitOfWork , System.IDisposable
+    public class UnitOfWork: IUnitOfWork   //, System.IDisposable
     {
-        private bool disposed = false;
+       // private bool disposed = false;
 
         private readonly HandToHandContext _context;
       
@@ -19,31 +18,32 @@ namespace GraduationProjectInfastructure
         {
             _context = context;
         }
-        public int SaveChanges()
-{
-    try
-    {
-        return _context.SaveChanges();
-    }
-    catch (Exception)
-    {
-        throw;
-    }
-}
+        /* public void Save()
+         {
+             try
+             {
+                 _context.SaveChanges();
 
-    
-        public async Task<int> SaveChangesAsync()
-{
-    try
-    {
-        return await _context.SaveChangesAsync();
-    }
-    catch (Exception)
-    {
-        throw;
-    }
-}
+             }
+             catch (Exception ex)
+             {
 
+                 throw;
+             }
+         }*/
+
+        /*public async Task SaveChangesAsync()
+        {
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+
+                throw;
+            }
+        }
         protected virtual void Dispose(bool disposing)
         {
             if (!this.disposed)
@@ -60,6 +60,16 @@ namespace GraduationProjectInfastructure
         {
             Dispose(true);
             System.GC.SuppressFinalize(this);
+        }*/
+        public int SaveChanges()
+        {
+            return _context.SaveChanges();
         }
+
+        public async Task<int> SaveChangesAsync()
+        {
+            return await _context.SaveChangesAsync();
+        }
+
     }
 }

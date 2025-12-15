@@ -22,13 +22,13 @@ namespace  GraduationProjectService.Services.AdminService
         }
         // 1️⃣ إرجاع قائمة الإدمنز
         public List<Admin> AdminList()
-        {
-            return  _adminRepository.List().ToList(); 
+        {  var admins = _adminRepository.List();
+            return  admins.ToList(); 
         }
         // 2️⃣ جلب إدمن بالـ Id → admin-profile
         public Admin GetAdminById(int id)
-        {
-            return _adminRepository.List().FirstOrDefault(a => a.Id == id);
+        {  var admins = _adminRepository.List();
+            return admins.FirstOrDefault(a => a.Id == id);
         }
 
         // 3️⃣ إنشاء إدمن جديد → admin-list
