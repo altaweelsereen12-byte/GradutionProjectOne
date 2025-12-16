@@ -142,7 +142,7 @@ a {
       @media (min-width: 1200px) {
         .hero .hero-img-wrap img {
           left: 0px;
-          top: -80px;
+          top: 0px;
           right: -100px; } }
     .hero .hero-img-wrap:after {
       content: "";
@@ -220,8 +220,9 @@ a {
       font-weight: 800 !important;
       font-size: 18px !important; }
     .product-section .product-item h3, .product-section .product-item strong {
-      color: #2f2f2f;
-      text-decoration: none; }
+      color: #7e8d6e;
+      text-decoration: none;
+    }
     .product-section .product-item .icon-cross {
       position: absolute;
       width: 35px;
@@ -253,13 +254,14 @@ a {
       right: 0;
       position: absolute;
       content: "";
-      background: #dce5e4;
+      background: #ededec;
       height: 0%;
       z-index: -1;
       border-radius: 10px;
       -webkit-transition: .3s all ease;
       -o-transition: .3s all ease;
-      transition: .3s all ease; }
+      transition: .3s all ease;
+    }
     .product-section .product-item:hover .product-thumbnail {
       top: -25px; }
     .product-section .product-item:hover .icon-cross {
@@ -536,7 +538,8 @@ a {
 
 .footer-section {
   padding: 80px 0;
-  background: #ffffff; }
+  background: #d7d9d61a;
+}
   .footer-section .relative {
     position: relative; }
   .footer-section a {

@@ -1,26 +1,20 @@
 {
-  "name": "hand-tohand.web",
-  "version": "0.0.0",
+  "name": "mantis-free-angular-admin-template",
+  "version": "5.2.0",
+  "author": "CodedThemes",
+  "license": "MIT",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build-prod": "ng build --configuration production --base-href /angular/free/",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "lint": "ng lint",
+    "lint:fix": "ng lint --fix",
+    "prettier": "prettier --write ./src"
   },
-  "prettier": {
-    "printWidth": 100,
-    "singleQuote": true,
-    "overrides": [
-      {
-        "files": "*.html",
-        "options": {
-          "parser": "angular"
-        }
-      }
-    ]
-  },
-  "private": true,
+  "private": false,
   "dependencies": {
     "@angular/animations": "20.0.5",
     "@angular/cdk": "20.0.4",
@@ -33,6 +27,7 @@
     "@angular/router": "20.0.5",
     "@ant-design/icons-angular": "20.0.0",
     "@ng-bootstrap/ng-bootstrap": "19.0.0",
+
     "@popperjs/core": "2.11.8",
     "apexcharts": "4.7.0",
     "bootstrap": "5.3.7",
@@ -45,7 +40,14 @@
     "@fortawesome/angular-fontawesome": "^0.12.1",
     "@fortawesome/fontawesome-svg-core": "^6.4.0",
     "@fortawesome/free-solid-svg-icons": "^6.4.0",
-    "@fortawesome/fontawesome-free": "^6.5.2"
+    "@fortawesome/fontawesome-free": "^6.5.2",
+    "ngx-toastr": "^17.0.2",
+    "ng-zorro-antd": "^20.0.0",
+    "chart.js": "^4.4.0"
+
+
+
+
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "20.0.4",
@@ -63,6 +65,11 @@
     "@typescript-eslint/parser": "8.35.0",
     "eslint": "9.29.0",
     "prettier": "3.6.1",
-    "typescript": "5.8.3"
-  }
+    "typescript": "5.8.3",
+    "@fortawesome/angular-fontawesome": "^0.12.1",
+    "@fortawesome/fontawesome-svg-core": "^6.4.0",
+    "@fortawesome/free-solid-svg-icons": "^6.4.0",
+    "sweetalert2": "^11.7.27"
+  },
+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
 }

@@ -44,7 +44,7 @@ namespace GraduationProjectService.Services.UserService
         // LOGIN
         public async Task<string> LoginAsync(UserLoginDto dto)
         {
-            var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == dto.Email);
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == dto.UserName);
 
             if (user == null)
                 throw new Exception("Invalid email or password");

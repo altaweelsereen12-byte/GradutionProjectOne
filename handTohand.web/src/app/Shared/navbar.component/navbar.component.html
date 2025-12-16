@@ -1,7 +1,14 @@
+
+<div *ngIf="isLoadingSearch" class="loader-overlay">
+  <nz-spin nzSize="large"></nz-spin>
+</div>
 <nav class="custom-navbar navbar navbar navbar-expand-md navbar-dark bg-dark" arial-label="Furni navigation bar">
 
   <div class="container">
-    <a class="navbar-brand" href="index.html">Furni<span>.</span></a>
+    <a class="" href="index.html">
+      <img src="../assets/images/namelogo.png" width="100" height="40" />
+      <span>.</span>
+    </a>
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsFurni" aria-controls="navbarsFurni" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
@@ -15,7 +22,6 @@
         <li><a class="nav-link" href="shop.html">Shop</a></li>
         <li><a class="nav-link" href="about.html">About us</a></li>
         <li><a class="nav-link" href="services.html">Services</a></li>
-        <li><a class="nav-link" href="blog.html">Blog</a></li>
         <li><a class="nav-link" href="contact.html">Contact us</a></li>
       </ul>
 
@@ -39,9 +45,201 @@
       </div>
       <div class="col-lg-7">
         <div class="hero-img-wrap">
-          <img src="assets/images/p6.png" class="img-fluid" />
+          <img src="assets/images/p7.png" class="img-fluid" />
         </div>
       </div>
     </div>
   </div>
 </div>
+<!-- Auth Overlay -->
+<div class="auth-overlay" *ngIf="!isLogged ">
+  <div class="auth-card">
+
+    <!-- Logo -->
+    <div class="d-flex justify-content-center mb-3">
+      <img src="../assets/images/login1.png" width="120" height="40" *ngIf="isLogin && !isforgot" />
+      <img src="../assets/images/signup.png" width="140" height="40" *ngIf="!isLogin && !isforgot" />
+      <img src="../assets/images/forget.png" width="200" height="40" *ngIf="isforgot" />
+    </div>
+
+    <!-- Switch Text -->
+    <div class="text-end mb-3">
+      <a class="link-primary cursor-pointer"
+         (click)="toggleAuth()">
+        {{ isLogin ? "Don't have an account?" : "Already have an account?" }}
+      </a>
+    </div>
+
+    <!-- Login Form -->
+    <form *ngIf="isLogin && !isforgot" (ngSubmit)="createLogin()" #loginForm="ngForm">
+
+      <div class="mb-3">
+        <input type="text" class="form-control"
+               placeholder="Username/Email"
+               name="username"
+               [(ngModel)]="loginModel.username"
+               required>
+      </div>
+
+      <div class="mb-3">
+        <input type="password" class="form-control"
+               placeholder="Password"
+               name="password"
+               [(ngModel)]="loginModel.password">
+      </div>
+
+      <button class="btn btn-primary w-100">
+        Login
+      </button>
+      <div class="text-start mb-3">
+        <a class="link-primary cursor-pointer"
+           (click)="toggleForgotPass()">
+          {{ "Forgot Your Password ?" }}
+        </a>
+      </div>
+    </form>
+
+    <!-- Register Form -->
+    <form *ngIf="!isLogin&& !isforgot" (ngSubmit)="register()" #registerForm="ngForm">
+      <div class="row g-3">
+
+        <!-- Username + First Name -->
+        <div class="col-md-6">
+          <input type="text"
+                 class="form-control"
+                 placeholder="Username"
+                 name="username"
+                 [(ngModel)]="registerModel.username"
+                 required>
+        </div>
+        <div class="col-md-6">
+          <input type="text"
+                 class="form-control"
+                 placeholder="First Name"
+                 name="firstName"
+                 [(ngModel)]="registerModel.firstName"
+                 required>
+        </div>
+
+        <!-- Last Name + Email -->
+        <div class="col-md-6">
+          <input type="text"
+                 class="form-control"
+                 placeholder="Last Name"
+                 name="lastName"
+                 [(ngModel)]="registerModel.lastName"
+                 required>
+        </div>
+        <div class="col-md-6">
+          <input type="email"
+                 class="form-control"
+                 placeholder="Email"
+                 name="email"
+                 [(ngModel)]="registerModel.email"
+                 required>
+        </div>
+
+        <!-- Mobile Number + Address -->
+        <div class="col-md-6">
+          <input type="tel"
+                 class="form-control"
+                 placeholder="Mobile Number"
+                 name="mobileNumber"
+                 [(ngModel)]="registerModel.mobileNumber"
+                 required>
+        </div>
+        <div class="col-md-6">
+          <input type="text"
+                 class="form-control"
+                 placeholder="Address"
+                 name="address"
+                 [(ngModel)]="registerModel.address"
+                 required>
+        </div>
+
+        <!-- Password + Confirm Password -->
+        <div class="col-md-6">
+          <input type="password"
+                 class="form-control"
+                 placeholder="Password"
+                 name="password"
+                 [(ngModel)]="registerModel.password"
+                 required>
+        </div>
+        <div class="col-md-6">
+          <input type="password"
+                 class="form-control"
+                 placeholder="Confirm Password"
+                 name="confirmPassword"
+                 [(ngModel)]="registerModel.confirmPassword"
+                 required>
+        </div>
+
+        <!-- زر التسجيل -->
+        <div class="col-12">
+          <button type="submit" class="btn btn-primary w-100">
+            Create Account
+          </button>
+        </div>
+
+
+
+      </div>
+    </form>
+    <div class="" *ngIf="isforgot">
+
+
+      <p class="text-dark mb-4">
+        Enter your registered email address and we’ll send you a link to reset your password.
+      </p>
+
+      <div class=" mb-3">
+        <input type="email"
+               class="form-control"
+               id="resetInput.email"
+               placeholder="Enter your email"
+               [(ngModel)]="resetInput.email" />
+      </div>
+      <div class="form-group mb-3" *ngIf="isSend">
+        <input type="text"
+               class="form-control"
+               id="resetInput.code"
+               placeholder="Enter the code"
+               [(ngModel)]="resetInput.code" />
+      </div>
+      <div class="form-group mb-3" *ngIf="isSend">
+        <input type="password"
+               class="form-control"
+               id="resetInput.newPassword"
+               placeholder="Enter your new password"
+               [(ngModel)]="resetInput.newPassword" />
+      </div>
+      <div class="form-group mb-3" *ngIf="isSend">
+        <input type="password"
+               class="form-control"
+               id="resetInput.confirmPassword"
+               [(ngModel)]="resetInput.confirmPassword" />
+      </div>
+
+    </div>
+    <div *ngIf="isChangeTrue">
+      <p class="text-muted mb-4">
+        your password has been chnaged succssfully, you can back to login .
+
+      </p>
+    </div>
+
+    <div class="d-grid mt-4" *ngIf="!isSend && !isChangeTrue && isforgot ">
+      <button type="button" class="btn btn-primary" (click)="verificationcode()">verification code</button>
+    </div>
+
+    <div class="d-grid mt-4" *ngIf="isSend &&!isChangeTrue">
+      <button type="button" class="btn btn-primary" (click)="changePassword()">change Password </button>
+    </div>
+
+
+
+  </div>
+</div>
+
+

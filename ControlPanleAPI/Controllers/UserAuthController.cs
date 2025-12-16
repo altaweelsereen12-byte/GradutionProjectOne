@@ -21,27 +21,41 @@ namespace ControlPanleAPI.Controllers
         [HttpPost("register")]
         public async Task<IActionResult> Register([FromBody] UserRegisterDto dto)
         {
-            var result = await _userAuthService.Register(dto);
-            if (!result.Success)
-                return BadRequest(new { message = result.Message });
+            var (success, message) = await _userAuthService.Register(dto);
 
-            return Ok(new { message = result.Message });
+            return Ok(new { message = message, success = success }); // HTTP 200
+
         }
 
         // ========================= Login User =========================
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] UserLoginDto dto)
         {
-            var result = await _userAuthService.Login(dto.Email, dto.Password);
-            if (!result.Success)
-                return Unauthorized(new { message = result.Message });
+            var (success, token, message) = await _userAuthService.Login(dto.UserName, dto.Password);
+            if (!success)
+                return BadRequest(new { message }); // HTTP 400
 
-            return Ok(new
-            {
-                message = result.Message,
-                token = result.Token,
-                user = result.User  // <-- هنا نضيف UserDto
-            });
+            return Ok(new { token = token, message = message, success = success }); // HTTP 200
+            
+
+        }
+
+        [HttpPost]
+        [Route("SendVerificationCode")]
+        public async Task<ActionResult<(bool Success, string Message)>> SendVerificationCode([FromBody] ChangepasswordDto dto)
+        {
+            var (success, message) = await _userAuthService.SendVerificationCode(dto);
+            return Ok(new { message = message, success = success }); // HTTP 200
+
+
+
+        }
+        [HttpPost]
+        [Route("changePassword")]
+        public async Task<ActionResult<(bool Success, string Message)>> changePassword([FromBody] ChangepasswordDto dto)
+        {
+            var (success, message) = await _userAuthService.changePassword(dto);
+            return Ok(new { message = message, success = success });
 
         }
     }

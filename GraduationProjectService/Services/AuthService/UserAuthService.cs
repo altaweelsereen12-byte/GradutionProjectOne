@@ -8,6 +8,8 @@ using Microsoft.IdentityModel.Tokens;
 using System;
 using System.IdentityModel.Tokens.Jwt;
 using System.Linq;
+using System.Net;
+using System.Net.Mail;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
@@ -76,21 +78,21 @@ namespace GraduationProjectService.Services.AuthService
         }
 
         // ========================= Login User =========================
-        public async Task<(bool Success, string Token, UserDto User, string Message)> Login(string Email, string password)
+        public async Task<(bool Success, string Token, string Message)> Login(string Email, string password)
         {
             if (string.IsNullOrWhiteSpace(Email) || string.IsNullOrWhiteSpace(password))
-                return (false, null, null,"Username/Email and Password are required.");
+                return (false,  null,"Username/Email and Password are required.");
 
             var user = await _userRepository.Query().FirstOrDefaultAsync(u =>
                
-                u.Email.ToLower().Trim() == Email.ToLower().Trim());
+                u.Email.ToLower().Trim() == Email.ToLower().Trim()|| u.Username.Trim().Equals(Email));
 
             if (user == null)
-                return (false, null, null,"Invalid username/email or password.");
+                return (false,  null,"Invalid username/email or password.");
 
             var hashedPassword = HashPassword(password);
             if (user.PasswordHash != hashedPassword)
-                return (false, null, null,"Invalid username/email or password.");
+                return (false,  null,"Invalid username/email or password.");
 
             var userDto = new UserDto
             {
@@ -106,7 +108,7 @@ namespace GraduationProjectService.Services.AuthService
 
             var token = GenerateJwtToken(user);
 
-            return (true, token,userDto,"Login successful.");
+            return (true, token,"Login successful.");
         }
 
         // ========================= Hash Password =========================
@@ -121,11 +123,10 @@ namespace GraduationProjectService.Services.AuthService
         private string GenerateJwtToken(User user)
         {
             var claims = new[]
-            {
-                new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
-                new Claim(JwtRegisteredClaimNames.UniqueName, user.FirstName + " " + user.LastName),
-               // new Claim(JwtRegisteredClaimNames.GivenName, user.RoleId.ToString())
-            };
+            {new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
+            new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
+            new Claim(JwtRegisteredClaimNames.UniqueName, user.FirstName+" "+user.LastName),
+        };
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]));
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
@@ -137,10 +138,97 @@ namespace GraduationProjectService.Services.AuthService
                 expires: DateTime.UtcNow.AddHours(3),
                 signingCredentials: creds
             );
-           
-
 
             return new JwtSecurityTokenHandler().WriteToken(token);
+        }
+        public async Task<(bool Success, string Message)> SendVerificationCode(ChangepasswordDto dto)
+        {
+            if (dto == null)
+                return (false, "please fill all information");
+            if (dto.Email == null)
+                return (false, "please fill all information");
+            var user = _userRepository.Query().FirstOrDefault(a => a.Email != null && a.Email.Trim().Equals(dto.Email.Trim()));
+            if (user == null)
+                return (false, "email is not exist");
+            //if(!admain.Email.Equals(dto.Email))
+            try
+            {
+                string fromEmail = "saltaweel85@gmail.com";
+                string appPassword = "ssalbfptsdcuophv"; // Use Gmail App Password if 2FA is on
+                Random rnd = new Random();
+                int code = rnd.Next(10000, 100000); // 5 أرقام دائمًا
+
+
+                var verificationCode = code.ToString();
+                user.VerificationCode = verificationCode;
+                _userRepository.Update(user);
+                await _userRepository.SaveAsync();
+
+
+                MailMessage mail = new MailMessage();
+                mail.From = new MailAddress(fromEmail);
+                mail.To.Add(dto.Email);
+                mail.Subject = "Email Verification";
+                mail.Body = $"Your verification code is: {verificationCode}";
+
+                SmtpClient smtp = new SmtpClient("smtp.gmail.com", 587);
+                smtp.Credentials = new NetworkCredential(fromEmail, appPassword);
+                smtp.EnableSsl = true;
+
+                smtp.Send(mail);
+                Console.WriteLine("Verification email sent successfully!");
+                return (true, "Success");
+
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error sending email: " + ex.Message);
+                return (false, ex.Message);
+
+            }
+        }
+
+
+
+
+        public async Task<(bool Success, string Message)> changePassword(ChangepasswordDto dto)
+        {
+            if (dto == null)
+                return (false, "please fill all information");
+            if (dto.Email == null)
+                return (false, "please fill your email");
+            if (dto.NewPassword == null)
+                return (false, "please fill all information");
+            if (dto.ConfirmPassword == null)
+                return (false, "please fill all information");
+            if (dto.Code == null)
+                return (false, "please fill all information");
+
+            var user = _userRepository.Query().FirstOrDefault(e => e.Email.Trim().Equals(dto.Email.Trim()));
+
+            if (user == null)
+                return (false, "email is not exist");
+            if (user.VerificationCode == null)
+                return (false, " not receive VerificationCode ");
+            if (!user.VerificationCode.Equals(dto.Code.Trim()))
+                return (false, " wrong VerificationCode ");
+
+
+            if (dto.NewPassword.Trim() != dto.ConfirmPassword.Trim())
+                return (false, "NewPassword not match with ConfirmPassword");
+            user.PasswordHash = HashPassword(dto.NewPassword);
+
+            _userRepository.Update(user);
+            await _userRepository.SaveAsync();
+
+
+            return (true, "Success");
+
+
+
+
+
+
         }
     }
 }
