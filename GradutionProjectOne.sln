@@ -14,7 +14,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GraduationProjectInfastruct
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GraduationProjectService", "GraduationProjectService\GraduationProjectService.csproj", "{BAD0A9F0-F05C-463E-A8AB-6E3FDD7B8DA3}"
 EndProject
-Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "mantis-free-angular-admin-template-master", "mantis-free-angular-admin-template-master\", "{A9C75F86-28DC-15EC-B06C-E29BE3D02AA9}"
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "mantis-free-angular-admin-template-master(1)", "mantis-free-angular-admin-template-master\", "{A9C75F86-28DC-15EC-B06C-E29BE3D02AA9}"
 	ProjectSection(WebsiteProperties) = preProject
 		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.8"
 		Debug.AspNetCompiler.VirtualPath = "/localhost_53101"
@@ -38,21 +38,21 @@ EndProject
 Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "handTohand.web", "handTohand.web\", "{45D6C715-4D4B-0CEF-7096-8ED412F05D26}"
 	ProjectSection(WebsiteProperties) = preProject
 		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.8"
-		Debug.AspNetCompiler.VirtualPath = "/localhost_63290"
+		Debug.AspNetCompiler.VirtualPath = "/localhost_61855"
 		Debug.AspNetCompiler.PhysicalPath = "handTohand.web\"
-		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_63290\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_61855\"
 		Debug.AspNetCompiler.Updateable = "true"
 		Debug.AspNetCompiler.ForceOverwrite = "true"
 		Debug.AspNetCompiler.FixedNames = "false"
 		Debug.AspNetCompiler.Debug = "True"
-		Release.AspNetCompiler.VirtualPath = "/localhost_63290"
+		Release.AspNetCompiler.VirtualPath = "/localhost_61855"
 		Release.AspNetCompiler.PhysicalPath = "handTohand.web\"
-		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_63290\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_61855\"
 		Release.AspNetCompiler.Updateable = "true"
 		Release.AspNetCompiler.ForceOverwrite = "true"
 		Release.AspNetCompiler.FixedNames = "false"
 		Release.AspNetCompiler.Debug = "False"
-		VWDPort = "63290"
+		VWDPort = "61855"
 		SlnRelativePath = "handTohand.web\"
 	EndProjectSection
 EndProject
