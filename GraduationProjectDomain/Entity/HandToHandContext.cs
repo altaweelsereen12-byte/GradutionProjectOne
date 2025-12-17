@@ -15,8 +15,19 @@ namespace GraduationProjectDomain.Entity
         public virtual DbSet<User>   Users { get; set; }
 
         public virtual DbSet<MainProduct> MainProducts { get; set; }
+        public virtual DbSet<SubProduct> SubProductS { get; set; }
+        public virtual DbSet<Product> Products { get; set; }
+        public virtual DbSet<VariantOption> VariantOptions { get; set; }
+        public virtual DbSet<ProductVariant> ProductVariants { get; set; }
+        public virtual DbSet<ProductOptionValue> ProductOptionValues { get; set; }
+        public virtual DbSet<OptionValue> OptionValues { get; set; }
+        public virtual DbSet<Option> Options { get; set; }
+        public virtual DbSet<SubProduct> SubProducts { get; set; }
+        public virtual DbSet<ProductImage>  ProductImages { get; set; }
+       
         protected override void OnModelCreating(ModelBuilder modelBuilder)
-        {
+        { 
+            modelBuilder.Entity<MainProduct>() .HasQueryFilter(p => !p.IsDeleted);
         }
     }
 }

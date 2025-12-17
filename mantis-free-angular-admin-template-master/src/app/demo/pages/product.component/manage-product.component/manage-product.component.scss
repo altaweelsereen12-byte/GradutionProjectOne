@@ -1,0 +1,142 @@
+/* -------------------------
+   GENERAL PAGE + CARD STYLE
+-------------------------- */
+.section-card {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  transition: 0.25s ease;
+  border: 1px solid #f1f1f1;
+}
+
+.section-card:hover {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Titles */
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+  border-left: 4px solid #0d6efd;
+  padding-left: 10px;
+}
+
+/* -------------------------
+        INPUTS STYLE
+-------------------------- */
+.form-control,
+.form-select {
+  border-radius: 10px;
+  padding: 10px 14px;
+  border: 1px solid #d9d9d9;
+  font-size: 14px;
+  transition: all .2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.15);
+}
+
+/* Labels */
+.form-label {
+  font-size: 13px;
+  color: #444;
+}
+
+/* -------------------------
+       IMAGE PREVIEW
+-------------------------- */
+.image-box {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px dashed #dcdcdc;
+  padding: 4px;
+  background: #fafafa;
+  position: relative;
+  transition: .25s;
+}
+
+.image-box:hover {
+  border-color: #0d6efd;
+}
+
+.image-box img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+/* X Button */
+.image-remove-btn {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  border-radius: 50%;
+  padding: 3px 8px !important;
+  font-size: 14px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.2);
+}
+
+/* -------------------------
+        VARIANT CARD
+-------------------------- */
+.variant-card {
+  border-radius: 14px;
+  border: 1px solid #e9e9e9 !important;
+  background: #fcfcfc;
+  box-shadow: 0 3px 14px rgba(0,0,0,0.05);
+  transition: 0.25s ease;
+}
+
+.variant-card:hover {
+  box-shadow: 0 5px 22px rgba(0,0,0,0.07);
+}
+
+.variant-card input {
+  height: 42px;
+}
+
+/* Remove variant button */
+.variant-card .btn-outline-danger {
+  border-radius: 50px;
+  padding: 3px 12px;
+  font-size: 12px;
+}
+
+/* -------------------------
+        MODAL FOOTER
+-------------------------- */
+.custom-modal-footer {
+  background: #f7f7f7;
+  border-top: 1px solid #ececec;
+  padding: 16px;
+}
+
+.custom-modal-body {
+  background: #fdfdfd;
+}
+
+/* Buttons */
+.btn-primary {
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 600;
+}
+
+.btn-success {
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.btn-secondary {
+  border-radius: 10px;
+}
+
+/* -------------------------
+      Extra polish
+-------------------------- */
+select[multiple] {
+  height: 130px !important;
+}

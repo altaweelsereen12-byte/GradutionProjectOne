@@ -10,3 +10,4 @@ export class AdminDto {
   //IsUserRegister?: boolean;
   RoleId ?: number; 
 }        
+     

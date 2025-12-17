@@ -17,6 +17,10 @@ namespace GraduationProjectDomain.Entity
         public DateTime CreatedDate { get; set; }
 
         public string? CreatedBy { get; set; }
+        public bool IsDeleted { get; set; } = false;
+
+
+        public ICollection<SubProduct>  SubProducts { get; set; } = new List<SubProduct>();
 
 
     }

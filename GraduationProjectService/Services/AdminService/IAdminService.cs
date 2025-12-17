@@ -21,7 +21,7 @@ namespace GraduationProjectService.Services.AdminService
 
         // 4️⃣ تحديث بيانات إدمن → admin-profile (Save Changes)
         Admin UpdateAdmin(int id, AdminDto dto); 
-
+       
            //حذف ادمن 
            bool DeleteAdmin(int id);
 

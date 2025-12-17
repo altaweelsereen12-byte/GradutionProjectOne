@@ -15,27 +15,31 @@ export class LoginService {
   private http = inject(HttpClient);
   private tokenKey = 'jwtToken'; // مفتاح تخزين التوكن
 
-  private loginUrl = 'https://localhost:44343/api/login/login'
+  private loginUrl = 'https://localhost:44343/api/Login/login'
   login(loginInput: loginModel): Observable<any> {
-    return this.http.post<any>(this.loginUrl, loginInput);
+    const payload = JSON.parse(JSON.stringify(loginInput)); // ensures plain object
 
+    return this.http.post<any>(this.loginUrl, payload, {
+      headers: { 'Content-Type': 'application/json' }
+
+    });
   }
 
   
   private sendvercodeUrl = 'https://localhost:44343/api/login/SendVerificationCode'
 
-  sendVerificationCode(vc: changepasswordModel): Observable<boolean> {
+  sendVerificationCode(vc: changepasswordModel): Observable<any> {
     const payload = JSON.parse(JSON.stringify(vc)); // ensures plain object
-    return this.http.post<boolean>(this.sendvercodeUrl, payload, {
+    return this.http.post<any>(this.sendvercodeUrl, payload, {
       headers: { 'Content-Type': 'application/json' }
 
     });
   }
   private changePasswordUrl = 'https://localhost:44343/api/login/changePassword'
 
-  changePassword(cp: changepasswordModel): Observable<boolean> {
+  changePassword(cp: changepasswordModel): Observable<any> {
     const payload = JSON.parse(JSON.stringify(cp)); // ensures plain object
-    return this.http.post<boolean>(this.changePasswordUrl, payload, {
+    return this.http.post<any>(this.changePasswordUrl, payload, {
       headers: { 'Content-Type': 'application/json' }
 
     });

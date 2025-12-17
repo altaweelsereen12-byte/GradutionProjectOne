@@ -172,6 +172,6 @@ this.currentAdminId = admin.Id || null;
       customClass: {
         confirmButton: 'btn btn-danger'
       }
-    });    
+    });           
   }
 }

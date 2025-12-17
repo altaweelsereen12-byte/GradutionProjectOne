@@ -1,154 +1,82 @@
+
 <div class="row">
   <div class="col-sm-12">
-    <app-card cardTitle=" Main Products">
-      <!-- رأس الصفحة -->
-      <div class="page-header">
-        <div class="row align-items-center">
-          <div class="col-md-6">
-            <h5 class="card-title mb-0">Main Product Management</h5>
-            <p class="text-muted mb-0">Manage and Display All Main Products in the System</p>
-          </div>
-          <div class="col-md-6 text-end">
-            <button class="btn btn-primary btn-lg" (click)="open(content)">
-              <i class="fas fa-plus me-2"></i>
-              Add a new product
-            </button>
-          </div>
-        </div>
-      </div>
+    <app-card cardTitle="Main Products">
+      <div class="row mb-2">
+        <div class="col-12 d-flex justify-content-end gap-2">
 
-      <!-- بطاقة المعلومات -->
-      <div class="info-card mb-4">
-        <div class="row">
-          <div class="col-md-3">
-            <div class="stat-card bg-primary">
-              <div class="stat-icon">
-                <i class="fas fa-box"></i>
-              </div>
-              <div class="stat-info">
-                <h4>{{mainProductList.length}}</h4>
-                <p>Total Products</p>
-              </div>
-            </div>
+          <!-- زر إضافة -->
+          <button class="btn btn-outline-primary justify-content-end" (click)="open(content)">
+            <i class="fa-solid fa-plus"></i>Add
+          </button>
+
+          <div *ngIf="isLoadingSearch" class="loader-overlay">
+            <nz-spin  nzSize="large"></nz-spin>
           </div>
-          <div class="col-md-9">
-            <div class="alert alert-info">
-              <i class="fas fa-info-circle me-2"></i>
-You can add, edit, and delete main products. Click the add button to add a new product.
-            </div>
-          </div>
+
+
         </div>
       </div>
 
       <!-- جدول المنتجات -->
-      <div class="table-responsive">
-        <div class="table-loading" *ngIf="isLoading">
-          <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-          </div>
-          <p>Loading data...</p>
-        </div>
-        
-        <table class="table table-hover table-striped" *ngIf="!isLoading">
-          <thead class="table-dark">
-            <tr>
-              <th scope="col" width="60">#</th>
-              <th scope="col">Product Name</th>
-              <th scope="col">Description</th>
-              <th scope="col" width="180" class="text-center">Procedures</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let m of mainProductList; let i = index">
-              <td>
-                <span class="badge bg-primary rounded-circle">{{i + 1}}</span>
-              </td>
-              <td>
-                <div class="product-name">
-                  <i class="fas fa-box me-2 text-primary"></i>
-                  {{m.name}}
-                </div>
-              </td>
-              <td>
-                <div class="product-desc">
-             {{(m.description?.length > 100) ? (m.description | slice:0:100) + '...' : (m.description || 'No description')}}
-                </div>
-              </td>
-              <td>
-                <div class="btn-group" role="group" aria-label="Product procedures">
-                  <button class="btn btn-info btn-sm" (click)="viewProduct(m)" title="view">
-                    <i class="fas fa-eye"></i>
-                  </button>
-                  <button class="btn btn-warning btn-sm" (click)="open(content, m)" title="Edit">
-                    <i class="fas fa-edit"></i>
-                  </button>
-                  <button class="btn btn-danger btn-sm" (click)="confirmDelete(m)" title="Delete">
-                    <i class="fas fa-trash"></i>
-                  </button>
-                </div>
-              </td>
-            </tr>
-            <tr *ngIf="mainProductList.length === 0 && !isLoading">
-              <td colspan="4" class="text-center text-muted py-4">
-                <i class="fas fa-box-open fa-2x mb-3"></i>
-                <p>No products have been added yet</p>
-                <button class="btn btn-primary" (click)="open(content)">
-                  <i class="fas fa-plus me-2"></i>
-                 Add first product
-                </button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <table class="table table-hover table-bordered">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">Descrption</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let m of mainProductList; let i = index">
+            <td>{{ m.id }}</td>
+            <td>{{ m.name }}</td>
+            <td>{{ m.description }}</td>
+            <td>
+              <button class="btn btn-link" (click)="open(content, m)">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button class="btn btn-link text-danger" (click)="deleteProduct(m?.id)">
+                <i nz-icon nzType="delete"></i>
+
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
     </app-card>
   </div>
 </div>
 
-<!-- نافذة إضافة/تعديل المنتج -->
+<!-- Modal -->
 <ng-template #content let-modal>
-  <div class="modal-header bg-primary text-white">
-    <h4 class="modal-title">
-      <i class="fas fa-box me-2"></i>
-      {{currentProductId === 0 ? 'Add new product' : 'Edit product'}}
-    </h4>
-    <button type="button" class="btn-close btn-close-white" aria-label="Close" (click)="modal.dismiss()"></button>
+  <div class="modal-header">
+    <h4 class="modal-title">Add Main Product </h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
   </div>
 
   <div class="modal-body">
     <div class="mb-3">
-      <label class="form-label">
-        <i class="fas fa-tag me-2 text-primary"></i>
-        Product Name *
-      </label>
-      <input type="text" class="form-control form-control-lg" 
-             [(ngModel)]="mainProductInput.name" 
-             placeholder="Enter product name"
-             required>
-      <div class="form-text">The product name must be unique and clear.</div>
+      <label>Name:</label>
+      <input type="text" class="form-control" [(ngModel)]="mainProductInput.name"
+             name="name"
+             required
+             #name="ngModel">
+      <div *ngIf="name.invalid && name.touched" class="text-danger mt-1">
+        Name is required
+      </div>
     </div>
 
     <div class="mb-3">
-      <label class="form-label">
-        <i class="fas fa-align-left me-2 text-primary"></i>
-        Description
-      </label>
-      <textarea class="form-control" 
-                [(ngModel)]="mainProductInput.description" 
-                rows="4"
-                placeholder="Enter the product description"></textarea>
-      <div class="form-text">You can write a detailed description of the product</div>
+      <label>Description:</label>
+      <textarea class="form-control" [(ngModel)]="mainProductInput.description"></textarea>
     </div>
   </div>
 
   <div class="modal-footer">
-    <button class="btn btn-secondary" (click)="modal.dismiss()">
-      <i class="fas fa-times me-2"></i>
-      Cancel
-    </button>
-    <button class="btn btn-primary" (click)="save()">
-      <i class="fas fa-save me-2"></i>
-      {{currentProductId === 0 ? 'Save product' : 'Update the changes'}}
-    </button>
+    <button class="btn btn-secondary" (click)="modal.close()">Close</button>
+    <button class="btn btn-primary" (click)="save()">Save</button>
   </div>
 </ng-template>

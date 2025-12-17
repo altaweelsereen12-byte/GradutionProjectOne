@@ -119,7 +119,7 @@ namespace GraduationProjectService.Services.AuthService
         private string GenerateJwtToken(Admin admin)
         {
             var claims = new[]
-            {
+            {new Claim(ClaimTypes.NameIdentifier, admin.Id.ToString()),
             new Claim(JwtRegisteredClaimNames.Sub, admin.Id.ToString()),
             new Claim(JwtRegisteredClaimNames.UniqueName, admin.FirstName+" "+admin.LastName),
             new Claim(JwtRegisteredClaimNames.GivenName, ((RoleEnum)admin.RoleId).ToString())
@@ -149,7 +149,7 @@ namespace GraduationProjectService.Services.AuthService
             var admain = _adminRepository.Query().FirstOrDefault(a => a.Email != null && a.Email.Trim().Equals(dto.Email.Trim()));
             if (admain == null)
                 return (false, "email is not exist");
-
+            //if(!admain.Email.Equals(dto.Email))
             try
             {
                 string fromEmail = "saltaweel85@gmail.com";

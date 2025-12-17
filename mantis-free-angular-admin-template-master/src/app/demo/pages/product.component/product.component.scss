@@ -1,0 +1,434 @@
+/* ================== Search Form ================== */
+.search-container {
+  padding: 15px 0;
+}
+
+.search-form .form-group {
+  margin-bottom: 15px;
+}
+
+.price-range {
+  display: flex;
+  gap: 15px;
+}
+
+.price-range div {
+  flex: 1;
+}
+
+.options-filter .option-item {
+  margin-bottom: 10px;
+}
+
+.search-form input,
+.search-form select {
+  width: 100%;
+  padding: 6px 10px;
+  margin-top: 5px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.btn-search {
+  background-color: #78925c;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-search:hover {
+  background-color: #0052cc;
+}
+
+/* ================== Products Grid ================== */
+.products-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+  justify-content:safe center
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 16px;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.card-header h3 {
+  font-size: 18px;
+  margin: 0;
+  color: #333;
+}
+
+.card-header .price {
+  font-weight: bold;
+  color: #78925c;
+}
+
+.desc {
+  flex-grow: 1;
+  margin: 8px 0;
+  color: #555;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.btn-details {
+  background: #eee;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-details:hover {
+  background: #ddd;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.pagination button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #78925c;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.pagination button:hover:not([disabled]) {
+  background: #0052cc;
+}
+
+.pagination button[disabled] {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* ================== Image Slider ================== */
+.image-slider {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  background: #f9f9f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-slider .slide {
+  width: 100%;
+  height: 100%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.3s ease;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.image-slider .slide.active {
+  display: flex;
+  opacity: 1;
+  z-index: 1;
+}
+
+.image-slider img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* ================== Slider Navigation Buttons ================== */
+.image-slider .nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: background 0.2s;
+  z-index: 2;
+}
+
+.image-slider .nav-btn.prev {
+  left: 8px;
+}
+
+.image-slider .nav-btn.next {
+  right: 8px;
+}
+
+.image-slider .nav-btn:hover {
+  background: rgba(0,0,0,0.7);
+}
+.image-slider {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  background: #f9f9f9;
+}
+
+.image-slider .slide {
+  width: 100%;
+  height: 100%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.image-slider .slide.active {
+  display: flex;
+}
+
+.image-slider img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.image-slider .nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 18px;
+  z-index: 2;
+}
+
+.image-slider .nav-btn.prev {
+  left: 8px;
+}
+
+.image-slider .nav-btn.next {
+  right: 8px;
+}
+/* ============================
+   MODAL MAIN DESIGN
+   ============================ */
+
+.custom-modal {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.custom-modal-header {
+  background: #78925c;
+  color: #fff;
+  padding: 20px 28px;
+  border-bottom: none;
+}
+
+.custom-modal-body {
+  background: #f5f6f8;
+  padding: 28px;
+}
+
+.custom-modal-footer {
+  background: #f1f4f7;
+  padding: 18px 26px;
+  border-top: 1px solid #ddd;
+}
+
+
+/* ============================
+   SECTION CARDS (white boxes)
+   ============================ */
+
+.section-card {
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #e3e3e3;
+  padding: 24px;
+  transition: 0.2s ease;
+}
+
+.section-card:hover {
+  border-color: #cfcfcf;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #222;
+}
+
+
+/* ============================
+   INPUTS & FORM ELEMENTS
+   ============================ */
+
+.form-control,
+.form-select {
+  border-radius: 10px !important;
+  padding: 10px 14px !important;
+  font-size: 15px !important;
+  border: 1px solid #ccc !important;
+  transition: border 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #78925c !important;
+  box-shadow: 0 0 0 0.15rem rgba(0, 102, 255, 0.15) !important;
+}
+
+
+/* ============================
+   IMAGE PREVIEW GRID
+   ============================ */
+
+.image-box {
+  position: relative;
+}
+
+.image-box img {
+  height: 120px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+.image-remove-btn {
+  position: absolute !important;
+  top: 6px;
+  right: 6px;
+  border-radius: 50% !important;
+  width: 26px !important;
+  height: 26px !important;
+  padding: 0 !important;
+  line-height: 12px !important;
+}
+
+
+/* ============================
+   VARIANT CARDS
+   ============================ */
+
+.variant-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  background: #ffffff;
+  transition: box-shadow 0.2s ease;
+  padding: 20px;
+}
+
+.variant-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.variant-card .btn-outline-danger {
+  border-radius: 8px;
+}
+
+
+/* ============================
+   BUTTONS
+   ============================ */
+
+
+
+
+/* ============================
+   MODAL SIZE FIX
+   ============================ */
+
+.modal-dialog.modal-xl {
+  max-width: 1200px !important;
+}
+
+
+/* ============================
+   SCROLL FIX FOR LONG FORMS
+   ============================ */
+
+.modal-body {
+  max-height: 75vh;
+  overflow-y: auto;
+}
+.loader-overlay {
+  position: fixed; /* يغطي الشاشة كاملة */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.7); /* خلفية نصف شفافة */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* فوق كل شيء */
+}
+
+.container {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+  padding: 30px 50px;
+  margin: 20px 0;
+}
+
+nz-spin {
+  display: inline-block;
+  margin-right: 16px;
+}
+

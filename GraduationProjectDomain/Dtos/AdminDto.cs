@@ -8,7 +8,7 @@ namespace GraduationProjectDomain.Dtos
 {
     // مثلا بدي استخدمها لتسجيل ادمن 
     public class AdminDto
-    {
+    {      
 public int Id { get; set; }  // رقم فريد لكل إدمن
     
         public string? Username { get; set; }

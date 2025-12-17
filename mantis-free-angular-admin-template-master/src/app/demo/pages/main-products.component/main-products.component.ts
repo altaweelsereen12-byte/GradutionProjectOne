@@ -4,66 +4,79 @@ import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule, Router } from '@angular/router';
 import { CardComponent } from '../../../theme/shared/components/card/card.component';
-import { MainProductsService } from '../../../service/main-products.service';
 import { MainProductsFilterModel, MainProductsModel } from '../../../model-view/Main_products_model';
-import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+/*HEAD
+/*import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 /*import { Component,ChangeDetectorRef } from '@angular/core';*/
+import { NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { MainProductsService } from '../../../service/main-products.service';
+import { ToastrService } from 'ngx-toastr';
+import { NzSpinModule } from 'ng-zorro-antd/spin';
+import { NzIconModule } from 'ng-zorro-antd/icon';
+//>>>>>>> 2f728cdeaa9723b8d2fdfd4f878401a88366b40c
 import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-main-products.component',
-  imports: [RouterModule, FormsModule, HttpClientModule, CommonModule, CardComponent],
+  imports: [RouterModule, FormsModule, HttpClientModule,
+    CommonModule, CardComponent,
+    NzSpinModule, NzIconModule],
   templateUrl: './main-products.component.html',
-  styleUrl: './main-products.component.scss'
+  styleUrl: './main-products.component.scss',
 })
 export class MainProductsComponent {
-  private MainProductsService = inject(MainProductsService);
+  private mainProductsService = inject(MainProductsService);
   private modalService = inject(NgbModal);
-  private router = inject(Router);
-  
   MainProductsFilterInput: MainProductsFilterModel = new MainProductsFilterModel();
   mainProductInput: MainProductsModel = new MainProductsModel();
   mainProductList: MainProductsModel[] = [];
-  currentProductId: number = 0;
+  currentProductId: number;
+  toastr = inject(ToastrService);
+  deletingMap: any;
+  showLoader: boolean = false;
   currentModalRef: NgbModalRef | null = null;
-  isLoading: boolean = false;
-  
   ngOnInit() {
     console.log('✅ تم تحميل صفحة المنتجات الرئيسية');
     this.getMainProductsList();
   }
 
+  isLoadingSearch = false;
+
   getMainProductsList() {
-    this.isLoading = true;
-    this.MainProductsService.mainProducts(this.MainProductsFilterInput).subscribe({
-      next: (res) => {        
-        if (res) {
-          this.mainProductList = res;
-          this.isLoading = false;
-        }
+    this.isLoadingSearch = true;
+
+    this.mainProductsService.mainProducts(this.MainProductsFilterInput).subscribe({
+      next: (res) => {
+        this.mainProductList = res;
+        this.isLoadingSearch = false;
       },
       error: (err) => {
-        console.error('❌ فشل في تحميل المنتجات', err);
-        this.isLoading = false;
-        this.showErrorAlert('فشل في تحميل المنتجات');
+        console.error('❌ failed', err);
+        this.isLoadingSearch = false;
       }
     });
   }
 
-  open(content: any, mainproduct: MainProductsModel | null = null) {
+
+
+  open(content: any, mainproduct: MainProductsModel = null) {
     if (mainproduct) {
       this.currentProductId = mainproduct.id;
+      this.isLoadingSearch = false;
+
       this.mainProductInput = structuredClone(mainproduct);
     } else {
-      this.currentProductId = 0;
       this.mainProductInput = new MainProductsModel();
     }
-    this.currentModalRef = this.modalService.open(content, { 
-      size: 'lg',
-      backdrop: 'static',
-      keyboard: false
-    });
+    this.modalService.open(content);
   }
+
+  
+
+ 
+
+  
 
   save() {
     if (!this.mainProductInput.name || this.mainProductInput.name.trim() === '') {
@@ -71,9 +84,10 @@ export class MainProductsComponent {
       return;
     }
 
+
     if (this.currentProductId === 0) {
       // إنشاء منتج جديد
-      this.MainProductsService.mainProductCreate(this.mainProductInput).subscribe({
+      this.mainProductsService.mainProductCreate(this.mainProductInput).subscribe({
         next: (res) => {
           this.showSuccessAlert('تم إضافة المنتج بنجاح');
           this.closeModal();
@@ -86,7 +100,7 @@ export class MainProductsComponent {
       });
     } else {
       // تعديل منتج موجود
-      this.MainProductsService.mainProductEdit(this.mainProductInput).subscribe({
+      this.mainProductsService.mainProductEdit(this.mainProductInput).subscribe({
         next: (res) => {
           this.showSuccessAlert('تم تعديل المنتج بنجاح');
           this.closeModal();
@@ -137,7 +151,7 @@ export class MainProductsComponent {
   }
 
   deleteProduct(productId: number) {
-    this.MainProductsService.mainProductDelete(productId).subscribe({
+    this.mainProductsService.deleteMainProduct(productId).subscribe({
       next: (res) => {
         this.showSuccessAlert('تم حذف المنتج بنجاح');
         this.getMainProductsList();

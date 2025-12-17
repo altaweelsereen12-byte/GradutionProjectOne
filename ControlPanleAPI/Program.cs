@@ -2,16 +2,14 @@
 using GraduationProjectInfastructure;
 using GraduationProjectInfastructure.Interface;
 using GraduationProjectService.Services.AdminService;
-using GraduationProjectService.Services.UserService;
-
 using GraduationProjectService.Services.AuthService;
 using GraduationProjectService.Services.ProductsServices;
+using GraduationProjectService.Services.UserService;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using System.Reflection;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -33,6 +31,8 @@ builder.Services.AddDbContext<HandToHandContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("HandToHandConnection")));
 
 // Dependency Injection
+builder.Services.AddHttpContextAccessor();
+
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<IAdminService, AdminService>();
 builder.Services.AddScoped<IAuthService, AuthService>();

@@ -34,7 +34,7 @@ public Admin GetAdminById(int id)
 {
     return _adminService.GetAdminById(id);
 }
-
+   
     // 3️⃣  إنشاء وإضافة إدمن جديد
 [HttpPost("createAdmin")]
 public IActionResult CreateAdmin([FromBody] AdminDto dto)

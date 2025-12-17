@@ -32,39 +32,53 @@ export const NavigationItems: NavigationItem[] = [
         classes: 'nav-item',
         url: '/dashboard/default',
         icon: 'dashboard',
-        breadcrumbs: false
+        breadcrumbs: true
       }
     ]
   },
   {
-    id: 'authentication',
-    title: 'Authentication',
+    id: 'Product details',
+    title: 'Product details',
     type: 'group',
-    icon: 'icon-navigation',
+    icon: 'shopping-cart',
     children: [
       {
-        id: 'login',
-        title: 'Login',
+        id: 'Main Product',
+        title: 'Main Product',
         type: 'item',
         classes: 'nav-item',
-        url: '/login',
-        icon: 'login',
-        target: true,
-        breadcrumbs: false
+        url: '/mainproducts',
+        icon: 'shop',
+
+        target: false,
+        breadcrumbs: true
       },
       {
-        id: 'register',
-        title: 'Register',
+        id: 'Sub Product',
+        title: 'Sub Product',
         type: 'item',
         classes: 'nav-item',
-        url: '/register',
-        icon: 'profile',
-        target: true,
-        breadcrumbs: false
+        url: '/subproducts',
+        icon: 'branches'
+        ,
+        target: false,
+        breadcrumbs: true
+      },
+      {
+        id: 'Product',
+        title: 'Products',
+        type: 'item',
+        classes: 'nav-item',
+        url: '/products',
+        icon: 'shopping',
+        target: false,
+        breadcrumbs: true
       }
     ]
   },
-
+      
+   
+ 
   {
     id: 'other',
     title: 'Other',

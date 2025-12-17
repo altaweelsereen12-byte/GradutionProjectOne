@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "ng-zorro-antd": "^20.4.4",
+    "ngx-toastr": "^19.1.0"
+  }
+}

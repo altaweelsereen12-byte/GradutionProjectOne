@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace  GraduationProjectService.Services.AdminService
-{
+{     
     public class AdminService:IAdminService
     {
         private readonly IRepository<Admin> _adminRepository;

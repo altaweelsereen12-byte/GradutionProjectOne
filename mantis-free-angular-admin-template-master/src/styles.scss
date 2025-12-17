@@ -36,3 +36,83 @@ File: style.css
 @import 'scss/themes/layouts/footer/footer.scss';
 
 @import 'scss/themes/preset-style.scss';
+@import "ng-zorro-antd/ng-zorro-antd.min.css";
+
+/* يظهر الخطأ فقط بعد التفاعل مع الحقل */
+input.ng-invalid.ng-touched,
+textarea.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched {
+  border: 2px solid #e74c3c; // إطار أحمر عند الخطأ
+  background-color: #fdecea; // خلفية فاتحة
+  color: #c0392b;
+  border-radius: 4px;
+  padding: 0.5rem;
+  transition: border 0.3s, background-color 0.3s;
+}
+.form-control .ng-invalid {
+  border: 2px solid #e74c3c; // إطار أحمر عند الخطأ
+  background-color: #fdecea; // خلفية فاتحة
+  color: #c0392b;
+  border-radius: 4px;
+  padding: 0.5rem;
+  transition: border 0.3s, background-color 0.3s;
+}
+
+
+/* الحقول عند الفتح (لم يتم لمسها بعد) */
+input.ng-invalid:not(.ng-touched),
+textarea.ng-invalid:not(.ng-touched),
+select.ng-invalid:not(.ng-touched) {
+  border: 1px solid #ccc; // إطار عادي بدون خطأ
+  background-color: #fff; // خلفية عادية
+}
+/* ------------------- */
+/* الحقول عند التحميل لأول مرة */
+.form-control.ng-untouched.ng-pristine.ng-invalid {
+  border: 1px solid #ccc; /* إطار طبيعي */
+  background-color: #fff; /* خلفية طبيعية */
+  color: #000; /* نص طبيعي */
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+  transition: all 0.3s ease-in-out;
+}
+
+/* الحقول بعد التفاعل وتركها فارغة */
+.form-control.ng-invalid.ng-touched {
+  border: 2px solid #e74c3c; /* إطار أحمر */
+  background-color: #fdecea; /* خلفية فاتحة */
+  color: #c0392b; /* نص أحمر */
+}
+
+/* الحقول الصحيحة بعد التفاعل لا يتغير لونها (تبقى عادية) */
+.form-control.ng-valid.ng-touched {
+  border: 1px solid #ccc; /* نفس الإطار الطبيعي */
+  background-color: #fff; /* نفس الخلفية */
+  color: #000; /* نفس النص */
+}
+
+/* رسالة الخطأ */
+.invalid-message {
+  color: #e74c3c;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+  font-style: italic;
+}
+a:hover {
+  color: #ededec!important
+}
+.page-header .breadcrumb .breadcrumb-item a:hover {
+  color: #78925c!important
+}
+.dropdown .dropdown-item.active, .dropdown .dropdown-item:active, .dropdown .dropdown-item:focus, .dropdown .dropdown-item:hover {
+  color: #78925c !important
+}
+.pc-header .dropdown-user-profile .drp-tabs .nav-item.show .nav-link, .pc-header .dropdown-user-profile .drp-tabs .nav-link.active {
+  color: #78925c !important
+}
+.pc-header .pc-head-link.active, .pc-header .pc-head-link:active, .pc-header .pc-head-link:focus, .pc-header .pc-head-link:hover {
+  color: #78925c !important
+}
+.ant-spin-dot-item {
+  background-color: #3e5726!important
+}

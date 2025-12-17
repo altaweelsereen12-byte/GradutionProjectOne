@@ -3,6 +3,7 @@ using GraduationProjectDomain.Entity;
 using GraduationProjectService.Services.AuthService;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json.Linq;
 using Org.BouncyCastle.Crypto.Generators;
 
 namespace ControlPanleAPI.Controllers
@@ -16,15 +17,15 @@ namespace ControlPanleAPI.Controllers
         _authService = authService; 
         }
 
+           
+
         [HttpPost("register")]
         public async Task<IActionResult> Register([FromBody] AdminDto admin)
         {
             var (success, message) = await _authService.Register(admin);
 
-            if (!success)
-                return BadRequest(new { message }); // HTTP 400
+            return Ok(new {  message = message, success = success }); // HTTP 200
 
-            return Ok(new { message }); // HTTP 200
         }
         [HttpPost]
         [Route("login")]
@@ -34,7 +35,7 @@ namespace ControlPanleAPI.Controllers
             if (!success)
                 return BadRequest(new { message }); // HTTP 400
 
-            return Ok(new { token,message }); // HTTP 200
+            return Ok(new { token= token,message = message,success=success }); // HTTP 200
         }
 
 
@@ -44,15 +45,19 @@ namespace ControlPanleAPI.Controllers
         [HttpPost]
         [Route("SendVerificationCode")]
         public async Task<ActionResult<(bool Success, string Message)>> SendVerificationCode([FromBody] ChangepasswordDto dto)
-        { return await _authService.SendVerificationCode(dto);
+        {
+            var (success, message) = await _authService.SendVerificationCode(dto);
+            return Ok(new {  message = message, success = success }); // HTTP 200
+
             
            
         }
         [HttpPost]
         [Route("changePassword")]
         public async Task<ActionResult<(bool Success, string Message)>> changePassword([FromBody] ChangepasswordDto dto)
-        { return await _authService.changePassword(dto);
-            
+        {
+            var (success, message) = await _authService.changePassword(dto);
+            return Ok(new { message = message, success = success });             
            
         }
     }

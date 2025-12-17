@@ -20,7 +20,13 @@ import {
   FontSizeOutline,
   ProfileOutline,
   BgColorsOutline,
-  AntDesignOutline
+  AntDesignOutline,
+  AppstoreOutline,
+  ShoppingOutline,
+  TagsOutline,
+  BranchesOutline,
+  InboxOutline,
+  ShopOutline
 } from '@ant-design/icons-angular/icons';
 import { NgScrollbarModule } from 'ngx-scrollbar';
 
@@ -59,7 +65,14 @@ export class NavContentComponent implements OnInit {
         BgColorsOutline,
         AntDesignOutline,
         ChromeOutline,
-        QuestionOutline
+        QuestionOutline,
+        AppstoreOutline,
+        ShoppingOutline,
+        TagsOutline,
+        ShopOutline,
+        BranchesOutline,
+        InboxOutline
+
       ]
     );
     this.navigations = NavigationItems;

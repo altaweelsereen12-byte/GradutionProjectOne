@@ -1,63 +1,68 @@
 <div class="auth-main">
+  <div *ngIf="isLoadingSearch" class="loader-overlay">
+    <nz-spin nzSize="large"></nz-spin>
+  </div>
+
   <div class="auth-wrapper v3">
     <div class="auth-form">
       <div class="auth-header">
-        <a href="javascript:"><img src="assets/images/logo-dark.svg" alt="logo img" /></a>
+        <a href="javascript:"><img src="assets/images/logo1.png" alt="logo" width="90" height="90" /></a>
       </div>
       <div class="card my-5">
         <div class="card-body">
           <div class="d-flex justify-content-between align-items-end mb-4">
-            <h3 class="mb-0"><b>Sign up</b></h3>
+            <h3 class="mb-3"><img src="assets/images/signup.png" alt="logo" width="200" height="60" /></h3>
             <a [routerLink]="['/login']" class="link-primary">Already have an account?</a>
           </div>
           <div class="row">
             <div class="col-md-6">
               <div class="form-group mb-3">
                 <label class="form-label" for="firstName">First Name*</label>
-                <input type="text" class="form-control" id="input.firstName" name="firstName" [(ngModel)]="input.firstName"
+                <input type="text" class="form-control" id="input.firstName" name="firstName" required [(ngModel)]="input.firstName"
                        placeholder="First Name" />
               </div>
             </div>
             <div class="col-md-6">
               <div class="form-group mb-3">
                 <label class="form-label" for="lastName">Last Name*</label>
-                <input type="text" class="form-control" id="input.lastName" placeholder="Last Name" name="lastName"  [(ngModel)]="input.lastName" />
+                <input type="text" class="form-control" id="input.lastName" placeholder="Last Name" name="lastName" required [(ngModel)]="input.lastName" />
               </div>
             </div>
           </div>
 
           <div class="form-group mb-3">
             <label class="form-label" for="userName">UserName*</label>
-            <input type="text" class="form-control" id="input.username" placeholder="User Name" name="username"  [(ngModel)]="input.username"/>
+            <input type="text" class="form-control" id="input.username" placeholder="User Name" name="username" required [(ngModel)]="input.username" />
           </div>
 
           <div class="form-group mb-3">
             <label class="form-label" for="emailAddress">Email Address*</label>
-            <input type="email" class="form-control" id="input.email" placeholder="Email Address" name="email"  [(ngModel)]="input.email"/>
+            <input type="email" class="form-control" id="input.email" placeholder="Email Address" name="email" required [(ngModel)]="input.email" />
           </div>
 
           <div class="form-group mb-3">
             <label class="form-label" for="mobileNumber">Mobile Number*</label>
-            <input type="text" class="form-control" id="input.mobileNumber" placeholder="Mobile Number" name="mobileNumber" [(ngModel)]="input.mobileNumber"/>
+            <input type="text" pattern="[0-9]*"
+                   inputmode="numeric" maxlength="15" class="form-control" id="input.mobileNumber" placeholder="Mobile Number" required name="mobileNumber" [(ngModel)]="input.mobileNumber" />
           </div>
 
           <div class="form-group mb-3">
             <label class="form-label" for="adress">Adress</label>
-              <input type="text" class="form-control" id="input.address" placeholder="Adress" name="address" [(ngModel)]="input.address" />
+            <input type="text" class="form-control" id="input.address" placeholder="Adress" required name="address" [(ngModel)]="input.address" />
           </div>
           <div class="form-group mb-3">
             <label class="form-label" for="password">Password</label>
             <input type="password" class="form-control" id="input.passwordHash"
-                       pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
-
-                     placeholder="Password" [(ngModel)]="input.passwordHash" name="passwordHash"  />
+                   pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
+                   placeholder="Password" [(ngModel)]="input.passwordHash" name="passwordHash" required />
           </div>
-          <p class="mt-4 text-sm text-muted">
-            By Signing up, you agree to our
-            <a href="javascript:" class="text-primary">Terms of Service</a>
-            and
-            <a href="javascript:" class="text-primary">Privacy Policy</a>
-          </p>
+          <div class="form-group mb-3">
+            <label class="form-label" for="confirmPassword">confirm password</label>
+            <input type="password"
+                   class="form-control"
+                   id="input.confirmPassword"
+                   [(ngModel)]="input.confirmPassword" />
+          </div>
           <div class="d-grid mt-3">
             <button type="button" class="btn btn-primary" (click)="creatAccount()">Create Account</button>
           </div>
@@ -88,7 +93,6 @@
         </div>
         <div class="col-auto my-1">
           <ul class="list-inline footer-link mb-0">
-            
           </ul>
         </div>
         <!-- </div> -->

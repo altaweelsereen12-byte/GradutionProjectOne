@@ -1,17 +1,21 @@
 <div class="auth-main">
+  <div *ngIf="isLoadingSearch" class="loader-overlay">
+    <nz-spin nzSize="large"></nz-spin>
+  </div>
+
   <div class="auth-wrapper v3">
     <div class="auth-form forgot-password">
       <div class="auth-header">
-<a href="javascript:"><img src="assets/images/Hand2Hand-logo.png" alt="Hand2Hand Logo" class="logo" />
-</a>      </div>
-      <div class="card my-5">
+        <a href="javascript:"><img src="assets/images/logo1.png" alt="logo" width="90" height="90" /></a>
+      </div>
+      <div class="card my-5 ">
         <div class="card-body">
           <div class="d-flex justify-content-between align-items-end mb-4">
-            <h3 class="mb-0"><b>Login</b></h3>
-            <a [routerLink]="['/register']" class="link-primary">Don't have an account?</a>
+            <h3 class="mb-3"><img src="assets/images/login1.png" alt="logo" width="160" height="60" /></h3>
+            <a [routerLink]="['/register']" class="link-primary ">Don't have an account?</a>
           </div>
 
-          <div class="form-group mb-3">
+          <div class="form-group mb-3 mt-5">
             <label class="form-label" for="Username">Username</label>
             <input type="text" class="form-control" id=" loginInput.Username" placeholder="Username" [(ngModel)]=" loginInput.Username" />
           </div>
@@ -22,7 +26,7 @@
             <input type="password" class="form-control" id="loginInput.PasswordHash"
                    placeholder="Password" [(ngModel)]=" loginInput.PasswordHash" />
           </div>
-        
+
           <div class="d-grid mt-4">
             <button type="button" class="btn btn-primary" (click)="createLogin()">Login</button>
           </div>
@@ -33,42 +37,29 @@
               <label class="form-check-label text-muted" for="customCheckc1">Keep me sign in</label>
             </div>
             <h5 class="text-secondary f-w-400">
-              <a class="btn btn-link text-primary p-0" [routerLink]="['/forgotpassword']">Forgot Password?</a>
+              <a class="btn btn-link link-primary p-0" [routerLink]="['/forgotpassword']">Forgot Password?</a>
             </h5>
           </div>
 
-          <div class="saprator mt-3">
-            <span>Login with</span>
+          <div class="saprator mt-5">
+            <span>
+              <img src="assets/images/namelogo.png" alt="logo" width="160" height="60" />
+            </span>
           </div>
-          <div class="row">
-            @for (item of SignInOptions; track item) {
-            <div class="col-4">
-              <div class="d-grid">
-                <button type="button" class="btn mt-2 btn-light-primary bg-light text-muted">
-                  <img src="{{ item.image }}" alt="google img" />
-                  <span class="d-none d-sm-inline-block">{{ item.name }}</span>
-                </button>
-              </div>
-            </div>
-            }
-          </div>
-        </div>
-        </div>
-        <div class="auth-footer row">
-          <div class="col my-1">
-            <p class="m-0">
-              Copyright ©
-              <a href="https://codedthemes.com/" target="_blank">CodedThemes</a>
-            </p>
-          </div>
-          <div class="col-auto my-1">
-            <ul class="list-inline footer-link mb-0">
-              <li class="list-inline-item"><a href="https://codedthemes.com/" target="_blank">Home</a></li>
-              <li class="list-inline-item"><a href="https://codedthemes.com/privacy-policy/" target="_blank">Privacy Policy</a></li>
-              <li class="list-inline-item"><a href="https://codedthemes.support-hub.io/" target="_blank">Contact us</a></li>
-            </ul>
+          <div class="row mt-3">
+
           </div>
         </div>
       </div>
+      <div class="auth-footer row">
+        <div class="col my-1">
+          <p class="m-0">
+            Copyright ©
+            <a href="https://codedthemes.com/" target="_blank">Sharumi</a>
+          </p>
+        </div>
+
+      </div>
     </div>
   </div>
+</div>

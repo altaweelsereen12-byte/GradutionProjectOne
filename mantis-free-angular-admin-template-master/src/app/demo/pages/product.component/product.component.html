@@ -1,0 +1,137 @@
+<div class="row">
+  <div *ngIf="isLoadingSearch" class="loader-overlay">
+    <nz-spin nzSize="large"></nz-spin>
+  </div>
+  <div class="col-12">
+    <app-card cardTitle="Products Filter">
+      <div class="col-12 d-flex justify-content-end gap-2">
+
+
+        <div class="col-12 d-flex justify-content-end">
+          <button class="btn btn-outline-primary"
+                  [routerLink]="['/product/manage']">
+            <i class="fa-solid fa-plus"></i>Add
+          </button>
+        </div>
+      </div>
+      <!-- ===== Search Products ===== -->
+      <div class="search-container">
+        <form (ngSubmit)="searchProducts()" #form="ngForm" class="search-form">
+
+          <!-- Keyword -->
+          <div class="form-group">
+            <label>Search by keyword</label>
+            <input type="text" [(ngModel)]="filters.query" name="query" placeholder="Product name or description" />
+          </div>
+
+          <div class="form-group">
+            <label>Sub Products </label>
+            <select [(ngModel)]="filters.subProduct" class="form-select" name="subProduct">
+              <option *ngFor="let sp of subProducts" [value]="sp.id">
+                {{ sp.name }}
+              </option>
+            </select>
+
+          </div>
+          <div class="form-group">
+            <label>Admains </label>
+            <select [(ngModel)]="filters.admainId" class="form-select" name="admains">
+              <option *ngFor="let sp of admains" [value]="sp.id">
+                {{ sp.username }}
+              </option>
+            </select>
+
+          </div>
+          <!-- Price Range -->
+          <div class="form-group price-range">
+            <div>
+              <label>Min Price</label>
+              <input type="number" [(ngModel)]="filters.minPrice" name="minPrice" min="0" step="any" />
+            </div>
+
+            <div>
+              <label>Max Price</label>
+              <input type="number" [(ngModel)]="filters.maxPrice" name="maxPrice" min="0" step="any" />
+            </div>
+          </div>
+
+          <!-- Options -->
+          <div class="form-group options-filter">
+            <label>Product Option</label>
+            <select [(ngModel)]="filters.optionValueIds">
+              <option value="" disabled selected>اختر قيمة</option>
+              <optgroup *ngFor="let option of allOptions" [label]="option.name">
+                <option *ngFor="let val of option.values" [value]="val.id">{{ val.value }}</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <!-- Sorting -->
+          <div class="form-group">
+            <label>Sort By</label>
+            <select [(ngModel)]="filters.sortBy" name="sortBy">
+              <option value="">Newest</option>
+              <option value="priceAsc">Lowest Price</option>
+              <option value="priceDesc">Highest Price</option>
+            </select>
+          </div>
+          <div class="col-12 d-flex justify-content-end">
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-magnifying-glass"></i>
+
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </app-card>
+    <app-card cardTitle="Products">
+      <!-- ===== Products Grid ===== -->
+      <div class="products-grid" *ngIf="resultProduct?.items">
+        <div class="product-card" *ngFor="let product of resultProduct.items">
+
+          <!-- ===== Product Images Slider ===== -->
+          <!-- ===== Product Images Slider ===== -->
+          <div class="image-slider" *ngIf="product.images?.length">
+            <button class="nav-btn prev" (click)="prevSlide(product)">&#10094;</button>
+            <button class="nav-btn next" (click)="nextSlide(product)">&#10095;</button>
+
+            <div class="slide" *ngFor="let img of product.images; let i = index" [class.active]="i === product.currentSlide">
+              <img [src]="getImageUrl(img.imageUrl)" alt="Product Image">
+            </div>
+          </div>
+
+          <div class="card-header">
+            <h3>{{ product.name }}</h3>
+            <span class="price">{{ product.basePrice | currency:'USD' }}</span>
+          </div>
+
+          <p class="desc">{{ product.description }}</p>
+
+          <div class="card-footer">
+            <span class="qty">Quantity: {{ getTotalQuantity(product.variants) }}</span>
+            <button class="btn btn-link m-1" [routerLink]="['/product/view/manage', product.id]">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+            <button class="btn btn-link" [routerLink]="['/product/manage', product.id]">
+              <i class="fa-solid fa-pen-to-square"></i>
+
+            </button>
+
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== Pagination ===== -->
+      <div class="pagination" *ngIf="resultProduct.totalPages > 1">
+        <button (click)="prevPage()" [disabled]="page === 1">Previous</button>
+        <span>Page {{ page }} of {{ resultProduct.totalPages }}</span>
+        <button (click)="nextPage()" [disabled]="page === totalPages">Next</button>
+      </div>
+
+    </app-card>
+  </div>
+</div>
+

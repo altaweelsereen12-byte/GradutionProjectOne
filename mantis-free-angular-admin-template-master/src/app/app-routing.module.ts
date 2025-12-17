@@ -11,33 +11,93 @@ import { AdminComponent } from './theme/layouts/admin-layout/admin-layout.compon
 import { GuestLayoutComponent } from './theme/layouts/guest-layout/guest-layout.component';
 
 export const routes: Routes = [
+  {
+    path: '',
+    component: AdminComponent,
+    canActivateChild: [AuthGuard],
+    children: [
+      {
+        path: '',
+        redirectTo: 'dashboard',
+        pathMatch: 'full'
+      },
+      {
+        path: 'dashboard',
+        loadComponent: () =>
+          import('./demo/dashboard/default/default.component').then((c) => c.DefaultComponent)
+      },
+      {
+        path: 'mainproducts',
+        loadComponent: () =>
+          import('./demo/pages/main-products.component/main-products.component').then(
+            (c) => c.MainProductsComponent
+          )
+      },
+      {
+        path: 'products',
+        loadComponent: () =>
+          import('./demo/pages/product.component/product.component').then(
+            (c) => c.ProductComponent
+          )
+      },
+      {
+        path: 'product/manage',
+        loadComponent: () =>
+          import('./demo/pages/product.component/manage-product.component/manage-product.component').then(
+            (c) => c.ManageProductComponent
+          )
+      },
+      {
+        path: 'product/manage/:id',
+        loadComponent: () =>
+          import('./demo/pages/product.component/manage-product.component/manage-product.component').then(
+            (c) => c.ManageProductComponent
+          )
+      
+      },
+      {
+        path: 'product/view/manage/:id',
+        loadComponent: () =>
+          import('./demo/pages/product.component/manage-product.component/manage-product.component').then(
+            (c) => c.ManageProductComponent
+          ),
+        data: { isView:true }
+      
+      },
+      {
+        path: 'subproducts',
+        loadComponent: () =>
+          import('./demo/pages/sub-products/sub-products-list.component').then(
+            (c) => c.SubProductsListComponent
+          )
+      }
+    ]
+  },
 
-  /*** -------------------------
-   * 🔵 الضيوف (Guest)
-   * ------------------------- */
   {
     path: '',
     component: GuestLayoutComponent,
     children: [
       {
-        path: '',
-        redirectTo: 'user-login',
-        pathMatch: 'full'
+        path: 'login',
+        loadComponent: () =>
+          import('./demo/pages/authentication/auth-login/auth-login.component').then(
+            (c) => c.AuthLoginComponent
+          )
       },
       {
         path: 'user-login',
         loadComponent: () =>
-          import('src/app/user/user-login/user-login.component').then(m => m.UserLoginComponent)
-      },
-      {
-        path: 'user-register',
-        loadComponent: () =>
-          import('src/app/user/user-register/user-register.component').then(m => m.AuthRegisterComponent)
+          import('./demo/pages/authentication/auth-register/auth-register.component').then(
+            (c) => c.AuthRegisterComponent
+          )
       },
       {
         path: 'forgotpassword',
         loadComponent: () =>
-          import('src/app/demo/pages/authentication/forgot-password.component/forgot-password.component').then(c => c.ForgotPasswordComponent)
+          import('./demo/pages/authentication/forgot-password.component/forgot-password.component').then(
+            (c) => c.ForgotPasswordComponent
+          )
       }
     ]
   },
@@ -69,7 +129,7 @@ export const routes: Routes = [
   loadComponent: () => import('./demo/pages/admin-profile.component/admin-profile.component').then(c => c.AdminProfileComponent)
 }
 
-
+     
     ]
   },
 
@@ -85,9 +145,8 @@ export const routes: Routes = [
 
 ];
 
-
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
 })
-export class AppRoutingModule {}
+export class AppRoutingModule { }

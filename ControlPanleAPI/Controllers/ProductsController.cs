@@ -2,7 +2,11 @@
 using GraduationProjectDomain.Entity;
 using GraduationProjectInfastructure.Interface;
 using GraduationProjectService.Services.ProductsServices;
+using Mapster;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 namespace ControlPanleAPI.Controllers
 {
@@ -10,20 +14,35 @@ namespace ControlPanleAPI.Controllers
     public class ProductsController : Controller
     {
         private readonly IProductsService _ProductsService;
+        private readonly IRepository<Product> _ProductsRepository;
+        private readonly IRepository<Option> _OptionRepository;
+        private readonly IRepository<OptionValue> _OptionValueRepository;
+        private readonly IRepository<SubProduct> _SubProductRepository;
+        private readonly IRepository<MainProduct> _MainProductRepository;
 
-    public ProductsController(IProductsService ProductsService) {
+    public ProductsController(IProductsService ProductsService,
+        IRepository<Product> ProductsRepository,
+        IRepository<Option> OptionRepository,
+        IRepository<OptionValue> OptionValueRepository,
+        IRepository<SubProduct> SubProductRepository,
+        IRepository<MainProduct> MainProductRepository) {
 
             _ProductsService = ProductsService;
+            _OptionRepository= OptionRepository;    
+            _ProductsRepository = ProductsRepository;
+            _OptionValueRepository = OptionValueRepository;
+            _SubProductRepository = SubProductRepository;
+            _MainProductRepository = MainProductRepository;
         }
 
 
-
+        
 
         [HttpPost]
         [Route("listProducts")]//name api
         public List<MainProductsDto> listProducts(MainProductsFilterDto dto)
         {
-            return _ProductsService.MainProducts(dto);
+            return _ProductsService.MainProducts(dto);   
         }
 
 
@@ -37,6 +56,44 @@ namespace ControlPanleAPI.Controllers
 
         }
 
+        [HttpPost]
+        [Route("search")]//name api
+        public async Task<IActionResult> Search([FromQuery] ProductSearchDto dto)
+        {
+            var (products, total) = await _ProductsService.SearchProductsAsync(dto);
+
+            var result = products.Select(p => new ProductResultItemDto
+            {
+                Id = p.Id,
+                Name = p.Name,
+                Description = p.Description,
+                BasePrice = p.BasePrice,
+                SubProduct= p.SubProduct.Id,
+                SubProductResult= new SubProductrResultDto
+                {
+                    Id=p.SubProduct?.Id,
+                    Name=p.SubProduct?.Name,
+                    MainProduct=p.SubProduct?.MainProduct.Adapt<MainProductsDto>(),  
+                },
+                Images=p.ProductImages.Adapt<List<ImageBase64Dto>>(),
+                Variants = p.Variants.Select(v => new VariantDto
+                {
+                    Id = v.Id,
+                    SKU = v.SKU,
+                    Price = v.Price,
+                    Quantity = v.Quantity
+                }),
+                OptionValueIds = p.ProductOptionValues.Select(pov => pov.OptionValueId)
+            });
+
+            return Ok(new SearchProductResultDto<ProductResultItemDto>
+            {
+                TotalCount = total,
+                Page = dto.Page,
+                PageSize = dto.PageSize,
+                Items = result.ToList()
+            });
+        }
 
         [HttpPost]
         [Route("Edit")]//name api
@@ -46,12 +103,239 @@ namespace ControlPanleAPI.Controllers
 
         }
 
+        [HttpGet]
+        [Route("Delete/{id}")] // اسم الـ API
+        public async Task<IActionResult> Delete( int id)
+        {
+            var (success, message) = await _ProductsService.Delete(id); 
+            return Ok(new { success = success, message = message });
+        }
 
 
 
+        [HttpPost]
+        [Route("Create")]//name api
+        public async Task<IActionResult> Creat([FromBody] CreatMainProductsDto dto)
+        {
+            var (success, message) = await _ProductsService.Creat(dto);
+            return Ok(new { success = success, message = message });
 
+        }
+
+ 
+        [HttpPost]
+        [Route("Edit")]//name api
+        public async Task<IActionResult> Edit([FromBody]EditMainProductsDto dto) {
+            var (success, message) = await _ProductsService.Edit(dto);
+            return Ok(new { success = success , message = message });
+
+        }
+        [Route("CreateProduct")]//name api
+
+        public async Task<IActionResult> CreateProduct([FromForm] ProductCreateDto dto)
+        {
+            // Model validation handled by FluentValidation pipeline (registered)
+            try
+            {
+                var product = await _ProductsService.CreateProductAsync(dto);
+                return CreatedAtAction(nameof(GetProduct), new { id = product.Id }, new { product.Id });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { error = ex.Message });
+            }
+        }
+
+        [HttpGet]
+        [Route("GetProduct/{id}")]//name api
+        public async Task<IActionResult> GetProduct(int id)
+        {
+            var product = await _ProductsRepository.Query()
+                .Where(p => p.Id == id )
+                .Select(p => new ProductResultItemDto
+                {
+                    Id = p.Id,
+                    Name = p.Name,
+                    Description = p.Description,
+                    BasePrice = p.BasePrice,
+                    SubProduct =  p.SubProduct.Id,
+                    SubProductResult = p.Adapt<SubProductrResultDto>(),
+                    Images = p.ProductImages.Adapt<List<ImageBase64Dto>>(),
+                    Variants = p.Variants.Select(v => new VariantDto
+                    {
+                        Id = v.Id,
+                        SKU = v.SKU,
+                        Price = v.Price,
+                        Quantity = v.Quantity
+                    }),
+                    OptionValueIds = p.ProductOptionValues.Select(pov => pov.OptionValueId)
+                }).FirstOrDefaultAsync();
+
+            if (product == null) return NotFound();
+            return Ok(product);
+        }
+ 
+        [HttpGet]
+        [Route("option")]//name api
+        public async Task<IActionResult> GetOption()
+        {
+            var option = _OptionRepository.Query().Select(x => new OptionDto
+            {
+                Id = x.Id,
+                Name = x.Name,
+                Values= x.Values.Adapt<List<OptionValueDto>>()
+            });
+             
+
+            return Ok(option);
+        }
+        [HttpGet]
+        [Route("mainProductList")]//name api
+        public async Task<IActionResult> MainProductList()
+        {
+            var option = _MainProductRepository.Query().Select(x => new MainProductsDto
+            {
+                Id = x.Id,
+                Name = x.Name,
+            });
+             
+
+            return Ok(option);
+        }
+        [HttpGet]
+        [Route("getsubProducts")]//name api
+        public async Task<IActionResult> SubProducts()
+        {
+            var option = _SubProductRepository.Query().Select(x => new SubProductDto
+            {
+                Id = x.Id,
+                Name = x.Name,
+            });
+
+
+            return Ok(option);
+        }
+
+        [HttpGet]
+        [Route("optionValues")]//name api
+        public async Task<IActionResult> optionValues()
+        {
+            var option = _OptionValueRepository.Query().Select(x => new OptionValueDto
+            {
+                Id = x.Id,
+                OptionId= x.OptionId, 
+                Value = x.Value,
+            });
+             
+
+            return Ok(option);
+        }
+
+        [Authorize]
+        [HttpPost]
+        [Route("UpdateProduct")]//name api
+
+        public async Task<IActionResult> UpdateProduct([FromForm] ProductCreateDto dto)
+        {
+          
+
+            if (dto.Id==null)
+                return BadRequest("ProductId mismatch.");
+
+            try
+            {
+                var updatedProduct = await _ProductsService.UpdateProductAsync(dto);
+                return Ok(new { message = "Product updated successfully", ProductId = updatedProduct.Id });
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                return Conflict("The product was updated by another process.");
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { error = ex.Message });
+            }
+        }
+
+        [HttpGet("listsubProduct")]
+        public async Task<ActionResult<List<SubProductDto>>> List(int? mainProductId)
+        {
+            var items = await _ProductsService.ListByMainProductAsync(mainProductId);
+
+            var result =items.Select(x=>new SubProductDto {                 
+                    Id = x.Id,
+                    Name = x.Name,
+                    Description = x.Description,
+                    MainProductId = x.MainProductId,
+                    MainProduct=x.MainProduct.Adapt<MainProductsDto>()
+                    
+                });
+            
+
+            return Ok(result);
+        }
+
+        [HttpPost]
+        [Route("addsubProduct")]//name api
+
+        public async Task<IActionResult> AddsubProduct([FromBody]SubProductDto dto)
+        {
+            var entity = new SubProduct
+            {
+                Name = dto.Name,
+                Description = dto.Description,
+                MainProductId = dto.MainProductId.Value
+            };
+
+
+            var (success, message) = await _ProductsService.AddsubpeoductAsync(entity);
+            return Ok(new { success = success, message = message });
+        }
+
+        [HttpPut("editsubProduct")]
+        public async Task<IActionResult> EditsubProduct(SubProductDto dto)
+        {
+            var entity = new SubProduct
+            {
+                Id = dto.Id.Value,
+                Name = dto.Name,
+                Description = dto.Description,
+                MainProductId = dto.MainProductId.Value
+            };
+
+            var (success, message) = await _ProductsService.EditsubproductAsync(entity);
+            return Ok(new { success = success, message = message });
+        }
 
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 

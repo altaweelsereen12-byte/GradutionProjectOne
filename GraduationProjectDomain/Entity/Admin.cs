@@ -9,7 +9,9 @@ namespace GraduationProjectDomain.Entity
 { 
         public class Admin
         {
-            public int Id { get; set; }
+     
+
+        public int Id { get; set; }
 
             public string Username { get; set; } = null!;
 
@@ -24,7 +26,7 @@ namespace GraduationProjectDomain.Entity
         public string? VerificationCode { get; set; }   
 
             public bool IsActive { get; set; } = true;
-
+   
             public DateTime CreatedDate { get; set; }
         
             public string? CreatedBy { get; set; }  // ? لما يكون يبقل نل 
