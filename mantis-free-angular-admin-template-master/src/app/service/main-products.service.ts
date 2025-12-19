@@ -4,16 +4,17 @@ import { MainProductsFilterModel, MainProductsModel } from '../model-view/Main_p
 import { Observable } from 'rxjs';
 import { OptionModel, OptionValueModel,  ProductResultItemDto, SearchFilterModel, SearchProductResultDto, SubProductModel } from '../model-view/product_model';
 import { admainModel } from '../model-view/admain_model';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class MainProductsService {
-  [x: string]: any;
+  //[x: string]: any;
   private tokenKey = 'jwtToken'; // مفتاح تخزين التوكن
 
   private http = inject(HttpClient);
-  private mainProductsUrl = 'https://localhost:44343/api/Products/listProducts'
+  //private mainProductsUrl = 'https://localhost:44343/api/Products/listProducts'
   private CreateModelUrl = 'https://localhost:44343/api/Products/Create'
   private EditModelUrl ='https://localhost:44343/api/Products/Edit'
   private OptionListlUrl ='https://localhost:44343/api/Products/option'
@@ -28,10 +29,18 @@ export class MainProductsService {
   private mainProductListUrl ='https://localhost:44343/api/Products/mainProductList'
   private baseUrl = 'https://localhost:44343/api/products';
 
+  // عناوين الـ API
+  private readonly mainProductsUrl = `${environment.apiUrl}Products/listProducts`;
+  private readonly createProductUrl = `${environment.apiUrl}Products/Create`;
+  private readonly editProductUrl = `${environment.apiUrl}Products/Edit`;
+  private readonly deleteProductUrl = `${environment.apiUrl}Products/Delete`;
+
+  // الحصول على قائمة المنتجات
   mainProducts(mainProductInput: MainProductsFilterModel): Observable<MainProductsModel[]> {
     return this.http.post<MainProductsModel[]>(this.mainProductsUrl, mainProductInput);
+  }
 
-  } 
+  
   mainProductCreate(mainProductInput: MainProductsModel): Observable<any> {
     return this.http.post<any>(this.CreateModelUrl, mainProductInput);
 
@@ -98,8 +107,9 @@ export class MainProductsService {
   }
 
   deleteMainProduct(id: number): Observable<any> {
-    return this.http.get<any>(this.DeleteUrl+ '/' + id);
-  }
+  return this.http.delete<any>(`${this.DeleteUrl}/${id}`);
+}
+
 
   // جلب السب برودكت حسب المين برودكت
   getAll(): Observable<any[]> {

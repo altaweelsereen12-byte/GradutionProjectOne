@@ -29,7 +29,7 @@ namespace GraduationProjectDomain.Dtos
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public string Address { get; set; }
-        public int RoleId { get; set; } = 1;
+        public int RoleId { get; set; } 
 
     }
 }

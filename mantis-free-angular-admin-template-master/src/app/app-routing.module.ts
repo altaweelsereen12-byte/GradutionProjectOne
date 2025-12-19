@@ -2,10 +2,13 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-// Project import
+// Guards
+import { AuthGuard } from './guards/auth.guard';
+import { UserAuthGuard } from './guards/user-auth.guard';
+
+// Layouts
 import { AdminComponent } from './theme/layouts/admin-layout/admin-layout.component';
 import { GuestLayoutComponent } from './theme/layouts/guest-layout/guest-layout.component';
-import { AuthGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -97,7 +100,7 @@ export const routes: Routes = [
           )
       },
       {
-        path: 'register',
+        path: 'user-login',
         loadComponent: () =>
           import('./demo/pages/authentication/auth-register/auth-register.component').then(
             (c) => c.AuthRegisterComponent
@@ -111,7 +114,49 @@ export const routes: Routes = [
           )
       }
     ]
+  },
+       
+  /*** -------------------------
+   * 🟢 المسؤول (Admin)
+   * ------------------------- */
+  {
+    path: '',
+    component: AdminComponent,
+    //canActivateChild: [AuthGuard],
+    children: [
+      {
+        path: 'dashboard',
+        loadComponent: () =>
+          import('./demo/dashboard/default/default.component').then(c => c.DefaultComponent)
+      },
+     {
+  path: 'mainproducts',
+  loadComponent: () =>
+    import('./demo/pages/main-products.component/main-products.component').then(c => c.MainProductsComponent)
+} ,
+{
+  path: 'admin-list',
+  loadComponent: () => import('./demo/pages/admin-list.component/admin-list.component').then(c => c.AdminListComponent)
+},
+{
+  path: 'admin-profile',
+  loadComponent: () => import('./demo/pages/admin-profile.component/admin-profile.component').then(c => c.AdminProfileComponent)
+}
+
+     
+    ]
+  },
+
+  /*** -------------------------
+   * 🟣 مستخدم بعد تسجيل الدخول
+   * ------------------------- */
+  {
+    path: 'user-dashboard',
+    loadComponent: () =>
+      import('src/app/demo/dashboard/default/default.component').then(m => m.DefaultComponent),
+    canActivate: [UserAuthGuard]
   }
+
 ];
 
 @NgModule({

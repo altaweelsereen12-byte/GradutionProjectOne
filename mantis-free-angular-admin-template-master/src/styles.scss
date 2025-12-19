@@ -36,6 +36,7 @@ File: style.css
 @import 'scss/themes/layouts/footer/footer.scss';
 
 @import 'scss/themes/preset-style.scss';
+@import "ng-zorro-antd/ng-zorro-antd.min.css";
 
 /* يظهر الخطأ فقط بعد التفاعل مع الحقل */
 input.ng-invalid.ng-touched,

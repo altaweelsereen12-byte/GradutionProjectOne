@@ -151,9 +151,23 @@ namespace ControlPanleAPI.Controllers
 
 
 
-
-
         [HttpPost]
+        [Route("Create")]//name api
+        public async Task<IActionResult> Creat([FromBody] CreatMainProductsDto dto)
+        {
+            var (success, message) = await _ProductsService.Creat(dto);
+            return Ok(new { success = success, message = message });
+
+        }
+
+ 
+        [HttpPost]
+        [Route("Edit")]//name api
+        public async Task<IActionResult> Edit([FromBody]EditMainProductsDto dto) {
+            var (success, message) = await _ProductsService.Edit(dto);
+            return Ok(new { success = success , message = message });
+
+        }
         [Route("CreateProduct")]//name api
 
         public async Task<IActionResult> CreateProduct([FromForm] ProductCreateDto dto)

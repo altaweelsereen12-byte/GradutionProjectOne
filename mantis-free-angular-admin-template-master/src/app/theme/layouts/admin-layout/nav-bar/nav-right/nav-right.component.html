@@ -12,7 +12,7 @@
         
           <div class="flex-grow-1 ms-3 text-start">
             <h6 class="mb-0">{{user.unique_name}} </h6>
-            <span>{{user.given_name}}</span>
+            <span>{{user?.given_name}}</span>
           </div>
           <a (click)="loggedOut()" class="bg-transparent"><i class="d-flex f-20" antIcon theme="outline" type="logout"></i></a>
         </div>

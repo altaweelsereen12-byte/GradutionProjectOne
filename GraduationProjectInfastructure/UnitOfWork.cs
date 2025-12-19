@@ -8,9 +8,9 @@ using System.Threading.Tasks;
 
 namespace GraduationProjectInfastructure
 {
-    public class UnitOfWork: IUnitOfWork, System.IDisposable
+    public class UnitOfWork: IUnitOfWork   //, System.IDisposable
     {
-        private bool disposed = false;
+       // private bool disposed = false;
 
         private readonly HandToHandContext _context;
       
@@ -18,21 +18,21 @@ namespace GraduationProjectInfastructure
         {
             _context = context;
         }
-        public void Save()
-        {
-            try
-            {
-                _context.SaveChanges();
+        /* public void Save()
+         {
+             try
+             {
+                 _context.SaveChanges();
 
-            }
-            catch (Exception ex)
-            {
+             }
+             catch (Exception ex)
+             {
 
-                throw;
-            }
-        }
-    
-        public async Task SaveChangesAsync()
+                 throw;
+             }
+         }*/
+
+        /*public async Task SaveChangesAsync()
         {
             try
             {
@@ -60,6 +60,16 @@ namespace GraduationProjectInfastructure
         {
             Dispose(true);
             System.GC.SuppressFinalize(this);
+        }*/
+        public int SaveChanges()
+        {
+            return _context.SaveChanges();
         }
+
+        public async Task<int> SaveChangesAsync()
+        {
+            return await _context.SaveChangesAsync();
+        }
+
     }
 }

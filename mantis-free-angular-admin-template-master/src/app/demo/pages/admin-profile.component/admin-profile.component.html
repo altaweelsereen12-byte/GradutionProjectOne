@@ -1,0 +1,99 @@
+<div class="row">
+  <div class="col-sm-12">
+    <app-card cardTitle="Admin Profile">
+      <!-- رأس الصفحة -->
+      <div class="page-header">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <h5 class="card-title mb-0">Admin Profile</h5>
+            <p class="text-muted mb-0">View and edit your personal information</p>
+          </div>
+          <div class="col-md-6 text-end">
+            <button class="btn btn-primary btn-lg" (click)="open(content)">
+              <i class="fas fa-edit me-2"></i>
+              Edit Profile
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- بطاقة المعلومات -->
+      <div class="info-card mb-4">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="alert alert-info">
+              <i class="fas fa-info-circle me-2"></i>
+              You can update your username, email, and contact information by clicking the edit button.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- جدول عرض المعلومات -->
+      <div class="table-responsive">
+        <table class="table table-hover table-striped">
+          <tbody>
+            <tr>
+              <th scope="row" width="200">Username</th>
+              <td>{{currentAdminInput.Username}}</td>
+            </tr>
+            <tr>
+              <th scope="row">Email</th>
+              <td>{{currentAdminInput.Email || 'Not provided'}}</td>
+            </tr>
+            <tr>
+              <th scope="row">Mobile Number</th>
+              <td>{{currentAdminInput.MobileNumber || 'Not provided'}}</td>
+            </tr>
+            <tr>            
+              <th scope="row">Address</th>
+              <td>{{currentAdminInput.Address || 'Not provided'}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </app-card>
+  </div>
+</div>
+
+<!-- نافذة تعديل البيانات -->
+<ng-template #content let-modal>
+  <div class="modal-header bg-primary text-white">
+    <h4 class="modal-title">
+      <i class="fas fa-user-edit me-2"></i>
+      Edit Profile
+    </h4>
+    <button type="button" class="btn-close btn-close-white" aria-label="Close" (click)="modal.dismiss()"></button>
+  </div>
+
+  <div class="modal-body">
+    <div class="mb-3">
+      <label class="form-label"><i class="fas fa-user me-2 text-primary"></i> Username *</label>
+      <input type="text" class="form-control form-control-lg" [(ngModel)]="currentAdminInput.Username" placeholder="Enter username">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label"><i class="fas fa-envelope me-2 text-primary"></i> Email</label>
+      <input type="email" class="form-control form-control-lg" [(ngModel)]="currentAdminInput.Email" placeholder="Enter email">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label"><i class="fas fa-phone me-2 text-primary"></i> Mobile Number</label>
+      <input type="text" class="form-control form-control-lg" [(ngModel)]="currentAdminInput.MobileNumber" placeholder="Enter mobile number">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label"><i class="fas fa-map-marker-alt me-2 text-primary"></i> Address</label>
+      <textarea class="form-control" rows="3" [(ngModel)]="currentAdminInput.Address" placeholder="Enter address"></textarea>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <button class="btn btn-secondary" (click)="modal.dismiss()">
+      <i class="fas fa-times me-2"></i> Cancel
+    </button>
+    <button class="btn btn-primary" (click)="save()">
+      <i class="fas fa-save me-2"></i> Save Changes
+    </button>
+  </div>
+</ng-template>

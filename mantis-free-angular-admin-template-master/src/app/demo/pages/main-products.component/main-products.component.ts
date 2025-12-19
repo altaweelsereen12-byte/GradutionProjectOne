@@ -1,16 +1,20 @@
 import { CommonModule } from '@angular/common';
-
 import { HttpClientModule } from '@angular/common/http';
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule, Router } from '@angular/router';
 import { CardComponent } from '../../../theme/shared/components/card/card.component';
 import { MainProductsFilterModel, MainProductsModel } from '../../../model-view/Main_products_model';
+/*HEAD
+/*import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+/*import { Component,ChangeDetectorRef } from '@angular/core';*/
+import { NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { MainProductsService } from '../../../service/main-products.service';
 import { ToastrService } from 'ngx-toastr';
 import { NzSpinModule } from 'ng-zorro-antd/spin';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+//>>>>>>> 2f728cdeaa9723b8d2fdfd4f878401a88366b40c
 import Swal from 'sweetalert2';
 
 @Component({
@@ -22,18 +26,19 @@ import Swal from 'sweetalert2';
   styleUrl: './main-products.component.scss',
 })
 export class MainProductsComponent {
-  private MainProductsService = inject(MainProductsService);
+  private mainProductsService = inject(MainProductsService);
   private modalService = inject(NgbModal);
   MainProductsFilterInput: MainProductsFilterModel = new MainProductsFilterModel();
   mainProductInput: MainProductsModel = new MainProductsModel();
   mainProductList: MainProductsModel[] = [];
-  currnteProduct: number;
+  currentProductId: number;
   toastr = inject(ToastrService);
   deletingMap: any;
   showLoader: boolean = false;
+  currentModalRef: NgbModalRef | null = null;
   ngOnInit() {
-    console.log('✅ تم تحميله!');
-    this.getMainProductsList()
+    console.log('✅ تم تحميل صفحة المنتجات الرئيسية');
+    this.getMainProductsList();
   }
 
   isLoadingSearch = false;
@@ -41,7 +46,7 @@ export class MainProductsComponent {
   getMainProductsList() {
     this.isLoadingSearch = true;
 
-    this.MainProductsService.mainProducts(this.MainProductsFilterInput).subscribe({
+    this.mainProductsService.mainProducts(this.MainProductsFilterInput).subscribe({
       next: (res) => {
         this.mainProductList = res;
         this.isLoadingSearch = false;
@@ -57,7 +62,7 @@ export class MainProductsComponent {
 
   open(content: any, mainproduct: MainProductsModel = null) {
     if (mainproduct) {
-      this.currnteProduct = mainproduct.id;
+      this.currentProductId = mainproduct.id;
       this.isLoadingSearch = false;
 
       this.mainProductInput = structuredClone(mainproduct);
@@ -67,113 +72,125 @@ export class MainProductsComponent {
     this.modalService.open(content);
   }
 
-  save() {
-    this.isLoadingSearch = true;
-
-    if (!this.currnteProduct) {
-      this.MainProductsService.mainProductCreate(this.mainProductInput).subscribe({
-
-        next: (res) => {
-          if (res && res.success) {
-            this.modalService.dismissAll()
-            this.getMainProductsList()
-            this.isLoadingSearch = false;
-
-            this.toastr.success('Product created ✔️')
-          } else {
-            this.isLoadingSearch = false;
-
-            this.toastr.success(res.message)
-
-          }
-        },
-        error: () => {
-          this.toastr.error('Failed to create ❌')
-          this.isLoadingSearch = false;
-
-        },
-      });
-
-    } else {
-      this.MainProductsService.mainProductEdit(this.mainProductInput).subscribe({
-        next: (res) => {
-          if (res && res.success) {
-            this.modalService.dismissAll()
-            this.getMainProductsList()
-            this.toastr.success('Product updated ✔️')
-            this.isLoadingSearch = false;
-
-          } else {
-
-            this.toastr.error(res.message)
-            this.isLoadingSearch = false;
-
-          }
-        },
-        error: () => {
-          this.toastr.error('Failed to update ❌')
-          this.isLoadingSearch = false;
-
-        },
-      });
-    }
-
-
-    
-
-
-
-
-  }
+  
 
  
 
-  deleteMainProduct(id: number) {
-    // استبدال confirm العادي بـ SweetAlert2
+  
+
+  save() {
+    if (!this.mainProductInput.name || this.mainProductInput.name.trim() === '') {
+      this.showErrorAlert('يرجى إدخال اسم المنتج');
+      return;
+    }
+
+
+    if (this.currentProductId === 0) {
+      // إنشاء منتج جديد
+      this.mainProductsService.mainProductCreate(this.mainProductInput).subscribe({
+        next: (res) => {
+          this.showSuccessAlert('تم إضافة المنتج بنجاح');
+          this.closeModal();
+          this.getMainProductsList();
+        },
+        error: (err) => {
+          console.error('❌ فشل في إضافة المنتج', err);
+          this.showErrorAlert('فشل في إضافة المنتج');
+        }
+      });
+    } else {
+      // تعديل منتج موجود
+      this.mainProductsService.mainProductEdit(this.mainProductInput).subscribe({
+        next: (res) => {
+          this.showSuccessAlert('تم تعديل المنتج بنجاح');
+          this.closeModal();
+          this.getMainProductsList();
+        },
+        error: (err) => {
+          console.error('❌ فشل في تعديل المنتج', err);
+          this.showErrorAlert('فشل في تعديل المنتج');
+        }
+      });
+    }
+  }
+
+  viewProduct(product: MainProductsModel) {
     Swal.fire({
-      title: 'Are you sure?',
-      text: "You won't be able to revert this!",
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
-      confirmButtonText: 'Yes, delete it!'
-    }).then((result) => {
-      if (!result.isConfirmed) return; // إذا ضغط Cancel نخرج
-
-      else {
-        // تفعيل Loader فقط للمنتج الجاري حذفه
-        this.deletingMap = this.deletingMap || [];
-        this.deletingMap[id] = true;
-        this.showLoader = true;
-
-        this.MainProductsService.deleteMainProduct(id).subscribe({
-          next: (res) => {
-            this.showLoader = true;
-
-            if (res && res.success) {
-              this.showLoader = false;
-              // إعادة تحميل القائمة بعد الحذف
-              this.getMainProductsList();
-              Swal.fire('Deleted!', 'Product has been deleted.', 'success');
-            } else {
-              Swal.fire('Error!', res.message || 'Failed to delete ❌', 'error');
-            }
-
-            this.showLoader = false;
-            // إيقاف Spinner بعد انتهاء العملية
-            this.deletingMap[id] = false;
-          },
-          error: () => {
-            this.showLoader = false;
-            Swal.fire('Error!', 'Failed to delete ❌', 'error');
-            this.deletingMap[id] = false;
-          }
-        });
+      title: product.name,
+      html: `
+        <div class="text-start">
+          <p><strong>الوصف:</strong></p>
+          <p>${product.description || 'لا يوجد وصف'}</p>
+          <hr>
+          <p><strong>معرف المنتج:</strong> ${product.id}</p>
+        </div>
+      `,
+      icon: 'info',
+      confirmButtonText: 'موافق',
+      customClass: {
+        confirmButton: 'btn btn-primary'
       }
     });
+  }
 
+  confirmDelete(product: MainProductsModel) {
+    Swal.fire({
+      title: 'هل أنت متأكد؟',
+      text: `ستقوم بحذف المنتج "${product.name}" نهائياً`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6',
+      confirmButtonText: 'نعم، احذفه',
+      cancelButtonText: 'إلغاء'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.deleteProduct(product.id);
+      }
+    });
+  }
 
+  deleteProduct(productId: number) {
+    this.mainProductsService.deleteMainProduct(productId).subscribe({
+      next: (res) => {
+        this.showSuccessAlert('تم حذف المنتج بنجاح');
+        this.getMainProductsList();
+      },
+      error: (err) => {
+        console.error('❌ فشل في حذف المنتج', err);
+        this.showErrorAlert('فشل في حذف المنتج');
+      }
+    });
+  }
+
+  closeModal() {
+    if (this.currentModalRef) {
+      this.currentModalRef.close();
+      this.currentModalRef = null;
+    }
+  }
+
+  private showSuccessAlert(message: string) {
+    Swal.fire({
+      title: 'نجاح!',
+      text: message,
+      icon: 'success',
+      confirmButtonText: 'موافق',
+      customClass: {
+        confirmButton: 'btn btn-success'
+      }
+    });
+  }
+
+  private showErrorAlert(message: string) {
+    Swal.fire({
+      title: 'خطأ!',
+      text: message,
+      icon: 'error',
+      confirmButtonText: 'موافق',
+      customClass: {
+        confirmButton: 'btn btn-danger'
+      }
+    });
   }
 }
-
