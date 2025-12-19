@@ -8,10 +8,12 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import Swal from 'sweetalert2';
 import { AdminService } from '../../../service/admin.service';
 import { AdminDto } from '../../../model-view/admin.model';
+import { NzSpinModule } from 'ng-zorro-antd/spin';
 
 @Component({
   selector: 'app-admin-list.component',
-  imports: [RouterModule, FormsModule, HttpClientModule, CommonModule, CardComponent],
+  imports: [RouterModule, FormsModule, HttpClientModule, CommonModule, CardComponent,
+    NzSpinModule],
   templateUrl: './admin-list.component.html',
   styleUrls: ['./admin-list.component.scss']
 })
@@ -62,7 +64,7 @@ this.currentAdminId = admin.Id || null;
   }
 
   save() {
-    if (!this.currentAdminInput.Username || this.currentAdminInput.Username.trim() === '') {
+    if (!this.currentAdminInput.username || this.currentAdminInput.username.trim() === '') {
       this.showErrorAlert('يرجى إدخال اسم المستخدم');
       return;
     }
@@ -98,12 +100,12 @@ this.currentAdminId = admin.Id || null;
 
   viewAdmin(admin: AdminDto) {
     Swal.fire({
-      title: admin.Username,
+      title: admin.username,
       html: `
         <div class="text-start">
-          <p><strong>Email:</strong> ${admin.Email || '-'}</p>
-          <p><strong>Mobile:</strong> ${admin.MobileNumber || '-'}</p>
-          <p><strong>Address:</strong> ${admin.Address || '-'}</p>
+          <p><strong>Email:</strong> ${admin.email || '-'}</p>
+          <p><strong>Mobile:</strong> ${admin.mobileNumber || '-'}</p>
+          <p><strong>Address:</strong> ${admin.address || '-'}</p>
         </div>
       `,
       icon: 'info',
@@ -117,7 +119,7 @@ this.currentAdminId = admin.Id || null;
   confirmDelete(admin: AdminDto) {
     Swal.fire({
       title: 'هل أنت متأكد؟',
-      text: `ستقوم بحذف الإدمن "${admin.Username}" نهائياً`,
+      text: `ستقوم بحذف الإدمن "${admin.username}" نهائياً`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',

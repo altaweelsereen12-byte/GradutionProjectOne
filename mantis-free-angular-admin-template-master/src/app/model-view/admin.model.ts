@@ -1,13 +1,12 @@
 export class AdminDto {
    Id?: number;
-  Username?: string;
-  Email?: string;
-  MobileNumber?: string;
-  PasswordHash?: string;
-  FirstName?: string;
-  LastName?: string;
-  Address?: string;
+  username?: string;
+  email?: string;
+  mobileNumber?: string;
+  passwordHash?: string;
+  firstName?: string;
+  lastName?: string;
+  address?: string;
   //IsUserRegister?: boolean;
-  RoleId ?: number; 
+  roleId ?: number; 
 }        
-     

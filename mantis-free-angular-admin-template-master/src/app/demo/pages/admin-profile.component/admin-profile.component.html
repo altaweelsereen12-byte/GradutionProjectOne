@@ -35,19 +35,19 @@
           <tbody>
             <tr>
               <th scope="row" width="200">Username</th>
-              <td>{{currentAdminInput.Username}}</td>
+              <td>{{currentAdminInput.username}}</td>
             </tr>
             <tr>
               <th scope="row">Email</th>
-              <td>{{currentAdminInput.Email || 'Not provided'}}</td>
+              <td>{{currentAdminInput.email || 'Not provided'}}</td>
             </tr>
             <tr>
               <th scope="row">Mobile Number</th>
-              <td>{{currentAdminInput.MobileNumber || 'Not provided'}}</td>
+              <td>{{currentAdminInput.mobileNumber || 'Not provided'}}</td>
             </tr>
             <tr>            
               <th scope="row">Address</th>
-              <td>{{currentAdminInput.Address || 'Not provided'}}</td>
+              <td>{{currentAdminInput.address || 'Not provided'}}</td>
             </tr>
           </tbody>
         </table>
@@ -69,22 +69,22 @@
   <div class="modal-body">
     <div class="mb-3">
       <label class="form-label"><i class="fas fa-user me-2 text-primary"></i> Username *</label>
-      <input type="text" class="form-control form-control-lg" [(ngModel)]="currentAdminInput.Username" placeholder="Enter username">
+      <input type="text" class="form-control form-control-lg" [(ngModel)]="currentAdminInput.username" placeholder="Enter username">
     </div>
 
     <div class="mb-3">
       <label class="form-label"><i class="fas fa-envelope me-2 text-primary"></i> Email</label>
-      <input type="email" class="form-control form-control-lg" [(ngModel)]="currentAdminInput.Email" placeholder="Enter email">
+      <input type="email" class="form-control form-control-lg" [(ngModel)]="currentAdminInput.email" placeholder="Enter email">
     </div>
 
     <div class="mb-3">
       <label class="form-label"><i class="fas fa-phone me-2 text-primary"></i> Mobile Number</label>
-      <input type="text" class="form-control form-control-lg" [(ngModel)]="currentAdminInput.MobileNumber" placeholder="Enter mobile number">
+      <input type="text" class="form-control form-control-lg" [(ngModel)]="currentAdminInput.mobileNumber" placeholder="Enter mobile number">
     </div>
 
     <div class="mb-3">
       <label class="form-label"><i class="fas fa-map-marker-alt me-2 text-primary"></i> Address</label>
-      <textarea class="form-control" rows="3" [(ngModel)]="currentAdminInput.Address" placeholder="Enter address"></textarea>
+      <textarea class="form-control" rows="3" [(ngModel)]="currentAdminInput.address" placeholder="Enter address"></textarea>
     </div>
   </div>
 

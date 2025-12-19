@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { AdminDto } from '../model-view/admin.model';
@@ -8,9 +8,9 @@ import { AdminDto } from '../model-view/admin.model';
 })
 export class AdminService {
 
-private apiUrl = 'https://localhost:7170/api/Admin';
+  private apiUrl = 'https://localhost:44343/api/Admin';
 
-  constructor(private http: HttpClient) {}
+  private http = inject(HttpClient);
 
   /** 🟦 جلب بيانات الإدمن عبر ID */
   getAdminById(id: number): Observable<AdminDto> {

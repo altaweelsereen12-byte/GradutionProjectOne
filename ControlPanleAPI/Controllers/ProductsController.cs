@@ -20,15 +20,16 @@ namespace ControlPanleAPI.Controllers
         private readonly IRepository<SubProduct> _SubProductRepository;
         private readonly IRepository<MainProduct> _MainProductRepository;
 
-    public ProductsController(IProductsService ProductsService,
-        IRepository<Product> ProductsRepository,
-        IRepository<Option> OptionRepository,
-        IRepository<OptionValue> OptionValueRepository,
-        IRepository<SubProduct> SubProductRepository,
-        IRepository<MainProduct> MainProductRepository) {
+        public ProductsController(IProductsService ProductsService,
+            IRepository<Product> ProductsRepository,
+            IRepository<Option> OptionRepository,
+            IRepository<OptionValue> OptionValueRepository,
+            IRepository<SubProduct> SubProductRepository,
+            IRepository<MainProduct> MainProductRepository)
+        {
 
             _ProductsService = ProductsService;
-            _OptionRepository= OptionRepository;    
+            _OptionRepository = OptionRepository;
             _ProductsRepository = ProductsRepository;
             _OptionValueRepository = OptionValueRepository;
             _SubProductRepository = SubProductRepository;
@@ -36,13 +37,13 @@ namespace ControlPanleAPI.Controllers
         }
 
 
-        
+
 
         [HttpPost]
         [Route("listProducts")]//name api
         public List<MainProductsDto> listProducts(MainProductsFilterDto dto)
         {
-            return _ProductsService.MainProducts(dto);   
+            return _ProductsService.MainProducts(dto);
         }
 
 
@@ -68,14 +69,14 @@ namespace ControlPanleAPI.Controllers
                 Name = p.Name,
                 Description = p.Description,
                 BasePrice = p.BasePrice,
-                SubProduct= p.SubProduct.Id,
-                SubProductResult= new SubProductrResultDto
+                SubProduct = p.SubProduct.Id,
+                SubProductResult = new SubProductrResultDto
                 {
-                    Id=p.SubProduct?.Id,
-                    Name=p.SubProduct?.Name,
-                    MainProduct=p.SubProduct?.MainProduct.Adapt<MainProductsDto>(),  
+                    Id = p.SubProduct?.Id,
+                    Name = p.SubProduct?.Name,
+                    MainProduct = p.SubProduct?.MainProduct.Adapt<MainProductsDto>(),
                 },
-                Images=p.ProductImages.Adapt<List<ImageBase64Dto>>(),
+                Images = p.ProductImages.Adapt<List<ImageBase64Dto>>(),
                 Variants = p.Variants.Select(v => new VariantDto
                 {
                     Id = v.Id,
@@ -106,14 +107,14 @@ namespace ControlPanleAPI.Controllers
                 Name = p.Name,
                 Description = p.Description,
                 BasePrice = p.BasePrice,
-                SubProduct= p.SubProduct.Id,
-                SubProductResult= new SubProductrResultDto
+                SubProduct = p.SubProduct.Id,
+                SubProductResult = new SubProductrResultDto
                 {
-                    Id=p.SubProduct?.Id,
-                    Name=p.SubProduct?.Name,
-                    MainProduct=p.SubProduct?.MainProduct.Adapt<MainProductsDto>(),  
+                    Id = p.SubProduct?.Id,
+                    Name = p.SubProduct?.Name,
+                    MainProduct = p.SubProduct?.MainProduct.Adapt<MainProductsDto>(),
                 },
-                Images=p.ProductImages.Adapt<List<ImageBase64Dto>>(),
+                Images = p.ProductImages.Adapt<List<ImageBase64Dto>>(),
                 Variants = p.Variants.Select(v => new VariantDto
                 {
                     Id = v.Id,
@@ -135,17 +136,18 @@ namespace ControlPanleAPI.Controllers
 
         [HttpPost]
         [Route("Edit")]//name api
-        public async Task<IActionResult> Edit([FromBody]EditMainProductsDto dto) {
+        public async Task<IActionResult> Edit([FromBody] EditMainProductsDto dto)
+        {
             var (success, message) = await _ProductsService.Edit(dto);
-            return Ok(new { success = success , message = message });
+            return Ok(new { success = success, message = message });
 
         }
 
         [HttpGet]
         [Route("Delete/{id}")] // اسم الـ API
-        public async Task<IActionResult> Delete( int id)
+        public async Task<IActionResult> Delete(int id)
         {
-            var (success, message) = await _ProductsService.Delete(id); 
+            var (success, message) = await _ProductsService.Delete(id);
             return Ok(new { success = success, message = message });
         }
 
@@ -153,19 +155,20 @@ namespace ControlPanleAPI.Controllers
 
         [HttpPost]
         [Route("Create")]//name api
-        public async Task<IActionResult> Creat([FromBody] CreatMainProductsDto dto)
+        public async Task<IActionResult> Create([FromBody] CreatMainProductsDto dto)
         {
             var (success, message) = await _ProductsService.Creat(dto);
             return Ok(new { success = success, message = message });
 
         }
 
- 
+
         [HttpPost]
         [Route("Edit")]//name api
-        public async Task<IActionResult> Edit([FromBody]EditMainProductsDto dto) {
+        public async Task<IActionResult> Edite([FromBody] EditMainProductsDto dto)
+        {
             var (success, message) = await _ProductsService.Edit(dto);
-            return Ok(new { success = success , message = message });
+            return Ok(new { success = success, message = message });
 
         }
         [Route("CreateProduct")]//name api
@@ -189,14 +192,14 @@ namespace ControlPanleAPI.Controllers
         public async Task<IActionResult> GetProduct(int id)
         {
             var product = await _ProductsRepository.Query()
-                .Where(p => p.Id == id )
+                .Where(p => p.Id == id)
                 .Select(p => new ProductResultItemDto
                 {
                     Id = p.Id,
                     Name = p.Name,
                     Description = p.Description,
                     BasePrice = p.BasePrice,
-                    SubProduct =  p.SubProduct.Id,
+                    SubProduct = p.SubProduct.Id,
                     SubProductResult = p.Adapt<SubProductrResultDto>(),
                     Images = p.ProductImages.Adapt<List<ImageBase64Dto>>(),
                     Variants = p.Variants.Select(v => new VariantDto
@@ -212,7 +215,7 @@ namespace ControlPanleAPI.Controllers
             if (product == null) return NotFound();
             return Ok(product);
         }
- 
+
         [HttpGet]
         [Route("option")]//name api
         public async Task<IActionResult> GetOption()
@@ -221,9 +224,9 @@ namespace ControlPanleAPI.Controllers
             {
                 Id = x.Id,
                 Name = x.Name,
-                Values= x.Values.Adapt<List<OptionValueDto>>()
+                Values = x.Values.Adapt<List<OptionValueDto>>()
             });
-             
+
 
             return Ok(option);
         }
@@ -236,7 +239,7 @@ namespace ControlPanleAPI.Controllers
                 Id = x.Id,
                 Name = x.Name,
             });
-             
+
 
             return Ok(option);
         }
@@ -261,10 +264,10 @@ namespace ControlPanleAPI.Controllers
             var option = _OptionValueRepository.Query().Select(x => new OptionValueDto
             {
                 Id = x.Id,
-                OptionId= x.OptionId, 
+                OptionId = x.OptionId,
                 Value = x.Value,
             });
-             
+
 
             return Ok(option);
         }
@@ -275,9 +278,9 @@ namespace ControlPanleAPI.Controllers
 
         public async Task<IActionResult> UpdateProduct([FromForm] ProductCreateDto dto)
         {
-          
 
-            if (dto.Id==null)
+
+            if (dto.Id == null)
                 return BadRequest("ProductId mismatch.");
 
             try
@@ -300,15 +303,16 @@ namespace ControlPanleAPI.Controllers
         {
             var items = await _ProductsService.ListByMainProductAsync(mainProductId);
 
-            var result =items.Select(x=>new SubProductDto {                 
-                    Id = x.Id,
-                    Name = x.Name,
-                    Description = x.Description,
-                    MainProductId = x.MainProductId,
-                    MainProduct=x.MainProduct.Adapt<MainProductsDto>()
-                    
-                });
-            
+            var result = items.Select(x => new SubProductDto
+            {
+                Id = x.Id,
+                Name = x.Name,
+                Description = x.Description,
+                MainProductId = x.MainProductId,
+                MainProduct = x.MainProduct.Adapt<MainProductsDto>()
+
+            });
+
 
             return Ok(result);
         }
@@ -316,7 +320,7 @@ namespace ControlPanleAPI.Controllers
         [HttpPost]
         [Route("addsubProduct")]//name api
 
-        public async Task<IActionResult> AddsubProduct([FromBody]SubProductDto dto)
+        public async Task<IActionResult> AddsubProduct([FromBody] SubProductDto dto)
         {
             var entity = new SubProduct
             {

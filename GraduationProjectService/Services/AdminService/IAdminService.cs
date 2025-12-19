@@ -17,13 +17,13 @@ namespace GraduationProjectService.Services.AdminService
         Admin GetAdminById(int id);
 
         // 3️⃣ إنشاء إدمن جديد → admin-list (Add)
-        Admin CreateAdmin(AdminDto dto);
+        Task<(bool Success, string Message)> CreateAdmin(AdminDto dto);
 
         // 4️⃣ تحديث بيانات إدمن → admin-profile (Save Changes)
-        Admin UpdateAdmin(int id, AdminDto dto); 
+        Task<(bool Success, string Message)> UpdateAdmin(int id, AdminDto dto); 
        
            //حذف ادمن 
-           bool DeleteAdmin(int id);
+           Task<bool> DeleteAdmin(int id);
 
     }
 }//AdminList(),method
