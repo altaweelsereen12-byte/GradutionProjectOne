@@ -18,7 +18,7 @@ namespace GraduationProjectDomain.Entity
 
         public string? CreatedBy { get; set; }
         public bool IsDeleted { get; set; } = false;
-        public bool IsDonation { get; set; } = false;
+        //public bool IsDonation { get; set; } = false;
 
 
         public ICollection<SubProduct>  SubProducts { get; set; } = new List<SubProduct>();

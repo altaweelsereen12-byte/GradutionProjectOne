@@ -1,0 +1,278 @@
+<div *ngIf="isLoadingSearch" class="loader-overlay">
+  <nz-spin nzSize="large"></nz-spin>
+</div>
+<div class="hero">
+  <div class="container">
+    <div class="row justify-content-between">
+      <div class="col-lg-5">
+        <div class="intro-excerpt">
+          <h1>
+            <img src="assets/images/shop.png" class="img-fluid" />
+          </h1>
+          <p class="mb-4">Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique.</p>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="hero-img-wrap">
+          <img src="assets/images/shop1.png" class="img-fluid" />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="untree_co-section product-section before-footer-section">
+  <div class="container">
+
+    <!-- Toggle Button (Mobile) -->
+    <div class="filter-toggle text-end mb-3 d-lg-none">
+      <button class="btn btn-outline-dark btn-sm"
+              (click)="toggleFilter()">
+        Filters
+      </button>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- FILTER -->
+      <div class="col-lg-3">
+        <div class="filter-panel" [class.open]="isFilterOpen">
+
+          <div class="filter-header">
+            <h4>Filters</h4>
+            <button class="close-btn d-lg-none"
+                    (click)="toggleFilter()">
+              ✕
+            </button>
+          </div>
+
+          <!-- SEARCH -->
+          <div class="filter-group">
+            <label>Search</label>
+            <input type="text" class="form-control"
+                   [(ngModel)]="filters.query">
+          </div>
+
+          <!-- PRICE -->
+          <div class="filter-group">
+            <label>Price Range</label>
+            <ngx-slider [(value)]="filters.minPrice"
+                        [(highValue)]="filters.maxPrice"
+                        [options]="priceOptions">
+            </ngx-slider>
+          </div>
+          <div class="form-group">
+            <label>Sub Products </label>
+            <select [(ngModel)]="filters.subProduct" class="form-select" name="subProduct">
+              <option *ngFor="let sp of subProducts" [value]="sp.id">
+                {{ sp.name }}
+              </option>
+            </select>
+
+          </div>
+
+
+          <div class="filter-group">
+            <label>Options</label>
+
+            <div class="option-item" *ngFor="let opt of allOptions">
+
+              <!-- OPTION HEADER -->
+              <div class="option-header"
+                   (click)="toggleOptionGroup(opt.id)">
+                <strong>{{ opt.name }}</strong>
+
+                <span class="arrow"
+                      [class.open]="openedOptionId === opt.id">
+                  ▾
+                </span>
+              </div>
+
+              <!-- OPTION VALUES -->
+              <div class="option-values"
+                   [class.open]="openedOptionId === opt.id">
+
+                <div class="option-value"
+                     *ngFor="let val of opt.values">
+
+                  <input type="checkbox"
+                         [checked]="isSelected(val.id)"
+                         (change)="toggleOption(val.id, $event)">
+
+                  {{ val.value }}
+
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+
+
+
+
+          <button class="apply-btn"
+                  (click)="applyFilter()">
+            Apply Filters
+          </button>
+
+        </div>
+      </div>
+
+      <!-- PRODUCTS -->
+      <div class="col-lg-9">
+        <div class="row">
+
+          <div class="col-6 col-md-4 col-lg-3 mb-4"
+               *ngFor="let product of resultProduct.items; let i = index">
+
+            <!-- 🔴 كود المنتج تبعك نفسه -->
+            <a class="product-item" href="#">
+              <div class="carousel slide"
+                   [id]="'carousel' + i"
+                   data-bs-ride="carousel">
+                <div class="carousel-inner">
+                  <div class="carousel-item"
+                       *ngFor="let img of product.images; let first = first"
+                       [class.active]="first">
+                    <img [src]="getImageUrl(img.imageUrl)"
+                         class="d-block w-100 product-img" />
+                  </div>
+                </div>
+
+                <button class="carousel-control-prev"
+                        type="button"
+                        [attr.data-bs-target]="'#carousel' + i"
+                        data-bs-slide="prev">
+                  <span class="carousel-control-prev-icon"></span>
+                </button>
+
+                <button class="carousel-control-next"
+                        type="button"
+                        [attr.data-bs-target]="'#carousel' + i"
+                        data-bs-slide="next">
+                  <span class="carousel-control-next-icon"></span>
+                </button>
+              </div>
+              <h3 class="product-title mt-3">{{ product.name }}</h3>
+              <strong class="product-price">${{ product.basePrice }}</strong>
+
+
+              <span class="icon-cross">
+                <img src="assets/images/cross.svg" class="img-fluid">
+              </span>
+            </a>
+
+
+          </div>
+
+        </div>
+
+        <!-- PAGINATION -->
+        <div class="pagination-wrapper d-flex justify-content-center align-items-center gap-2">
+          <button class="page-btn"
+                  [disabled]="filters.page === 1"
+                  (click)="changePage(filters.page - 1)">
+            ‹ Prev
+          </button>
+
+          <span class="page-indicator">
+            Page <strong>{{ filters.page }}</strong>
+          </span>
+
+          <button class="page-btn"
+                  (click)="changePage(filters.page + 1)">
+            Next ›
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!--<div class="untree_co-section product-section before-footer-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="shop-wrapper container">-->
+<!-- Filter Toggle -->
+<!--<div class="filter-toggle text-end mb-3">
+  <button class="btn btn-outline-dark btn-sm"
+          (click)="toggleFilter()">
+    Filters
+  </button>
+</div>
+
+<div class="row">-->
+<!-- Side Filter -->
+<!--<div class="col-lg-3 filter-panel"
+     [class.open]="isFilterOpen">
+
+  <div class="filter-header">
+    <h5>Filters</h5>
+  </div>-->
+<!-- SEARCH -->
+<!--<div class="filter-group">
+  <label>Search</label>
+  <input type="text" class="form-control"
+         [(ngModel)]="filter.query">
+</div>-->
+<!-- PRICE -->
+<!--<div class="filter-group">
+  <label>Price Range</label>
+  <ngx-slider [(value)]="filter.minPrice"
+              [(highValue)]="filter.maxPrice"
+              [options]="priceOptions">
+  </ngx-slider>
+</div>-->
+<!-- OPTIONS -->
+<!--<div class="filter-group">
+    <label>Options</label>
+    <div *ngFor="let opt of options">
+      <input type="checkbox"> {{ opt.name }}
+    </div>
+  </div>
+
+  <button class="apply-btn" (click)="applyFilter()">
+    Apply Filters
+  </button>
+
+</div>-->
+<!-- Products -->
+<!--<div class="col-lg-9">-->
+<!-- 🔴 حطي هون كود المنتجات الحالي بدون أي تغيير -->
+<!--<div class="untree_co-section product-section before-footer-section">-->
+<!-- الكود تبعك كما هو -->
+<!--</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>-->
+<!-- Start Column 1 -->
+<!--</div>
+  </div>
+  <div class="pagination-wrapper d-flex justify-content-center align-items-center gap-2">
+
+    <button class="page-btn"
+            [disabled]="filter.page === 1"
+            (click)="changePage(filter.page - 1)">
+      ‹ Prev
+    </button>
+
+    <span class="page-indicator">
+      Page <strong>{{ filter.page }}</strong>
+    </span>
+
+    <button class="page-btn"
+            (click)="changePage(filter.page + 1)">
+      Next ›
+    </button>
+
+  </div>
+
+
+</div>-->

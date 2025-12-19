@@ -22,6 +22,7 @@ namespace GraduationProjectService.Services.ProductsServices
         Task<(bool Success, string Message)> AddsubpeoductAsync(SubProduct dto);
         Task<(bool Success, string Message)> EditsubproductAsync(SubProduct dto);
         Task<(bool Success, string Message)> DeleteSubProduct(int id);
+        Task<(List<Product>, int)> SearchProductsAsyncUser(ProductSearchDto dto);
 
 
         }

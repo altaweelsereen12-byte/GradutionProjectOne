@@ -229,6 +229,59 @@ namespace GraduationProjectService.Services.ProductsServices
 
             return (products, totalCount);
         }
+        public async Task<(List<Product>, int)> SearchProductsAsyncUser(ProductSearchDto dto)
+        {
+          
+
+            var query = _ProductRepository.Query()
+                .Include(p => p.Variants)
+                .Include(p => p.ProductOptionValues)
+                .Include(p=>p.ProductImages)                             
+                .Include(x => x.SubProduct).ThenInclude(x=>x.MainProduct)
+
+                .AsQueryable();
+
+            
+            // البحث بالاسم أو الوصف
+            if (!string.IsNullOrWhiteSpace(dto.Query))
+            {
+                query = query.Where(p => p.Name.Contains(dto.Query) || p.Description.Contains(dto.Query));
+            }
+
+            // فلترة السعر (BasePrice)
+            if (dto.MinPrice.HasValue)
+                query = query.Where(p => p.BasePrice >= dto.MinPrice.Value);
+            if (dto.MaxPrice.HasValue)
+                query = query.Where(p => p.BasePrice <= dto.MaxPrice.Value);
+            if( dto.SubProduct.HasValue)
+                query = query.Where(p => p.SubProductId >= dto.SubProduct.Value);
+            if(dto.AdminId.HasValue)
+                query = query.Where(p => p.AdminId >= dto.AdminId.Value);
+
+
+            // فلترة حسب خيارات (OptionValueIds)
+            if (dto.OptionValueIds != null && dto.OptionValueIds.Any())
+            {
+                query = query.Where(p => dto.OptionValueIds.All(id =>
+                    p.ProductOptionValues.Any(pov => pov.OptionValueId == id)));
+            }
+
+            // الترتيب
+            query = dto.SortBy switch
+            {
+                "priceAsc" => query.OrderBy(p => p.BasePrice),
+                "priceDesc" => query.OrderByDescending(p => p.BasePrice),
+                _ => query.OrderByDescending(p => p.CreatedAt) // الافتراضي: الأكثر شعبية / جديد
+            };
+
+            var totalCount = await query.CountAsync();
+
+            // Pagination
+            var skip = (dto.Page - 1) * dto.PageSize;
+            var products = await query.Skip(skip).Take(dto.PageSize).ToListAsync();
+
+            return (products, totalCount);
+        }
         public string ConvertToBase64(IFormFile file)
         {
             using (var ms = new MemoryStream())

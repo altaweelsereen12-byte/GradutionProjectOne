@@ -1,3 +1,216 @@
+<div class="hero">
+  <div class="container">
+    <div class="row justify-content-between">
+      <div class="col-lg-5">
+        <div class="intro-excerpt">
+          <h1>Modern Interior <span clsas="d-block">Design Studio</span></h1>
+          <p class="mb-4">Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique.</p>
+          <p><a href="" class="btn btn-secondary me-2">Shop Now</a><a href="#" class="btn btn-white-outline">Explore</a></p>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="hero-img-wrap">
+          <img src="assets/images/p7.png" class="img-fluid" />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Auth Overlay -->
+<div class="auth-overlay" *ngIf="!isLogged ">
+  <div class="auth-card">
+
+    <!-- Logo -->
+    <div class="d-flex justify-content-center mb-3">
+      <img src="../assets/images/login1.png" width="120" height="40" *ngIf="isLogin && !isforgot" />
+      <img src="../assets/images/signup.png" width="140" height="40" *ngIf="!isLogin && !isforgot" />
+      <img src="../assets/images/forget.png" width="200" height="40" *ngIf="isforgot" />
+    </div>
+
+    <!-- Switch Text -->
+    <div class="text-end mb-3">
+      <a class="link-primary cursor-pointer"
+         (click)="toggleAuth()">
+        {{ isLogin ? "Don't have an account?" : "Already have an account?" }}
+      </a>
+    </div>
+
+    <!-- Login Form -->
+    <form *ngIf="isLogin && !isforgot" (ngSubmit)="createLogin()" #loginForm="ngForm">
+
+      <div class="mb-3">
+        <input type="text" class="form-control"
+               placeholder="Username/Email"
+               name="username"
+               [(ngModel)]="loginModel.username"
+               required>
+      </div>
+
+      <div class="mb-3">
+        <input type="password" class="form-control"
+               placeholder="Password"
+               name="password"
+               [(ngModel)]="loginModel.password">
+      </div>
+
+      <button class="btn btn-primary w-100">
+        Login
+      </button>
+      <div class="text-start mb-3">
+        <a class="link-primary cursor-pointer"
+           (click)="toggleForgotPass()">
+          {{ "Forgot Your Password ?" }}
+        </a>
+      </div>
+    </form>
+
+    <!-- Register Form -->
+    <form *ngIf="!isLogin&& !isforgot" (ngSubmit)="register()" #registerForm="ngForm">
+      <div class="row g-3">
+
+        <!-- Username + First Name -->
+        <div class="col-md-6">
+          <input type="text"
+                 class="form-control"
+                 placeholder="Username"
+                 name="username"
+                 [(ngModel)]="registerModel.username"
+                 required>
+        </div>
+        <div class="col-md-6">
+          <input type="text"
+                 class="form-control"
+                 placeholder="First Name"
+                 name="firstName"
+                 [(ngModel)]="registerModel.firstName"
+                 required>
+        </div>
+
+        <!-- Last Name + Email -->
+        <div class="col-md-6">
+          <input type="text"
+                 class="form-control"
+                 placeholder="Last Name"
+                 name="lastName"
+                 [(ngModel)]="registerModel.lastName"
+                 required>
+        </div>
+        <div class="col-md-6">
+          <input type="email"
+                 class="form-control"
+                 placeholder="Email"
+                 name="email"
+                 [(ngModel)]="registerModel.email"
+                 required>
+        </div>
+
+        <!-- Mobile Number + Address -->
+        <div class="col-md-6">
+          <input type="tel"
+                 class="form-control"
+                 placeholder="Mobile Number"
+                 name="mobileNumber"
+                 [(ngModel)]="registerModel.mobileNumber"
+                 required>
+        </div>
+        <div class="col-md-6">
+          <input type="text"
+                 class="form-control"
+                 placeholder="Address"
+                 name="address"
+                 [(ngModel)]="registerModel.address"
+                 required>
+        </div>
+
+        <!-- Password + Confirm Password -->
+        <div class="col-md-6">
+          <input type="password"
+                 class="form-control"
+                 placeholder="Password"
+                 name="password"
+                 [(ngModel)]="registerModel.password"
+                 required>
+        </div>
+        <div class="col-md-6">
+          <input type="password"
+                 class="form-control"
+                 placeholder="Confirm Password"
+                 name="confirmPassword"
+                 [(ngModel)]="registerModel.confirmPassword"
+                 required>
+        </div>
+
+        <!-- زر التسجيل -->
+        <div class="col-12">
+          <button type="submit" class="btn btn-primary w-100">
+            Create Account
+          </button>
+        </div>
+
+
+
+      </div>
+    </form>
+    <div class="" *ngIf="isforgot">
+
+
+      <p class="text-dark mb-4">
+        Enter your registered email address and we’ll send you a link to reset your password.
+      </p>
+
+      <div class=" mb-3">
+        <input type="email"
+               class="form-control"
+               id="resetInput.email"
+               placeholder="Enter your email"
+               [(ngModel)]="resetInput.email" />
+      </div>
+      <div class="form-group mb-3" *ngIf="isSend">
+        <input type="text"
+               class="form-control"
+               id="resetInput.code"
+               placeholder="Enter the code"
+               [(ngModel)]="resetInput.code" />
+      </div>
+      <div class="form-group mb-3" *ngIf="isSend">
+        <input type="password"
+               class="form-control"
+               id="resetInput.newPassword"
+               placeholder="Enter your new password"
+               [(ngModel)]="resetInput.newPassword" />
+      </div>
+      <div class="form-group mb-3" *ngIf="isSend">
+        <input type="password"
+               class="form-control"
+               id="resetInput.confirmPassword"
+               [(ngModel)]="resetInput.confirmPassword" />
+      </div>
+
+    </div>
+    <div *ngIf="isChangeTrue">
+      <p class="text-muted mb-4">
+        your password has been chnaged succssfully, you can back to login .
+
+      </p>
+    </div>
+
+    <div class="d-grid mt-4" *ngIf="!isSend && !isChangeTrue && isforgot ">
+      <button type="button" class="btn btn-primary" (click)="verificationcode()">verification code</button>
+    </div>
+
+    <div class="d-grid mt-4" *ngIf="isSend &&!isChangeTrue">
+      <button type="button" class="btn btn-primary" (click)="changePassword()">change Password </button>
+    </div>
+
+
+
+  </div>
+</div>
+
+
+
+
+
 <div class="product-section">
   <div class="container">
     <div class="row">
@@ -10,43 +223,33 @@
       </div>
       <!-- End Column 1 -->
       <!-- Start Column 2 -->
-      <div class="col-12 col-md-4 col-lg-3 mb-5 mb-md-0">
+      <div class="col-12 col-md-4 col-lg-3 mb-5 mb-md-0" *ngFor="let item of topProducts">
         <a class="product-item" href="cart.html">
-          <img src="assets/images/product-1.png" class="img-fluid product-thumbnail">
-          <h3 class="product-title">Nordic Chair</h3>
-          <strong class="product-price">$50.00</strong>
+          <!-- صورة المنتج -->
+          <img [src]="getImageUrl(item.productVariant.product.productImages?.[0]?.imageUrl)"
+               class="img-fluid product-thumbnail">
 
+          <!-- اسم المنتج -->
+          <h3 class="product-title">{{ item.productName }}</h3>
+
+          <!-- السعر -->
+          <strong class="product-price">
+            {{
+          item.productVariant.price !== undefined
+            ? ('$' + item.productVariant.price)
+            : ('$' + item.productVariant.product.basePrice)
+            }}
+          </strong>
+
+          <!-- أيقونة الحذف -->
           <span class="icon-cross">
             <img src="assets/images/cross.svg" class="img-fluid">
           </span>
         </a>
       </div>
-      <!-- End Column 2 -->
-      <!-- Start Column 3 -->
-      <div class="col-12 col-md-4 col-lg-3 mb-5 mb-md-0">
-        <a class="product-item" href="cart.html">
-          <img src="assets/images/product-2.png" class="img-fluid product-thumbnail">
-          <h3 class="product-title">Kruzo Aero Chair</h3>
-          <strong class="product-price">$78.00</strong>
 
-          <span class="icon-cross">
-            <img src="assets/images/cross.svg" class="img-fluid">
-          </span>
-        </a>
-      </div>
-      <!-- End Column 3 -->
-      <!-- Start Column 4 -->
-      <div class="col-12 col-md-4 col-lg-3 mb-5 mb-md-0">
-        <a class="product-item" href="cart.html">
-          <img src="assets/images/product-3.png" class="img-fluid product-thumbnail">
-          <h3 class="product-title">Ergonomic Chair</h3>
-          <strong class="product-price">$43.00</strong>
 
-          <span class="icon-cross">
-            <img src="assets/images/cross.svg" class="img-fluid">
-          </span>
-        </a>
-      </div>
+
       <!-- End Column 4 -->
 
     </div>

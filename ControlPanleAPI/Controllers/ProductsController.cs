@@ -94,6 +94,44 @@ namespace ControlPanleAPI.Controllers
                 Items = result.ToList()
             });
         }
+        [HttpPost]
+        [Route("searchUser")]//name api
+        public async Task<IActionResult> SearchUser([FromQuery] ProductSearchDto dto)
+        {
+            var (products, total) = await _ProductsService.SearchProductsAsyncUser(dto);
+
+            var result = products.Select(p => new ProductResultItemDto
+            {
+                Id = p.Id,
+                Name = p.Name,
+                Description = p.Description,
+                BasePrice = p.BasePrice,
+                SubProduct= p.SubProduct.Id,
+                SubProductResult= new SubProductrResultDto
+                {
+                    Id=p.SubProduct?.Id,
+                    Name=p.SubProduct?.Name,
+                    MainProduct=p.SubProduct?.MainProduct.Adapt<MainProductsDto>(),  
+                },
+                Images=p.ProductImages.Adapt<List<ImageBase64Dto>>(),
+                Variants = p.Variants.Select(v => new VariantDto
+                {
+                    Id = v.Id,
+                    SKU = v.SKU,
+                    Price = v.Price,
+                    Quantity = v.Quantity
+                }),
+                OptionValueIds = p.ProductOptionValues.Select(pov => pov.OptionValueId)
+            });
+
+            return Ok(new SearchProductResultDto<ProductResultItemDto>
+            {
+                TotalCount = total,
+                Page = dto.Page,
+                PageSize = dto.PageSize,
+                Items = result.ToList()
+            });
+        }
 
         [HttpPost]
         [Route("Edit")]//name api

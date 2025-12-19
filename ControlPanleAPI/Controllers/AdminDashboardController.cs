@@ -1,9 +1,13 @@
 ﻿using GraduationProjectDomain;
 using GraduationProjectDomain.Dtos;
+using GraduationProjectDomain.Dtos.WebDto;
 using GraduationProjectDomain.Entity;
 using GraduationProjectInfastructure.Interface;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using ProductVariantDto = GraduationProjectDomain.Dtos.WebDto.ProductVariantDto;
+using SubProductDto = GraduationProjectDomain.Dtos.WebDto.SubProductDto;
+using TopProductDto = GraduationProjectDomain.Dtos.WebDto.TopProductDto;
 
 namespace ControlPanleAPI.Controllers
 {
@@ -15,20 +19,26 @@ namespace ControlPanleAPI.Controllers
     public class AdminDashboardController : ControllerBase
     {
         private readonly IRepository<Order> _orderRepository;
+        private readonly IRepository<OrderItem> _OrderItemRepository;
         private readonly IRepository<Product> _productRepository;
         private readonly IRepository<User> _userRepository;
         private readonly IRepository<Admin> _AdminRepository;
+        private readonly IRepository<ProductVariant> _ProductVariantRepository;
 
         public AdminDashboardController(
             IRepository<Order> orderRepository,
             IRepository<Product> productRepository,
             IRepository<User> userRepository,
-            IRepository<Admin> AdminRepository)
+            IRepository<Admin> AdminRepository,
+            IRepository<OrderItem> orderItemRepository,
+            IRepository<ProductVariant> productVariantRepository)
         {
             _orderRepository = orderRepository;
             _productRepository = productRepository;
             _userRepository = userRepository;
             _AdminRepository = AdminRepository;
+            _OrderItemRepository = orderItemRepository;
+            _ProductVariantRepository = productVariantRepository;
         }
 
         // 1️⃣ Orders summary today
@@ -110,6 +120,79 @@ namespace ControlPanleAPI.Controllers
 
             return Ok(products);
         }
+
+        [HttpGet("topProducts")]
+        public async Task<IActionResult> GetTopProductsUser()
+        {
+            var topProductsQuery =
+                from oi in _OrderItemRepository.Query()
+                where oi.Order.Status == (long)OrderStatus.Delivered
+                group oi by oi.ProductVariantId into g
+                orderby g.Sum(x => x.Quantity) descending
+                select new
+                {
+                    ProductVariantId = g.Key,
+                    TotalOrdered = g.Sum(x => x.Quantity)
+                };
+
+            var products = await (
+                from pv in _ProductVariantRepository.Query()
+                join tp in topProductsQuery.Take(3)
+                    on pv.Id equals tp.ProductVariantId
+                select new TopProductDto
+                {
+                    ProductId = pv.Id,
+                    ProductName = pv.Product.Name,
+                    TotalOrdered = tp.TotalOrdered,
+
+                    ProductVariant = new ProductVariantDto
+                    {
+                        Id=pv.Id,
+                        Price=pv.Price,
+                        Product = new ProductDto
+                        {
+                            Id = pv.Product.Id,
+                            Description = pv.Product.Description,
+                            BasePrice = pv.Product.BasePrice,
+                            ProductImages = pv.Product.ProductImages
+                                .Select(img => new ProductImagesDto
+                                {
+                                    Id = img.Id,
+                                    ImageUrl = img.ImageUrl
+                                }).ToList(),
+
+                            SubProduct = new SubProductDto
+                            {
+                                Id = pv.Product.SubProduct.Id,
+                                MainProduct = new MainProductDto
+                                {
+                                    Id = pv.Product.SubProduct.MainProduct.Id,
+                                    Name = pv.Product.SubProduct.MainProduct.Name
+                                }
+                            }
+                        },
+
+                        VariantOptions = pv.VariantOptions.Select(vo => new VariantOptionsDto
+                        {
+                            Id = vo.Id,
+                            OptionValue = new GraduationProjectDomain.Dtos.WebDto.OptionValueDto
+                            {
+                                Id = vo.OptionValue.Id,
+                                Value = vo.OptionValue.Value,
+                                Option = new GraduationProjectDomain.Dtos.WebDto.OptionDto
+                                {
+                                    Id = vo.OptionValue.Option.Id,
+                                    Name = vo.OptionValue.Option.Name
+                                }
+                            }
+                        }).ToList()
+                    }
+                }).ToListAsync();
+
+            return Ok(products);
+        }
+
+
         [HttpGet("users-summary")]
         public async Task<IActionResult> GetTodaySummary()
         {
