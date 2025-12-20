@@ -1,0 +1,103 @@
+<div class="hero">
+  <div class="container">
+    <div class="row justify-content-between">
+      <div class="col-lg-5">
+        <div class="intro-excerpt">
+          <h1>
+            <img src="assets/images/pd.png" class="img-fluid" />
+          </h1>
+          <p class="mb-4">Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique.</p>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="hero-img-wrap">
+          <img src="assets/images/pd2.png" class="img-fluid" width="450" height="450"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="untree_co-section product-section before-footer-section">
+
+  <div class="product-container" *ngIf="product">
+
+    <!-- Images -->
+    <div class="image-section">
+      <div class="carousel slide"
+           [id]="'carousel' + product.id"
+           data-bs-ride="carousel">
+
+        <div class="carousel-inner">
+          <div class="carousel-item"
+               *ngFor="let img of product.images; let first = first"
+               [class.active]="first">
+            <img [src]="getImageUrl(img.imageUrl)"
+                 class="d-block w-100 product-img" />
+          </div>
+        </div>
+
+        <button class="carousel-control-prev"
+                type="button"
+                [attr.data-bs-target]="'#carousel' + product.id"
+                data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next"
+                type="button"
+                [attr.data-bs-target]="'#carousel' + product.id"
+                data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="info-section">
+      <h1>{{ product.name }}</h1>
+      <p class="description">{{ product.description }}</p>
+
+      <!-- Price -->
+      <div class="price">
+        {{ selectedVariant?.price || product.basePrice }}
+      </div>
+
+      <!-- OPTIONS (Color / Size / ...) -->
+      <div class="options" *ngFor="let option of options">
+
+        <h4>{{ option.optionName }}</h4>
+
+        <div class="option-values">
+          <button *ngFor="let value of option.values"
+                  (click)="selectOption(option.optionId, value.id)"
+                  [class.active]="selectedOptions[option.optionId] === value.id">
+
+            {{ value.value }}
+
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Quantity -->
+      <div class="quantity">
+        <label>الكمية</label>
+        <input type="number" min="1" [(ngModel)]="quantity" />
+      </div>
+
+      <!-- Error -->
+      <div class="error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <!-- Add to Cart -->
+      <button class="add-to-cart"
+              [disabled]="!canAddToCart()"
+              (click)="addToCart()">
+        إضافة إلى السلة
+      </button>
+
+    </div>
+  </div>
+  </div>

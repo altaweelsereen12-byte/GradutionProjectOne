@@ -13,7 +13,9 @@ namespace GraduationProjectDomain.Entity
         public Guid OrderNumber { get; set; }
 
         public int UserId { get; set; }
-        public int RejonId { get; set; }
+        public string State { get; set; }
+        public string Postal { get; set; }
+        public string OrderNote { get; set; }
 
         public string ShoppingAddress { get; set; } = null!;
 

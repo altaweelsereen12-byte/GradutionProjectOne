@@ -131,81 +131,95 @@ a {
 	}
 }
 
-// Hero 
+// Hero
 .hero {
-	background: $primary;
-	padding: calc(4rem - 30px) 0 0rem 0;
-	@media (min-width: $md) {
-		padding: calc(4rem - 30px) 0 4rem 0;
-	}
-	@media (min-width: $lg) {
-		padding: calc(8rem - 30px) 0 8rem 0;
-	}
-	
-	.intro-excerpt {
-		
-		position: relative;
-		z-index: 4;
-		@media (min-width: $lg) {
-			max-width: 450px;
-		}
-	}
-	h1 {
-		font-weight: 700;
-		color: $white;
-		margin-bottom: 30px;
+  background: $primary;
+  padding: calc(4rem - 30px) 0 0rem 0;
 
-		@media (min-width: $xxl) {
-			font-size: 54px;
-		}
-	}
-	p {
-		color: rgba($white, .5);
-		margin-botom: 30px;
-	}
-	.hero-img-wrap {
-		position: relative;
-		img {
-			position: relative;
-			top: 0px;
-			right: 0px;
-			z-index: 2;
-			max-width: 780px;
-			left: -20px;
-			@media (min-width: $md) {
-				right: 0px;
-				left: -100px;
+  @media (min-width: $md) {
+    padding: calc(4rem - 30px) 0 4rem 0;
+  }
 
-			}
-			@media (min-width: $lg) {
-				left: 0px;
-				top: -80px;
-				position: absolute;
-				right: -50px;
-			}
-			@media (min-width: $xl) {
-				left: 0px;
-				top: -80px;
-		
-				right: -100px;
-			}
-			
-		}
-		&:after {
-			content: "";
-			position: absolute;
-			width: 255px;
-			height: 217px;
-			background-image: url('../images/dots-light.svg');
-			background-size: contain;
-			background-repeat: no-repeat;
-			right: -100px;
-			top: -0px;
-			@media (min-width: $xl) {
-				top: -40px;
-			}
-		}
-	}
+  @media (min-width: $lg) {
+    padding: calc(8rem - 30px) 0 8rem 0;
+  }
+
+  .intro-excerpt {
+    position: relative;
+    z-index: 4;
+
+    @media (min-width: $lg) {
+      max-width: 450px;
+    }
+  }
+
+  h1 {
+    font-weight: 700;
+    color: $white;
+    margin-bottom: 30px;
+
+    @media (min-width: $xxl) {
+      font-size: 54px;
+    }
+  }
+
+  p {
+    color: rgba($white, .5);
+    margin-botom: 30px;
+  }
+
+  .hero-img-wrap {
+    position: relative;
+
+    img {
+      position: relative;
+      top: 0px;
+      right: 0px;
+      z-index: 2;
+      max-width: 780px;
+      left: -20px;
+
+      @media (min-width: $md) {
+        right: 0px;
+        left: -100px;
+      }
+
+      @media (min-width: $lg) {
+        left: 0px;
+        top: -80px;
+        position: absolute;
+        right: -50px;
+      }
+
+   /*   @media (min-width: $xl) {
+        left: 0px;
+        top: -80px;
+        right: -100px;
+      }
+*/
+      @media (min-width: $xl) {
+        left: 200px;
+        top: -40px;
+        right: -80px;
+      }
+    }
+
+    &:after {
+      content: "";
+      position: absolute;
+      width: 255px;
+      height: 217px;
+      background-image: url('../images/dots-light.svg');
+      background-size: contain;
+      background-repeat: no-repeat;
+      right: -100px;
+      top: -0px;
+
+      @media (min-width: $xl) {
+        top: -40px;
+      }
+    }
+  }
 }
 
 // Button 
@@ -889,3 +903,81 @@ textarea {
 		background:rgba($primary, .2);
 	}
 }
+.btn {
+  font-weight: 600;
+  font-size: 15px;
+  padding: 10px 24px;
+  border-radius: 22px;
+  color: #ffffff;
+  background: #2f2f2f;
+  border: 1px solid #2f2f2f;
+  transition: all 0.25s ease;
+
+  &:hover {
+    color: #ffffff;
+    background: #222222;
+    border-color: #222222;
+  }
+
+  &:active,
+  &:focus {
+    outline: none !important;
+    box-shadow: none;
+  }
+  /* Primary */
+  &.btn-primary {
+    background: #3b5d50;
+    border-color: #3b5d50;
+
+    &:hover {
+      background: #314d43;
+      border-color: #314d43;
+    }
+  }
+  /* Secondary */
+  &.btn-secondary {
+    color: #2f2f2f;
+    background: #f9bf29;
+    border-color: #f9bf29;
+
+    &:hover {
+      background: #f8b810;
+      border-color: #f8b810;
+    }
+  }
+  /* Warning */
+  &.btn-warning {
+    color: #2f2f2f;
+    background: #f1c40f;
+    border-color: #f1c40f;
+
+    &:hover {
+      background: #dab10d;
+      border-color: #dab10d;
+    }
+  }
+  /* Danger */
+  &.btn-danger {
+    color: #ffffff;
+    background: #dc3545;
+    border-color: #dc3545;
+
+    &:hover {
+      background: #c82333;
+      border-color: #c82333;
+    }
+  }
+  /* White Outline */
+  &.btn-white-outline {
+    background: transparent;
+    border-width: 1.5px;
+    border-color: rgba(255, 255, 255, 0.4);
+
+    &:hover {
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+  }
+}
+
+

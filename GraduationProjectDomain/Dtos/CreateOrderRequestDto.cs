@@ -1,4 +1,5 @@
-﻿using GraduationProjectDomain.Entity;
+﻿using GraduationProjectDomain.Dtos.WebDto;
+using GraduationProjectDomain.Entity;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -12,10 +13,10 @@ namespace GraduationProjectDomain.Dtos
     public class CreateOrderRequestDto
     {
         public int UserId { get; set; }
-        public int RejonId { get; set; }
+        public string Postal { get; set; }
+        public string State { get; set; }
         public string ShoppingAddress { get; set; } = null!;
-        public int? Currency { get; set; }
-        public int PayMethod { get; set; }
+        public string OrderNote { get; set; }
 
         public List<CreateOrderItemDto> Items { get; set; } = new();
     }
@@ -70,12 +71,12 @@ namespace GraduationProjectDomain.Dtos
         public int Quantity { get; set; }
         public decimal UnitPrice { get; set; }
         public decimal SubTotal { get; set; }
-        public ProductVariantDto ProductVariant { get; set; }
+        public ProductVariantDto? ProductVariant { get; set; }
     }
     public class ProductVariantDto
     {
         public int Id { get; set; }
-
+        public ProductDto? Product { get; set; }
         public List<VariantOptionDto> VariantOptions { get; set; } = new List<VariantOptionDto>();
     }
     public class VariantOptionDto
@@ -85,7 +86,7 @@ namespace GraduationProjectDomain.Dtos
         public int VariantId { get; set; }
 
         public int OptionValueId { get; set; }
-        public OptionValueDto OptionValue { get; set; } = null!;
+        public OptionValueDto OptionValue { get; set; }
     }
 
 }

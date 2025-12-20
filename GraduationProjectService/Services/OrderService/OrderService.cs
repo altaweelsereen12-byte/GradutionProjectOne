@@ -15,12 +15,18 @@ namespace GraduationProjectService.Services.OrderService
     {
         private readonly IRepository<Order> _orderRepository;
         private readonly IRepository<ProductVariant> _ProductVariantRepository;
+        private readonly IRepository<CartItem> _CartItemRepository;
+        private readonly IRepository<Cart> _CartRepository;
 
         public OrderService(IRepository<Order> orderRepository,
-            IRepository<ProductVariant> ProductVariantRepository)
+            IRepository<ProductVariant> ProductVariantRepository,
+            IRepository<CartItem> cartItemRepository,
+            IRepository<Cart> cartRepository)
         {
             _orderRepository = orderRepository;
             _ProductVariantRepository = ProductVariantRepository;
+            _CartItemRepository = cartItemRepository;
+            _CartRepository = cartRepository;
         }
 
 
@@ -46,12 +52,14 @@ namespace GraduationProjectService.Services.OrderService
             {
                 OrderNumber = Guid.NewGuid(),
                 UserId = request.UserId,
-                RejonId = request.RejonId,
+                State = request.State,
+                Postal = request.Postal,
+                OrderNote = request.OrderNote,
                 ShoppingAddress = request.ShoppingAddress,
                 OrderDate = DateOnly.FromDateTime(DateTime.UtcNow),
-                Currency = request.Currency,
+                Currency = 1,//jd,
                 Status = 1, // Pending
-                PayMethod = request.PayMethod,
+                PayMethod = 1,//cach on dellivery
                 CreatedAt = DateTime.UtcNow
             };
 
@@ -141,7 +149,7 @@ namespace GraduationProjectService.Services.OrderService
                     .Select(i => i.ProductVariantId!.Value)
                     .ToList();
 
-                var variants = await _ProductVariantRepository.Query()  
+                var variants = await _ProductVariantRepository.Query()
                     .Where(v => variantIds.Contains(v.Id))
                     .ToListAsync();
 
@@ -156,11 +164,100 @@ namespace GraduationProjectService.Services.OrderService
             order.UpdatedAt = DateTime.UtcNow;
 
             await _ProductVariantRepository.SaveAsync();
-             _orderRepository.Update(order);
+            _orderRepository.Update(order);
             await _orderRepository.SaveAsync();
 
         }
 
+    
+   
+        // =======================
+        // ADD TO CART
+        // =======================
+        public async Task<(bool Success, string Message)> AddToCartAsync(int userId, int productVariantId, int quantity)
+        {
+            if (quantity <= 0)
+                return (false, "الكمية غير صحيحة");
+
+            var variant = await _ProductVariantRepository.Query()
+                .FirstOrDefaultAsync(v => v.Id == productVariantId);
+
+            if (variant == null)
+                return (false, "المنتج غير موجود");
+
+            if (variant.Quantity < quantity)
+                return (false, "الكمية المطلوبة غير متوفرة");
+
+            var cart = await _CartRepository.Query()
+                .Include(c => c.CartItems)
+                .FirstOrDefaultAsync(c => c.UserId == userId && c.IsActive);
+
+            if (cart == null)
+            {
+                cart = new Cart
+                {
+                    UserId = userId,
+                    IsActive = true
+                };
+
+                _CartRepository.Add(cart);
+                await _CartRepository.SaveAsync();
+            }
+
+            var cartItem = cart.CartItems
+                .FirstOrDefault(ci => ci.ProductVariantId == productVariantId);
+
+            if (cartItem != null)
+            {
+                if (variant.Quantity < cartItem.Quantity + quantity)
+                    return   (false, "تجاوزت الكمية المتوفرة");
+
+                cartItem.Quantity += quantity;
+            }
+            else
+            {
+                cart.CartItems.Add(new CartItem
+                {
+                    ProductVariantId = productVariantId,
+                    Quantity = quantity,
+                    UnitPrice = variant.Price
+                });
+            }
+           // _CartItemRepository.Add(cartItem);
+            _CartRepository.Update(cart);
+            await _CartRepository.SaveAsync();
+            return (true, "تمت الإضافة إلى السلة");
+        }
+
+        // =======================
+        // REMOVE FROM CART
+        // =======================
+        public async Task<(bool Success, string Message)> RemoveFromCartAsync(int userId, int cartItemId)
+        {
+            var cart = await _CartRepository.Query()    
+                .Include(c => c.CartItems)
+                .FirstOrDefaultAsync(c => c.UserId == userId && c.IsActive);
+
+            if (cart == null)
+                return (false,"السلة غير موجودة");
+
+            var item = cart.CartItems
+                .FirstOrDefault(ci => ci.Id == cartItemId);
+
+            if (item == null)
+                return (false, "العنصر غير موجود في السلة");
+
+            cart.CartItems.Remove(item);
+
+            if (!cart.CartItems.Any())
+            {
+                cart.IsActive = false; // اختياري
+            }
+            _CartRepository.Update(cart);  
+            await _CartRepository.SaveAsync();
+            await _CartItemRepository.SaveAsync();
+            return (false, "تم حذف العنصر من السلة");
+        }
     }
 
 

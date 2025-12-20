@@ -1,15 +1,14 @@
-import { HttpClient } from "@angular/common/http";
-import { Injectable, inject } from "@angular/core";
 import jwtDecode from "jwt-decode";
 import { UserToken } from "../model/register-model";
+import { Injectable } from "@angular/core";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
+
 })
 export class LogedinService {
 
 
-  private http = inject(HttpClient);
   private tokenKey = 'jwtToken'; // مفتاح تخزين التوكن
   getToken(): string | null {
     return localStorage.getItem(this.tokenKey);

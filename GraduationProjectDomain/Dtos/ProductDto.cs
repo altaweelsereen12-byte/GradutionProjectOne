@@ -36,6 +36,8 @@ namespace GraduationProjectDomain.Dtos
         public int Quantity { get; init; }
         public string? Barcode { get; init; }
         public string? ImageUrl { get; init; }
+        public List<VariantOptionDto> VariantOptions { get; set; } = new List<VariantOptionDto>();
+
         public int[] OptionValueIds { get; init; } = Array.Empty<int>();
     }
     public class ProductCreateDto
@@ -73,6 +75,7 @@ namespace GraduationProjectDomain.Dtos
         public int Id { get; set; }
 
         public int OptionId { get; set; }
+        public OptionDto Option { get; set; }
 
         public string Value { get; set; }
     }

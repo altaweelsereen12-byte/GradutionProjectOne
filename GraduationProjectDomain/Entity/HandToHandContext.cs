@@ -26,10 +26,15 @@ namespace GraduationProjectDomain.Entity
         public virtual DbSet<ProductImage>  ProductImages { get; set; }
         public virtual DbSet<Order>  Orders { get; set; }
         public virtual DbSet<OrderItem>   OrderItems { get; set; }
+        public virtual DbSet<CartItem>    CartItems { get; set; }
+        public virtual DbSet<Cart>    Carts { get; set; }
        
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         { 
             modelBuilder.Entity<MainProduct>() .HasQueryFilter(p => !p.IsDeleted);
+            modelBuilder.Entity<SubProduct>() .HasQueryFilter(p => !p.IsDeleted);
+            modelBuilder.Entity<Option>() .HasQueryFilter(p => !p.IsDeleted);
+            modelBuilder.Entity<OptionValue>() .HasQueryFilter(p => !p.IsDeleted);
         }
     }
 }

@@ -31,10 +31,11 @@ namespace GraduationProjectDomain.Dtos.WebDto
     public class ProductDto
     {
         public int Id { get; set; }
-        public string Description { get; set; }
-        public decimal BasePrice { get; set; }
-        public List<ProductImagesDto> ProductImages { get; set; } = new();
-        public SubProductDto SubProduct { get; set; }
+        public string ?Description { get; set; }
+        public string ?Name { get; set; }
+        public decimal ?BasePrice { get; set; }
+        public List<ProductImagesDto>? ProductImages { get; set; } = new();
+        public SubProductDto? SubProduct { get; set; }
     }
 
     public class ProductImagesDto
@@ -46,6 +47,7 @@ namespace GraduationProjectDomain.Dtos.WebDto
     public class SubProductDto
     {
         public int Id { get; set; }
+        public string Name { get; set; }
         public MainProductDto MainProduct { get; set; }
     }
 

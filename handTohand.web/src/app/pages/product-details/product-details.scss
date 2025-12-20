@@ -1,0 +1,270 @@
+$product: #aab79e;
+$text-dark: #2f2f2f;
+$text-muted: #6c6c6c;
+$bg-light: #f8f9f7;
+
+.product-container {
+  max-width: 1000px; // أصغر ليتناسب مع صورة أصغر
+  margin: 50px auto;
+  padding: 30px;
+  background: $bg-light;
+  border-radius: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr; // الصورة أصغر، التفاصيل أعرض قليلاً
+  gap: 40px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.08);
+}
+
+/* Images */
+.image-section {
+  max-width: 360px;
+  margin: auto;
+
+  .product-img {
+    height: 320px; // أصغر
+    object-fit: contain; // يحافظ على الشكل
+    border-radius: 18px;
+    background: white;
+    padding: 8px;
+  }
+
+  .carousel-control-prev-icon,
+  .carousel-control-next-icon {
+    filter: invert(1);
+  }
+}
+
+/* Info */
+.info-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  h1 {
+    font-size: 28px; // أصغر قليلاً
+    color: $text-dark;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .description {
+    font-size: 14px; // أصغر
+    color: $text-muted;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .price {
+    font-size: 24px; // أصغر
+    font-weight: 600;
+    color: $product;
+    margin-bottom: 25px;
+  }
+}
+
+/* Options */
+.options {
+  margin-bottom: 25px;
+
+  h4 {
+    font-size: 14px;
+    color: $text-dark;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .option-values {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+
+    button {
+      padding: 8px 18px; // أصغر
+      border-radius: 25px;
+      border: 1px solid $product;
+      background: white;
+      color: $text-dark;
+      font-size: 13px; // أصغر
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: lighten($product, 35%);
+      }
+
+      &.active {
+        background: $product;
+        color: white;
+        box-shadow: 0 5px 15px rgba($product, 0.4);
+      }
+    }
+  }
+}
+
+/* Quantity */
+.quantity {
+  margin: 20px 0;
+
+  label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: $text-dark;
+  }
+
+  input {
+    width: 80px; // أصغر
+    padding: 8px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 13px;
+
+    &:focus {
+      border-color: $product;
+    }
+  }
+}
+
+/* Error */
+.error {
+  color: #c0392b;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+/* Add to Cart */
+.add-to-cart {
+  margin-top: 10px;
+  padding: 14px 24px; // أصغر قليلاً
+  border-radius: 35px;
+  border: none;
+  background: $product;
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: darken($product, 10%);
+    box-shadow: 0 10px 25px rgba($product, 0.5);
+  }
+
+  &:disabled {
+    background: #d4d4d4;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .product-container {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .image-section .product-img {
+    height: 250px;
+  }
+
+  .info-section h1 {
+    font-size: 24px;
+  }
+
+  .price {
+    font-size: 22px;
+  }
+}
+/* OPTIONS */
+.options {
+  margin-bottom: 20px;
+
+  h4 {
+    font-size: 13px; // أصغر
+    color: $text-dark;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .option-values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px; // مسافة أصغر بين الأزرار
+
+    button {
+      padding: 6px 14px; // أصغر من قبل
+      border-radius: 20px;
+      border: 1px solid $product;
+      background: white;
+      color: $text-dark;
+      font-size: 12px; // أصغر
+      cursor: pointer;
+      transition: all 0.25s ease;
+
+      &:hover {
+        background: lighten($product, 35%);
+      }
+
+      &.active {
+        background: $product;
+        color: white;
+        box-shadow: 0 4px 12px rgba($product, 0.4);
+      }
+    }
+  }
+}
+
+/* Add to Cart Button */
+.add-to-cart {
+  margin-top: 12px;
+  padding: 12px 20px; // أصغر
+  border-radius: 28px; // أصغر قليلاً
+  border: none;
+  background: $product;
+  color: white;
+  font-size: 14px; // أصغر
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+
+  &:hover {
+    background: darken($product, 10%);
+    box-shadow: 0 8px 20px rgba($product, 0.5);
+  }
+
+  &:disabled {
+    background: #d4d4d4;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+}
+
+/* Quantity Input */
+.quantity {
+  margin: 15px 0;
+
+  label {
+    font-size: 12px;
+  }
+
+  input {
+    width: 70px; // أصغر
+    padding: 6px;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .option-values button {
+    padding: 5px 12px;
+    font-size: 11px;
+  }
+
+  .add-to-cart {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+}

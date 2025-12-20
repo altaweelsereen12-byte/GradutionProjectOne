@@ -1,6 +1,7 @@
 import {  Routes } from '@angular/router';
 import { HomeComponent } from './pages/home.component/home.component';
 import { Shop } from './pages/shop/shop';
+import { ProductDetails } from './pages/product-details/product-details';
 
 export const routes: Routes = [
   {
@@ -18,7 +19,30 @@ export const routes: Routes = [
           import('./pages/home.component/home.component').then((c) => c.HomeComponent)
       },
       ]
+  },{
+    path: 'productDetails/:id',
+    loadComponent: () =>
+      import('./pages/product-details/product-details')
+        .then(c => c.ProductDetails)
+  },{
+    path: 'cart',
+    loadComponent: () =>
+      import('./pages/cart/cart')
+        .then(c => c.Cart)
+  }
+  ,{
+    path: 'checkout',
+    loadComponent: () =>
+      import('./pages/checkout/checkout')
+        .then(c => c.Checkout)
   },
+  {
+    path: 'profile',
+    loadComponent: () =>
+      import('./pages/user-profile/user-profile')
+        .then(c => c.UserProfile)
+  },
+
   {
     path: '',
     component: Shop, // ← أول صفحة تفتح
@@ -31,5 +55,5 @@ export const routes: Routes = [
       }
       ]
   },
-  // صفحات ثانية
+ 
 ];

@@ -207,7 +207,56 @@ namespace ControlPanleAPI.Controllers
                         Id = v.Id,
                         SKU = v.SKU,
                         Price = v.Price,
+                        Barcode=v.Barcode,
                         Quantity = v.Quantity
+                    }),
+                    OptionValueIds = p.ProductOptionValues.Select(pov => pov.OptionValueId)
+                }).FirstOrDefaultAsync();
+
+            if (product == null) return NotFound();
+            return Ok(product);
+        }
+        [HttpGet]
+        [Route("GetProductUser/{id}")]//name api
+        public async Task<IActionResult> GetProductUser(int id)
+        {
+            var product = await _ProductsRepository.Query()
+                .Where(p => p.Id == id)
+                .Select(p => new ProductResultItemDto
+                {
+                    Id = p.Id,
+                    Name = p.Name,
+                    Description = p.Description,
+                    BasePrice = p.BasePrice,
+                    SubProduct = p.SubProduct.Id,
+                    SubProductResult = p.Adapt<SubProductrResultDto>(),
+                    Images = p.ProductImages.Adapt<List<ImageBase64Dto>>(),
+
+                    Variants = p.Variants.Select(v => new VariantDto
+                    {
+                        Id = v.Id,
+                        SKU = v.SKU,
+                        Price = v.Price,
+                        Barcode=v.Barcode,
+                        Quantity = v.Quantity,
+                        VariantOptions=v.VariantOptions.Select(x=>new VariantOptionDto
+                        {
+                            OptionValue=new OptionValueDto
+                            {
+                                Id=x.OptionValue.Id,
+                                Value=x.OptionValue.Value,
+                                Option=x.OptionValue.Option.Adapt<OptionDto>(),
+                                OptionId=x.OptionValue.OptionId
+
+                            },
+                            VariantId=x.VariantId,
+                            Id=x.Id,
+                            OptionValueId=x.OptionValueId
+
+                            
+                            
+
+                        }).ToList(),
                     }),
                     OptionValueIds = p.ProductOptionValues.Select(pov => pov.OptionValueId)
                 }).FirstOrDefaultAsync();

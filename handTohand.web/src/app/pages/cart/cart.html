@@ -1,0 +1,143 @@
+<div class="hero">
+  <div class="container">
+    <div class="row justify-content-between">
+      <div class="col-lg-5">
+        <div class="intro-excerpt">
+          <h1>
+            <img src="assets/images/cc1.png" class="img-fluid" />
+          </h1>
+          <p class="mb-4">Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique.</p>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="hero-img-wrap">
+          <img src="assets/images/c1.png" class="img-fluid" width="450" height="450" />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="untree_co-section before-footer-section">
+  <div class="containerProduct">
+    <div class="row mb-5">
+      <form class="col-md-12">
+        <div class="site-blocks-table">
+          <table class="table">
+            <thead>
+              <tr>
+                <th class="product-thumbnail">Image</th>
+                <th class="product-name">Product</th>
+                <th class="product-price">Price</th>
+                <th class="product-quantity">Quantity</th>
+                <th class="product-total">Total</th>
+                <th class="product-remove">Remove</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of cartItems">
+                <td class="product-thumbnail">
+                  <div class="carousel slide"
+                       [id]="'carousel' + item.productVariant.product.id"
+                       data-bs-ride="carousel">
+
+                    <div class="carousel-inner">
+                      <div class="carousel-item"
+                           *ngFor="let img of item.productVariant.product.productImages; let first = first"
+                           [class.active]="first">
+                        <img [src]="getImageUrl(img.imageUrl)"
+                             class="d-block w-100 product-img" />
+                      </div>
+                    </div>
+
+                    <button class="carousel-control-prev"
+                            type="button"
+                            [attr.data-bs-target]="'#carousel' +  item.productVariant.product.id"
+                            data-bs-slide="prev">
+                      <span class="carousel-control-prev-icon"></span>
+                    </button>
+
+                    <button class="carousel-control-next"
+                            type="button"
+                            [attr.data-bs-target]="'#carousel' + item.productVariant.product.id"
+                            data-bs-slide="next">
+                      <span class="carousel-control-next-icon"></span>
+                    </button>
+                  </div>
+
+                  <!--<img [src]="item.productVariant.product.productImages[0]?.imageUrl" >-->
+                </td>
+                <td class="product-name">
+                  <h2 class="h5 text-black">{{ item.productVariant.product.name }}</h2>
+                  <div class="mt-1">
+                    <span *ngFor="let vo of item.productVariant.variantOptions" class="badge bg-secondary me-1">
+                      {{ vo.optionValue.option?.name }}: {{ vo.optionValue.value }}
+                    </span>
+                  </div>
+                </td>
+                <td>{{ item.unitPrice  }}</td>
+                <td>
+                  <div class="input-group mb-3 d-flex align-items-center quantity-container" style="max-width: 120px;">
+                    <div class="input-group-prepend">
+                      <button type="button" class="btn btn-outline-black decrease" (click)="decreaseQuantity(item)">−</button>
+                    </div>
+                    <input type="text" class="form-control text-center quantity-amount" [value]="item.quantity" readonly>
+                    <div class="input-group-append">
+                      <button type="button" class="btn btn-outline-black increase" (click)="increaseQuantity(item)">+</button>
+                    </div>
+                  </div>
+                </td>
+                <td>{{ (item.unitPrice * item.quantity)  }}</td>
+                <td><button class="btn btn-danger text-danger" (click)="removeItem(item)">X</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </form>
+    </div>
+
+    <!-- Bottom Buttons and Coupon -->
+    <div class="row">
+      <div class="col-md-6">
+        <div class="row mb-5">
+          <div class="col-md-6 mb-3 mb-md-0">
+            <button class="btn btn-black btn-sm btn-block" type="button" (click)="updateAllCartItems()">Update Cart</button>
+          </div>
+          <div class="col-md-6">
+            <button class="btn btn-outline-black btn-sm btn-block" type="button">Continue Shopping</button>
+          </div>
+        </div>
+       
+      </div>
+
+      <!-- Cart Totals -->
+      <div class="col-md-6 pl-5">
+        <div class="row justify-content-end">
+          <div class="col-md-7">
+            <div class="row">
+              <div class="col-md-12 text-right border-bottom mb-5">
+                <h3 class="text-black h4 text-uppercase">Cart Totals</h3>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-md-6"><span class="text-black">Subtotal</span></div>
+              <div class="col-md-6 text-right"><strong class="text-black">{{ subtotal  }}</strong></div>
+            </div>
+            <div class="row mb-5">
+              <div class="col-md-6"><span class="text-black">Total</span></div>
+              <div class="col-md-6 text-right"><strong class="text-black">{{ subtotal }}</strong></div>
+            </div>
+            <div class="row">
+              <div class="col-md-12">
+                <button class="btn btn-black btn-lg py-3 btn-block">Proceed To Checkout</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

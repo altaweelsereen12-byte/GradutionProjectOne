@@ -1,3 +1,4 @@
+import { VariantOptionsModel } from "../model/register-model";
 
 
 export class MainProductsModel {
@@ -75,6 +76,7 @@ export class VariantDto {
   barcode?: string;
   imageUrl?: string;
   optionValueIds: number[];
+  variantOptions: VariantOptionsModel[]=[]
 }
 
 export class ProductCreateDto {

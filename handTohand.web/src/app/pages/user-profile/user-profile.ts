@@ -1,0 +1,201 @@
+import { HttpClient, HttpClientModule, HttpHeaders } from '@angular/common/http';
+import { Component, inject } from '@angular/core';
+import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+import { LogedinService } from '../../services/logedin.service';
+import { NgxSliderModule } from '@angular-slider/ngx-slider';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NzSpinModule } from 'ng-zorro-antd/spin';
+import { OrderModel, OrderItemModel, PagedOrdersModel } from '../../model/order-model';
+import Swal from 'sweetalert2';
+
+@Component({
+  selector: 'app-user-profile',
+  imports: [RouterModule, FormsModule, NzSpinModule, HttpClientModule, CommonModule, NgxSliderModule],
+  templateUrl: './user-profile.html',
+  styleUrl: './user-profile.scss',
+  standalone: true
+})
+export class UserProfile {
+  private http = inject(HttpClient);
+  toastr = inject(ToastrService);
+  route = inject(ActivatedRoute);
+  loggedInService = inject(LogedinService);
+  isLoadingSearch: boolean = false;
+  activeTab: 'profile' | 'orders' = 'profile';
+  showModal = false;
+  Math = Math; // ⚠️ أضف هذا السطر
+
+  orders: OrderModel[] = [];
+  selectedOrderItems: OrderItemModel[] = [];
+  showItemsModal = false;
+  page = 1;
+  pageSize = 10;
+  totalCount = 0;
+  user: any;
+
+  editUser:any;
+  showInvoiceModal = false;
+  selectedOrderForInvoice: any = null;
+
+
+
+  ngOnInit(): void {
+    this.loadProfile();
+    this.loadOrders();
+  }
+  getStatusText(status: number): string {
+    switch (status) {
+      case 1: return 'Pending';
+      case 2: return 'Processing';
+      case 3: return 'Shipped';
+      case 4: return 'Delivered';
+      case 5: return 'Cancelled';
+      default: return 'Unknown';
+    }
+  }
+  openItemsModal(orderId: number) {
+    this.isLoadingSearch = true;
+
+    this.http.get<OrderItemModel[]>(`https://localhost:44343/api/orders/${orderId}/items`)
+      .subscribe(items => {
+        this.isLoadingSearch = false;
+
+        this.selectedOrderItems = items;
+        this.showItemsModal = true;
+      });
+  }
+  closeItemsModal() {
+    this.showItemsModal = false;
+    this.selectedOrderItems = [];
+  }
+  openInvoiceModal(order: any) {
+    this.selectedOrderForInvoice = order;
+    this.isLoadingSearch = true;
+
+    this.http.get<OrderItemModel[]>(`https://localhost:44343/api/orders/${order.id}/items`)
+      .subscribe(items => {
+        this.isLoadingSearch = false;
+
+        this.selectedOrderItems = items;
+      });
+    this.showInvoiceModal = true;
+  }
+
+  closeInvoiceModal() {
+    this.selectedOrderForInvoice = null;
+    this.showInvoiceModal = false;
+  }
+  loadProfile() {
+    const token = this.loggedInService.getToken();
+
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`
+    });
+
+    this.http.get(`https://localhost:44343/api/cart/userDetails`, {
+      headers: headers,
+    }).subscribe({
+      next: (res: any) => {
+        this.user = res;
+       
+      },
+      error: () => {
+        this.toastr.error('فشل تحميل ');
+      }
+    });
+  }
+
+  loadOrders() {
+    const token = this.loggedInService.getToken();
+
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`
+    });
+    this.http.get<PagedOrdersModel>(`https://localhost:44343/api/orders/userOrders?page=${this.page}&pageSize=${this.pageSize}`,
+      { headers: headers })
+      .subscribe(res => {
+
+        this.orders = res.orders;
+        this.totalCount = res.totalCount;
+      });
+  }
+  onPageChange(newPage: number) {
+    this.page = newPage;
+    this.loadOrders();
+  }
+  openEditModal() {
+    this.editUser = { ...this.user };
+    this.showModal = true;
+  }
+
+  closeModal() {
+    this.showModal = false;
+  }
+  changeStatus(orderId: number, status: number) {
+    if (status === 5) { // Cancelled
+      Swal.fire({
+        title: 'Cancel Order',
+        input: 'text',
+        inputLabel: 'Reason for cancellation',
+        inputPlaceholder: 'Enter reason here...',
+        showCancelButton: true,
+        confirmButtonText: 'Submit',
+        cancelButtonText: 'Cancel',
+        inputValidator: (value) => {
+          return value ? undefined : 'You must enter a reason!';
+        }
+      }).then((result) => {
+        if (result.isConfirmed) {
+          const cancelReason = result.value;
+
+          this.isLoadingSearch = true;
+
+          this.http.put(`https://localhost:44343/api/orders/updateOrderStatus/${orderId}`, { status, cancelReason }).subscribe(() => {
+            this.isLoadingSearch = false;
+
+            this.toastr.success('Updated successfully ✔️')
+            this.loadOrders();
+          }, err => {
+            this.isLoadingSearch = false;
+
+            this.toastr.success('Error Updating Status', err.error?.message);
+          });
+        }
+      });
+    } else {
+      Swal.fire({
+        title: 'Are you sure?',
+        text: "You , Want To Update Order Satus !",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Yes, delete it!'
+      }).then((result:any) => {
+        this.isLoadingSearch = true;
+
+        // الحالات الأخرى
+        this.http.put(`https://localhost:44343/api/orders/updateOrderStatus/${orderId}`, { status }).subscribe(() => {
+          this.isLoadingSearch = false;
+
+          this.toastr.success('Updated successfully ✔️')
+          this.loadOrders();
+        }, err => {
+          this.isLoadingSearch = false;
+
+          this.toastr.success('Error Updating Status', err.error?.message);
+        });
+      }
+      )
+    }
+  }
+
+  saveProfile() {
+    //this.userService.updateProfile(this.editUser).subscribe(() => {
+    //  this.user = { ...this.editUser };
+    //  this.closeModal();
+    //});
+  }
+}
