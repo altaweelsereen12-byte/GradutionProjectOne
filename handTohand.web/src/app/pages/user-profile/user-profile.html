@@ -7,14 +7,14 @@
       <div class="col-lg-5">
         <div class="intro-excerpt">
           <h1>
-            <img src="assets/images/shop.png" class="img-fluid" />
+            <img src="assets/images/pf1.png" class="img-fluid" />
           </h1>
           <p class="mb-4">Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique.</p>
         </div>
       </div>
       <div class="col-lg-7">
         <div class="hero-img-wrap">
-          <img src="assets/images/shop1.png" class="img-fluid" />
+          <img src="assets/images/pf.png" class="img-fluid" />
         </div>
       </div>
     </div>
@@ -101,6 +101,7 @@
                   <th>Total</th>
                   <th>Status</th>
                   <th>Date</th>
+           
                   <th class="text-center">Actions</th>
                 </tr>
               </thead>
@@ -123,11 +124,12 @@
                     </span>
                   </td>
                   <td>{{ order.createdAt | date:'short' }}</td>
+                 
                   <td class="text-center">
-                    <button class="btn btn-link m-2" (click)="openItemsModal(order.id)">
+                    <button class="btn btn-link m-2" (click)="openItemsModal(order.id,order)">
                       <i class="fa fa-eye"></i>
                     </button>
-                    <button class="btn btn-link m-2" (click)="openInvoiceModal(order)">
+                    <button class="btn btn-link m-2" (click)="openInvoiceModal(order)"*ngIf="order.status != 5">
                       <i class="fa fa-receipt"></i>
                     </button>
 
@@ -181,7 +183,7 @@
               <input class="form-control"
                      name="username"
                      [(ngModel)]="editUser.username"
-                     required />
+                     required disabled/>
             </div>
 
             <div class="mb-3">
@@ -196,10 +198,16 @@
               <label>Phone</label>
               <input class="form-control"
                      name="mobileNumber"
-                     [(ngModel)]="editUser.mobileNumber" />
+                     type="tel"
+                     pattern="[0-9]{0,15}"     
+              inputmode="numeric"       
+              maxlength="15"
+              placeholder="Enter mobile number"
+              [(ngModel)]="editUser.mobileNumber"reqired />
+
             </div>
             <div class="mb-3">
-              <label>Phone</label>
+              <label>Address</label>
               <input class="form-control"
                      name="address"
                      [(ngModel)]="editUser.address" />
@@ -236,6 +244,55 @@
           <button type="button" class="btn-close btn-close-white" (click)="closeItemsModal()"></button>
         </div>
         <div class="modal-body">
+          <div class="row">
+            <div class="card-body-elegant">
+
+              <div class="info-row">
+                <span>Country</span>
+                <p>Jordan</p>
+              </div>
+              <div class="info-row">
+                <span>state</span>
+                <p>{{ selectedOrderForOrder?.state }}</p>
+              </div>
+
+              <div class="info-row">
+                <span>Postal</span>
+                <p>{{ selectedOrderForOrder?.postal }}</p>
+              </div>
+
+              <div class="info-row">
+                <span>Currency</span>
+                <p>JD</p>
+              </div>
+
+              <div class="info-row">
+                <span>Address</span>
+                <p>{{ selectedOrderForOrder?.shoppingAddress }}</p>
+              </div>
+              <div class="info-row">
+                <span>Order Note</span>
+                <p>{{ selectedOrderForOrder?.orderNote }}</p>
+              </div>
+
+       
+              <div class="info-row">
+                <span>cancelled At</span>
+                <p>{{selectedOrderForOrder?.cancelledAt | date:'short'}}</p>
+              </div>
+
+              <div class="info-row">
+                <span>cancelled By</span>
+                <p>{{selectedOrderForOrder?.cancelledBy }}</p>
+              </div>
+
+              <div class="info-row">
+                <span>cancel Reason</span>
+                <p>{{ selectedOrderForOrder?.cancelReason }}</p>
+              </div>
+           
+            </div>
+          </div>
           <table class="table table-sm table-striped align-middle mb-0">
             <thead class="table-light">
               <tr>
@@ -290,9 +347,9 @@
             <div class="invoice-header d-flex justify-content-between align-items-center">
               <img src="assets/images/logo1.png" alt="Logo" class="invoice-logo" />
               <div class="invoice-info text-end">
-                <div>رقم الطلب: {{ selectedOrderForInvoice.orderNumber }}</div>
-                <div>التاريخ: {{ selectedOrderForInvoice.createdAt | date:'short' }}</div>
-                <div>العميل: {{ selectedOrderForInvoice.userName }}</div>
+                <div>رقم الطلب: {{ selectedOrderForInvoice?.orderNumber }}</div>
+                <div>التاريخ: {{ selectedOrderForInvoice?.createdAt | date:'short' }}</div>
+                <div>العميل: {{ selectedOrderForInvoice?.userName }}</div>
               </div>
             </div>
 

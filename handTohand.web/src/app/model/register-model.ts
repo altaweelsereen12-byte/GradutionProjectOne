@@ -30,6 +30,7 @@ export class UserToken {
   role: string;         // role
   exp?: number;         // optional: expiry
   given_name: string//role
+  name:string
 }
 
 export class topProduct {

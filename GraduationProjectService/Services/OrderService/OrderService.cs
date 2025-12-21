@@ -98,9 +98,14 @@ namespace GraduationProjectService.Services.OrderService
 
             try
             {
+                var cart = _CartRepository.Query().Where(x => x.UserId == request.UserId).FirstOrDefault();
+      
                 _orderRepository.Add(order);
                 await _orderRepository.SaveAsync();
-
+                if (cart != null)
+                    cart.IsActive = false;
+                _CartRepository.Update(cart);
+                await _CartRepository.SaveAsync();
             }
             catch
             {
@@ -239,24 +244,24 @@ namespace GraduationProjectService.Services.OrderService
                 .FirstOrDefaultAsync(c => c.UserId == userId && c.IsActive);
 
             if (cart == null)
-                return (false,"السلة غير موجودة");
+                return (false,"cart not exisit");
 
             var item = cart.CartItems
                 .FirstOrDefault(ci => ci.Id == cartItemId);
 
             if (item == null)
-                return (false, "العنصر غير موجود في السلة");
+                return (false, "item not exist");
 
-            cart.CartItems.Remove(item);
-
+            //cart.CartItems.Remove(item);
+            _CartItemRepository.Delete(item);
             if (!cart.CartItems.Any())
             {
                 cart.IsActive = false; // اختياري
             }
-            _CartRepository.Update(cart);  
+             _CartRepository.Update(cart);
             await _CartRepository.SaveAsync();
             await _CartItemRepository.SaveAsync();
-            return (false, "تم حذف العنصر من السلة");
+            return (false, "item has been deleted successfully");
         }
     }
 

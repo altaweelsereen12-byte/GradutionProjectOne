@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NzSpinModule } from 'ng-zorro-antd/spin';
 import jwtDecode from 'jwt-decode';
+declare var tns: any;
 
 @Component({
   selector: 'app-home.component',
@@ -24,7 +25,7 @@ export class HomeComponent {
   isLogged: boolean = false;
   private tokenKey = 'jwtToken'; // مفتاح تخزين التوكن
   topProducts: topProduct[]=[]
-
+  mainProducts: any;
   ngOnInit() {
     this.user = this.getLoggedInUser();
     if (this.user != null && this.user.sub) {
@@ -33,6 +34,7 @@ export class HomeComponent {
     console.log(" this.user")
     console.log(this.user)
     this.getTopProduct()
+    this.getMainProduct();
   }
   isLogin = true;
   isforgot = false;
@@ -45,14 +47,40 @@ export class HomeComponent {
 
   toggleAuth() {
     this.isforgot = false;
-
+    this.isChangeTrue = false;
     this.isLogin = !this.isLogin;
   }
   toggleForgotPass() {
     this.isforgot = !this.isforgot
+    this.isLogin = false;
+    this.isChangeTrue = false;
+
 
   }
+  getMainProduct() {
+    this.isLoadingSearch = true;
 
+    this.http
+      .get<any>('https://localhost:44343/api/products/mainProductListForUser')
+      .subscribe(res => {
+        this.isLoadingSearch = false;
+
+        this.mainProducts = res;
+        
+      });
+  }
+  ngAfterViewInit(): void {
+    tns({
+      container: '.testimonial-slider',
+      items: 1,
+      slideBy: 'page',
+      autoplay: false,
+      controls: true,
+      controlsContainer: '#testimonial-nav',
+      nav: false, // إذا لا تريد النقاط تحت الـ slider
+      autoplayButtonOutput: false
+    });
+  }
   register() {
     if (this.registerModel.password !== this.registerModel.confirmPassword) {
       this.toastr.error("Passwords do not match!")
@@ -69,7 +97,7 @@ export class HomeComponent {
           if (res != null && res.success) {
 
             this.isLogin = true;
-            this.toastr.error(res.message)
+            this.toastr.success(res.message)
 
           } else {
             this.isLoadingSearch = false;
@@ -122,7 +150,7 @@ export class HomeComponent {
           if (res != null && res.success && res.token) {
             localStorage.setItem(this.tokenKey, res.token); // حفظ التوكن بعد تسجيل الدخول
 
-            this.router.navigate(['/home']); // change to your route
+            window.location.reload();
           } else {
             this.isLoadingSearch = false;
 
@@ -138,6 +166,12 @@ export class HomeComponent {
       });
 
 
+  }
+  reloadRoute() {
+    const currentUrl = this.router.url;
+    this.router.navigateByUrl('/home', { skipLocationChange: true }).then(() => {
+      this.router.navigateByUrl(currentUrl);
+    });
   }
 
 

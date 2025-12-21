@@ -2,6 +2,7 @@
 
 using GraduationProjectService.Services.AuthService;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 using System.Threading.Tasks;
 
 namespace ControlPanleAPI.Controllers
@@ -22,6 +23,18 @@ namespace ControlPanleAPI.Controllers
         public async Task<IActionResult> Register([FromBody] UserRegisterDto dto)
         {
             var (success, message) = await _userAuthService.Register(dto);
+
+            return Ok(new { message = message, success = success }); // HTTP 200
+
+        }
+   
+        // ========================= Register User =========================
+        [HttpPost("updateProfile")]
+        public async Task<IActionResult> updateProfile([FromBody] UserDto dto)
+        {
+            int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+            dto.Id = userId;
+            var (success, message) = await _userAuthService.UpdateUser(dto);
 
             return Ok(new { message = message, success = success }); // HTTP 200
 

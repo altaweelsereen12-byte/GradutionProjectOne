@@ -1,6 +1,6 @@
 import { HttpClient, HttpClientModule, HttpHeaders } from '@angular/common/http';
 import { Component, inject } from '@angular/core';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { LogedinService } from '../../services/logedin.service';
 import { NgxSliderModule } from '@angular-slider/ngx-slider';
@@ -20,8 +20,11 @@ export class Checkout {
   toastr = inject(ToastrService);
   route = inject(ActivatedRoute);
   loggedInService = inject(LogedinService);
+  router = inject(Router);
+
   user: any;
   cartItems: any[] = [];
+  isLoadingSearch = false;
 
   subtotal: number = 0;
   ngOnInit(): void {
@@ -72,16 +75,22 @@ export class Checkout {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`
     });
+    this.isLoadingSearch = true;
 
     this.http.post(`https://localhost:44343/api/orders/create`, orderData, {
       headers: headers
     }).subscribe({
       next: (res: any) => {
-        this.toastr.success("order Created Successfully");
+        this.isLoadingSearch = false;
+
+        this.toastr.success("your order has been created successfully");
+        this.router.navigate(['/profile']); // أو أي route تاني
 
       },
       error: () => {
-        this.toastr.error('فشل تحميل ');
+        this.isLoadingSearch = false;
+
+        this.toastr.error('failed to create the order , try again later  ');
       }
     });
 
@@ -94,11 +103,14 @@ export class Checkout {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`
     });
+    this.isLoadingSearch = true;
 
     this.http.get(`https://localhost:44343/api/cart/userDetails`, {
       headers: headers,
     }).subscribe({
       next: (res: any) => {
+        this.isLoadingSearch = false;
+
         this.user = res;
         this.checkoutModel.firstName = this.user.firstName;
         this.checkoutModel.lastName = this.user.lastName;
@@ -106,7 +118,9 @@ export class Checkout {
         this.checkoutModel.email = this.user.email;
       },
       error: () => {
-        this.toastr.error('فشل تحميل ');
+        this.isLoadingSearch = false;
+
+        this.toastr.error('faild to load data,try again later ');
       }
     });
   }
@@ -116,17 +130,22 @@ export class Checkout {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`
     });
+    this.isLoadingSearch = true;
 
     this.http.get(`https://localhost:44343/api/cart/cartItem`, {
       headers: headers,
     }).subscribe({
       next: (res: any) => {
+        this.isLoadingSearch = false;
+
         this.cartItems = res.items || []; // استخراج العناصر من الـ object
         console.log(this.cartItems);
         this.calculateSubtotal()
       },
       error: () => {
-        this.toastr.error('فشل تحميل السلة');
+        this.isLoadingSearch = false;
+
+        this.toastr.error('failed to load cart, try again later');
       }
     });
   }

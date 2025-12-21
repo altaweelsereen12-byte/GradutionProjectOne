@@ -34,7 +34,7 @@ export class NavbarComponent {
   private tokenKey = 'jwtToken'; // مفتاح تخزين التوكن
   toggleAuth() {
     this.isforgot = false;
-
+    this.isChangeTrue = false;
     this.isLogin = !this.isLogin;
   }
   toggleForgotPass() {
@@ -149,6 +149,8 @@ export class NavbarComponent {
   }
   logout() {
     localStorage.removeItem(this.tokenKey);
+    window.location.reload();
+
   }
 
 

@@ -40,12 +40,16 @@
               "node_modules/ngx-toastr/toastr.css",
               "node_modules/ng-zorro-antd/ng-zorro-antd.min.css",
               "node_modules/@fortawesome/fontawesome-free/css/all.min.css",
-              "node_modules/swiper/swiper-bundle.min.css"
+              "node_modules/swiper/swiper-bundle.min.css",
+
+
 
 
             ],
             "scripts": [
               "src/assets/js/bootstrap.bundle.min.js",
+              "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js",
+
               "src/assets/js/tiny-slider.js",
               "src/assets/js/custom.js"
             ]

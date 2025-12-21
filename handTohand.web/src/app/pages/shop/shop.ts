@@ -2,7 +2,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { NzSpinModule } from 'ng-zorro-antd/spin';
 import { NgxSliderModule, Options } from '@angular-slider/ngx-slider';
 import { ToastrService } from 'ngx-toastr';
@@ -25,11 +25,13 @@ export class Shop implements OnInit {
   page: number = 1;
   toastr = inject(ToastrService);
   isLoadingSearch = false;
+  route = inject(ActivatedRoute);
 
   product: ProductCreateDto = new ProductCreateDto();
   imagePreviews: string[] = [];
-  route: any;
+  router: any;
   id: number;
+  subId: number;
   subProducts: SubProductsModel[]
   isFilterOpen = false;
   private http = inject(HttpClient);
@@ -69,9 +71,34 @@ export class Shop implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
-    this.loadProducts();
+
+
+
+    this.route.paramMap.subscribe(params => {
+      const id = parseInt(params.get('id') ?? '0', 10);
+      console.log("lflfs")
+      console.log(id)
+      this.subId = id;
+    });
+
+    console.log("lflfs")
+    console.log(this.subId)
+    if (this.subId) {
+      this.filters = new SearchFilterModel();
+      this.filters.subProduct = this.subId;
+      this.filters.page = 1;
+
+      this.loadProducts();
+    } else {
+      this.filters = new SearchFilterModel();
+      this.filters.page = 1;
+
+      this.loadProducts();
+
+    }
     this.loadAllOptions();
     this.AllsubProducts();
+    
   }
   loadAllOptions() {
     // مثال: جلب الخيارات من API

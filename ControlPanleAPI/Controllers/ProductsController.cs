@@ -97,7 +97,7 @@ namespace ControlPanleAPI.Controllers
         }
         [HttpPost]
         [Route("searchUser")]//name api
-        public async Task<IActionResult> SearchUser([FromQuery] ProductSearchDto dto)
+        public async Task<IActionResult> SearchUser([FromBody] ProductSearchDto dto)
         {
             var (products, total) = await _ProductsService.SearchProductsAsyncUser(dto);
 
@@ -229,7 +229,16 @@ namespace ControlPanleAPI.Controllers
                     Description = p.Description,
                     BasePrice = p.BasePrice,
                     SubProduct = p.SubProduct.Id,
-                    SubProductResult = p.Adapt<SubProductrResultDto>(),
+                    SubProductResult = new SubProductrResultDto
+                    {
+                        Id=p.SubProduct.Id,
+                        Name=p.SubProduct.Name,
+                        MainProduct=new MainProductsDto
+                        {
+                            Id=p.SubProduct.MainProduct.Id,
+                            Name=p.SubProduct.MainProduct.Name
+                        }
+                    },
                     Images = p.ProductImages.Adapt<List<ImageBase64Dto>>(),
 
                     Variants = p.Variants.Select(v => new VariantDto
@@ -287,6 +296,37 @@ namespace ControlPanleAPI.Controllers
             {
                 Id = x.Id,
                 Name = x.Name,
+                Description=x.Description
+            });
+
+
+            return Ok(option);
+        }
+ 
+        [HttpGet]
+        [Route("mainProductListForUser")]//name api
+        public async Task<IActionResult> mainProductListForUser()
+        {
+            var option = _MainProductRepository.Query().Select(x => new MainProductsDto
+            {
+                Id = x.Id,
+                Name = x.Name,
+                Description=x.Description
+            }).Take(3).ToList();
+
+
+            return Ok(option);
+        }
+    
+        [HttpGet]
+        [Route("getSubProductListbyMain/{id}")]//name api
+        public async Task<IActionResult> MainProductList(int id)
+        {
+            var option = _SubProductRepository.Query().Where(x=>x.MainProductId==id).Select(x => new MainProductsDto
+            {
+                Id = x.Id,
+                Name = x.Name,
+                Description=x.Description
             });
 
 

@@ -9,6 +9,9 @@ export class OrderModel {
   status: number;
   createdAt: string;
   orderItems?: OrderItemModel[];
+  cancelledAt: Date;
+  cancelledBy: string;
+  cancelReason: string;
 }
 
 export class OrderItemModel {

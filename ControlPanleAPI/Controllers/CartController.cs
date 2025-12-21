@@ -126,7 +126,7 @@ namespace ControlPanleAPI.Controllers
         [HttpDelete("remove/{cartItemId}")]
         public async Task<IActionResult> RemoveFromCart(int cartItemId)
         {
-            int userId = int.Parse(User.FindFirst("UserId")!.Value);
+            int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
             var (success, message) = await _orderService.RemoveFromCartAsync(userId, cartItemId);
 
             var result = await _orderService.RemoveFromCartAsync(userId, cartItemId);

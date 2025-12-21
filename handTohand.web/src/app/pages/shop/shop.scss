@@ -210,3 +210,17 @@ nz-spin {
   max-height: 300px;
   margin-top: 6px;
 }
+.empty-cart-text {
+  font-size: 1rem;
+  color: #6c757d;
+}
+.empty-cart-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #3b5d50; /* matches your navbar color */
+}
+.empty-cart-img {
+  width: px;
+  max-width: 100%;
+  opacity: 0.8;
+}

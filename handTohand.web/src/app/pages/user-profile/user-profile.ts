@@ -38,6 +38,7 @@ export class UserProfile {
   editUser:any;
   showInvoiceModal = false;
   selectedOrderForInvoice: any = null;
+  selectedOrderForOrder: any ;
 
 
 
@@ -55,9 +56,9 @@ export class UserProfile {
       default: return 'Unknown';
     }
   }
-  openItemsModal(orderId: number) {
+  openItemsModal(orderId: number,order:any) {
     this.isLoadingSearch = true;
-
+    this.selectedOrderForOrder = order;
     this.http.get<OrderItemModel[]>(`https://localhost:44343/api/orders/${orderId}/items`)
       .subscribe(items => {
         this.isLoadingSearch = false;
@@ -93,16 +94,19 @@ export class UserProfile {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`
     });
+    this.isLoadingSearch = true;
 
     this.http.get(`https://localhost:44343/api/cart/userDetails`, {
       headers: headers,
     }).subscribe({
       next: (res: any) => {
+        this.isLoadingSearch = false;
+
         this.user = res;
        
       },
       error: () => {
-        this.toastr.error('فشل تحميل ');
+        this.toastr.error('failed to load data, try again later');
       }
     });
   }
@@ -113,9 +117,12 @@ export class UserProfile {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`
     });
+    this.isLoadingSearch = true;
+
     this.http.get<PagedOrdersModel>(`https://localhost:44343/api/orders/userOrders?page=${this.page}&pageSize=${this.pageSize}`,
       { headers: headers })
       .subscribe(res => {
+        this.isLoadingSearch = false;
 
         this.orders = res.orders;
         this.totalCount = res.totalCount;
@@ -193,9 +200,22 @@ export class UserProfile {
   }
 
   saveProfile() {
-    //this.userService.updateProfile(this.editUser).subscribe(() => {
-    //  this.user = { ...this.editUser };
-    //  this.closeModal();
-    //});
+    this.isLoadingSearch = true;
+    const token = this.loggedInService.getToken();
+
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`
+    });
+    this.http.post(`https://localhost:44343/api/UserAuth/updateProfile`, this.editUser, { headers: headers }).subscribe(() => {
+      this.isLoadingSearch = false;
+
+      this.toastr.success('Updated successfully ✔️')
+      this.loadProfile();
+      this.showModal = false;
+    }, err => {
+      this.isLoadingSearch = false;
+
+      this.toastr.success('Error Updating Status', err.error?.message);
+    });
   }
 }

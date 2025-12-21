@@ -1,3 +1,6 @@
+<div *ngIf="isLoadingSearch" class="loader-overlay">
+  <nz-spin nzSize="large"></nz-spin>
+</div>
 <div class="hero">
   <div class="container">
     <div class="row justify-content-between">
@@ -20,7 +23,7 @@
 
 
 <div class="untree_co-section before-footer-section">
-  <div class="containerProduct">
+  <div class="containerProduct" *ngIf="cartItems && cartItems.length>0">
     <div class="row mb-5">
       <form class="col-md-12">
         <div class="site-blocks-table">
@@ -102,13 +105,13 @@
       <div class="col-md-6">
         <div class="row mb-5">
           <div class="col-md-6 mb-3 mb-md-0">
-            <button class="btn btn-black btn-sm btn-block" type="button" (click)="updateAllCartItems()">Update Cart</button>
+            <button class="btn btn-primary btn-sm btn-block" type="button" (click)="updateAllCartItems()">Update Cart</button>
           </div>
           <div class="col-md-6">
-            <button class="btn btn-outline-black btn-sm btn-block" type="button">Continue Shopping</button>
+            <button class="btn btn-warning btn-sm btn-block" type="button" routerLink="/shop">Continue Shopping</button>
           </div>
         </div>
-       
+
       </div>
 
       <!-- Cart Totals -->
@@ -129,8 +132,9 @@
               <div class="col-md-6 text-right"><strong class="text-black">{{ subtotal }}</strong></div>
             </div>
             <div class="row">
+              
               <div class="col-md-12">
-                <button class="btn btn-black btn-lg py-3 btn-block">Proceed To Checkout</button>
+                <button class="btn btn-primary btn-lg py-3 btn-block" routerLink="/checkout">Proceed To Checkout</button>
               </div>
             </div>
           </div>
@@ -138,6 +142,21 @@
       </div>
     </div>
   </div>
-</div>
 
+
+  <div class="containerProduct" *ngIf="!cartItems || cartItems.length === 0">
+    <div class="empty-cart d-flex flex-column align-items-center justify-content-center text-center">
+      <img src="assets/images/emc1.png" class="empty-cart-img mb-3" alt="Empty Cart" />
+
+      <h4 class="empty-cart-title mb-2">Your Cart is Empty</h4>
+      <p class="empty-cart-text text-muted mb-3">
+        Looks like you haven't added anything to your cart yet.
+      </p>
+
+      <button class="btn btn-primary btn-lg" routerLink="/shop">
+        + Add Items
+      </button>
+    </div>
+  </div>
+  </div>
 

@@ -51,8 +51,16 @@ namespace GraduationProjectDomain.Dtos
 
         public string UserName { get; set; } = null!; // يمكن جلبه من جدول Users
         public string FullName { get; set; } = null!; // يمكن جلبه من جدول Users
+        public string? CancelReason { get; set; }
+        public DateTime? CancelledAt { get; set; }
+        public string? CancelledBy { get; set; }
 
         public decimal TotalAmount { get; set; }
+        public string? State { get; set; }
+        public string ?Postal { get; set; }
+        public string ?OrderNote { get; set; }
+
+        public string ?ShoppingAddress { get; set; } = null!;
 
         public int Status { get; set; } // استخدم enum OrderStatus لسهولة التعامل
 
@@ -71,6 +79,10 @@ namespace GraduationProjectDomain.Dtos
         public int Quantity { get; set; }
         public decimal UnitPrice { get; set; }
         public decimal SubTotal { get; set; }
+        public string? CancelReason { get; set; }
+        public DateTime? CancelledAt { get; set; }
+        public string? CancelledBy { get; set; }
+
         public ProductVariantDto? ProductVariant { get; set; }
     }
     public class ProductVariantDto

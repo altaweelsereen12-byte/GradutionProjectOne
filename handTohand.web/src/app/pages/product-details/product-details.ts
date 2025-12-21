@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { HttpClient, HttpClientModule, HttpHeaders } from '@angular/common/http';
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterModule, ActivatedRoute } from '@angular/router';
+import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { NzSpinModule } from 'ng-zorro-antd/spin';
 import { ToastrService } from 'ngx-toastr';
 import { ProductResultItemDto } from '../../guards/product.mode';
@@ -35,6 +35,7 @@ export class ProductDetails {
   toastr = inject(ToastrService);
   route = inject(ActivatedRoute);
   loggedInService = inject(LogedinService);
+  isLoadingSearch = false;
 
   id: number;
     apiUrl: any;
@@ -51,9 +52,13 @@ export class ProductDetails {
   }
 
   getProduct(id: number) {
+    this.isLoadingSearch = true;
+
     this.http
       .get<ProductResultItemDto>('https://localhost:44343/api/products/GetProductUser/' + id)
       .subscribe(res => {
+        this.isLoadingSearch = false;
+
         this.product = res;
         this.prepareOptions();
         this.prepareOptions();
@@ -112,6 +117,7 @@ export class ProductDetails {
   }
 
   canAddToCart(): boolean {
+
     if (!this.product?.variants?.length) return true;
     return !!this.selectedVariant;
   }
@@ -132,6 +138,7 @@ export class ProductDetails {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`
     });
+    this.isLoadingSearch = true;
 
     this.http.post(`https://localhost:44343/api/cart/add`, null, {
       headers: headers,
@@ -141,10 +148,14 @@ export class ProductDetails {
       }
     }).subscribe({
       next: (res: any) => {
-        this.toastr.success('تمت إضافة المنتج إلى السلة 🛒');
+        this.isLoadingSearch = false;
+
+        this.toastr.success('product added to cart successfuly 🛒');
       },
       error: () => {
-        this.toastr.error('فشل إضافة المنتج');
+        this.isLoadingSearch = false;
+
+        this.toastr.error('product failed to add to cart, try again later');
       }
     });
 

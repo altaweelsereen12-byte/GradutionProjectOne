@@ -17,7 +17,7 @@ export class MainProductsFilterModel {
 
 export class SearchFilterModel {
   query: string
-  minPrice: number
+  minPrice: number = 0;
   maxPrice: number;
   optionValueIds: number[]=[]
   sortBy: string;
@@ -61,6 +61,7 @@ export class ProductResultItemDto {
   optionValueIds: number[];
   images: ImageBase64Dto[] = []
   subProduct: SubProductsModel
+  subProductResult: SubProductsModel
   currentSlide: any
 }
 export class ImageBase64Dto {

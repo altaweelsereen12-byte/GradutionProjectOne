@@ -1,0 +1,47 @@
+<div *ngIf="isLoadingSearch" class="loader-overlay">
+  <nz-spin nzSize="large"></nz-spin>
+</div>
+<div class="hero">
+  <div class="container">
+    <div class="row justify-content-between">
+      <div class="col-lg-5">
+        <div class="intro-excerpt">
+          <h1>
+            <img src="assets/images/ca.png" class="img-fluid" />
+          </h1>
+          <p class="mb-4">Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique.</p>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="hero-img-wrap">
+          <img src="assets/images/ca1.png" class="img-fluid" />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="untree_co-section product-section before-footer-section">
+
+  <div class="popular-product">
+    <div class="container">
+      <div class="row">
+
+        <div class="col-12 col-md-6 col-lg-4 mb-4 mb-lg-0" *ngFor="let item of subproducts">
+          <div class="product-item-sm d-flex">
+            <div class="thumbnail">
+              <img src="assets/images/product-1.png" alt="Image" class="img-fluid">
+            </div>
+            <div class="pt-3">
+              <h3>{{item.name}}</h3>
+              <p>{{item.description}}</p>
+              <p><a routerLink="/shop/{{item.id}}" class="text-primary">View product</a></p>
+            </div>
+          </div>
+        </div>
+
+
+
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,3 +1,6 @@
+<div *ngIf="isLoadingSearch" class="loader-overlay">
+  <nz-spin nzSize="large"></nz-spin>
+</div>
 <div class="hero">
   <div class="container">
     <div class="row justify-content-between">
@@ -56,6 +59,8 @@
     <!-- Info -->
     <div class="info-section">
       <h1>{{ product.name }}</h1>
+      <p class="description " style="font-weight:bolder">{{ product.subProductResult?.mainProduct?.name }}/{{ product.subProductResult?.name }}</p>
+
       <p class="description">{{ product.description }}</p>
 
       <!-- Price -->

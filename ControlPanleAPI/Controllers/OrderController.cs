@@ -38,6 +38,7 @@ namespace HandToHand.API.Controllers
                .Select(i => new OrderItemDto
             {
                 ProductName = i.ProductName,
+                CancelReason=i.Order.CancelReason,
                 ProductVariant = new ProductVariantDto
                 {
                     Id=i.ProductVariant.Id,
@@ -112,7 +113,10 @@ namespace HandToHand.API.Controllers
     int orderId,
     [FromBody] UpdateOrderStatusDto request)
         {
-            var updatedBy = User?.Identity?.Name ?? "System";
+            var updatedBy = "System";
+
+            if (User.FindFirst(ClaimTypes.NameIdentifier)!.Value != null)
+                updatedBy = "Me";
 
             // التحقق من حالة الإلغاء
             if (request.Status == 6 && string.IsNullOrWhiteSpace(request.CancelReason))
@@ -179,7 +183,14 @@ namespace HandToHand.API.Controllers
                     TotalAmount = o.TotalAmount,
                     FullName=o.User.FirstName+o.User.LastName,
                     Status = o.Status ?? 0,
-                    CreatedAt = o.CreatedAt
+                    CancelReason=o.CancelReason,
+                   CancelledAt=o.CancelledAt,
+                   CancelledBy=o.CancelledBy,
+                    CreatedAt = o.CreatedAt,
+                    ShoppingAddress=o.ShoppingAddress,
+                    State=o.State,
+                    Postal=o.Postal,
+                    OrderNote=o.OrderNote
                 });
 
             var totalCount = await query.CountAsync();

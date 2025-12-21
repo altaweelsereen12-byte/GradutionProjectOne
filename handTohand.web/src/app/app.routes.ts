@@ -25,6 +25,11 @@ export const routes: Routes = [
       import('./pages/product-details/product-details')
         .then(c => c.ProductDetails)
   },{
+    path: 'subproduct/:id',
+    loadComponent: () =>
+      import('./pages/subproduct/subproduct')
+        .then(c => c.Subproduct)
+  },{
     path: 'cart',
     loadComponent: () =>
       import('./pages/cart/cart')
@@ -41,6 +46,12 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/user-profile/user-profile')
         .then(c => c.UserProfile)
+  },
+  
+  {
+    path: 'shop/:id',
+    loadComponent: () =>
+      import('./pages/shop/shop').then((c) => c.Shop)
   },
 
   {

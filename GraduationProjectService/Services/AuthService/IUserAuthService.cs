@@ -16,6 +16,7 @@ namespace GraduationProjectService.Services.AuthService
 
         Task<(bool Success, string Message)> SendVerificationCode(ChangepasswordDto dto);
         Task<(bool Success, string Message)> changePassword(ChangepasswordDto dto);
+        Task<(bool Success, string Message)> UpdateUser(UserDto dto);
 
     }
 }

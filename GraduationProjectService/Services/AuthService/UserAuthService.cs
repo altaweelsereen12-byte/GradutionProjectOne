@@ -1,6 +1,7 @@
 ﻿using GraduationProjectDomain;
 using GraduationProjectDomain.Dtos;
 using GraduationProjectDomain.Entity;
+using GraduationProjectInfastructure;
 using GraduationProjectInfastructure.Interface;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -39,6 +40,9 @@ namespace GraduationProjectService.Services.AuthService
 
             if (string.IsNullOrWhiteSpace(dto.Email))
                 return (false, "Please fill Email.");
+       
+            if (string.IsNullOrWhiteSpace(dto.MobileNumber))
+                return (false, "Please fill mobile.");
 
             if (string.IsNullOrWhiteSpace(dto.Password))
                 return (false, "Please fill Password.");
@@ -75,6 +79,51 @@ namespace GraduationProjectService.Services.AuthService
             await _userRepository.SaveAsync();
 
             return (true, "User registered successfully!");
+        }
+
+        public async Task<(bool Success, string Message)> UpdateUser( UserDto dto)
+        {
+
+            // 1️⃣ Basic null / validation checks
+            if (dto == null)
+                return (false, "Please fill all information.");
+
+            if (string.IsNullOrWhiteSpace(dto.Username))
+                return (false, "Please fill Username.");
+
+            if (string.IsNullOrWhiteSpace(dto.Email))
+                return (false, "Please fill Email.");
+         
+            if (string.IsNullOrWhiteSpace(dto.MobileNumber))
+                return (false, "Please fill mobile number.");
+            // ضيفي هون تحقق من الباسورد باتترن 
+          
+            // 2️⃣ Duplicate check
+            var exists = await _userRepository.Any(a => a.Id != dto.Id &&
+                (a.Username.ToLower().Trim() == dto.Username.ToLower().Trim() ||
+                a.Email.ToLower().Trim() == dto.Email.ToLower().Trim() ||
+                a.MobileNumber == dto.MobileNumber));
+
+            if (exists)
+                return (false, " Email, or Mobile number already exists.");
+
+            var user = _userRepository.Query().FirstOrDefault(a => a.Id == dto.Id);
+            if (user == null)
+                return (false, "user update faild!");
+
+
+            user.Email = dto.Email;
+            user.MobileNumber = dto.MobileNumber;
+            user.FirstName = dto.FirstName;
+            user.LastName = dto.LastName;
+            user.Address = dto.Address;
+
+
+
+            _userRepository.Update(user);
+            await _userRepository.SaveAsync();
+
+            return (true, "user updated successfully!");
         }
 
         // ========================= Login User =========================
@@ -125,6 +174,7 @@ namespace GraduationProjectService.Services.AuthService
             var claims = new[]
             {new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
             new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
+            new Claim(JwtRegisteredClaimNames.Name, user.Username.ToString()),
             new Claim(JwtRegisteredClaimNames.UniqueName, user.FirstName+" "+user.LastName),
         };
 

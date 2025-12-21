@@ -21,6 +21,7 @@ export class Cart {
   route = inject(ActivatedRoute);
   loggedInService = inject(LogedinService);
   cartItems: any[] = [];
+  isLoadingSearch = false;
 
   subtotal: number = 0;
 
@@ -40,17 +41,21 @@ export class Cart {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`
     });
-
+    this.isLoadingSearch = true;
     this.http.get(`https://localhost:44343/api/cart/cartItem`, {
       headers: headers,
     }).subscribe({
       next: (res: any) => {
+        this.isLoadingSearch = false;
+
         this.cartItems = res.items || []; // استخراج العناصر من الـ object
         console.log(this.cartItems);
         this.calculateSubtotal()
       },
       error: () => {
-        this.toastr.error('فشل تحميل السلة');
+        this.isLoadingSearch = false;
+
+        this.toastr.error('failed,try again later');
       }
     });
   }
@@ -82,15 +87,23 @@ export class Cart {
       this.toastr.error('You Must Login Before Add To Cart');
       return
     }
-    this.http.get(`https://localhost:44343/api/cart/remove`, {
+    this.isLoadingSearch = true;
+
+    this.http.delete(`https://localhost:44343/api/cart/remove/${item.id}`, {
       headers: headers,
     }).subscribe({
       next: () => {
+        this.isLoadingSearch = false;
+
         this.cartItems = this.cartItems.filter(ci => ci.id !== item.id);
         this.calculateSubtotal();
-        this.toastr.success('تم حذف العنصر من السلة');
+        this.toastr.success('item has been deleted successfuly');
       },
-      error: () => this.toastr.error('فشل حذف العنصر')
+      error: () => {
+        this.isLoadingSearch = false;
+
+        this.toastr.error('failed to delet the item, try again later')
+      }
     });
   }
   getImageUrl(base64: string): string {
@@ -112,14 +125,20 @@ export class Cart {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`
     });
+    this.isLoadingSearch = true;
 
     this.http.put(`https://localhost:44343/api/cart/update/${item.id}`, { quantity: item.quantity }, { headers })
       .subscribe({
         next: (res) => {
-          this.toastr.success('تم تحديث السلة');
+          this.isLoadingSearch = false;
+
+          this.toastr.success('cart has been updated successfully');
           this.calculateSubtotal(); // إعادة حساب الإجمالي بعد التحديث
         },
-        error: () => this.toastr.error('فشل تحديث السلة')
+        error: () => {
+          this.isLoadingSearch = false;
+          this.toastr.error('failed to update cart, try again later')
+        }
       });
   }
 

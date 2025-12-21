@@ -201,7 +201,7 @@ namespace GraduationProjectService.Services.ProductsServices
             if (dto.MaxPrice.HasValue)
                 query = query.Where(p => p.BasePrice <= dto.MaxPrice.Value);
             if( dto.SubProduct.HasValue)
-                query = query.Where(p => p.SubProductId >= dto.SubProduct.Value);
+                query = query.Where(p => p.SubProductId == dto.SubProduct);
             if(dto.AdminId.HasValue)
                 query = query.Where(p => p.AdminId >= dto.AdminId.Value);
 
@@ -254,7 +254,7 @@ namespace GraduationProjectService.Services.ProductsServices
             if (dto.MaxPrice.HasValue)
                 query = query.Where(p => p.BasePrice <= dto.MaxPrice.Value);
             if( dto.SubProduct.HasValue)
-                query = query.Where(p => p.SubProductId >= dto.SubProduct.Value);
+                query = query.Where(p => p.SubProductId == dto.SubProduct);
             if(dto.AdminId.HasValue)
                 query = query.Where(p => p.AdminId >= dto.AdminId.Value);
 
@@ -262,7 +262,7 @@ namespace GraduationProjectService.Services.ProductsServices
             // فلترة حسب خيارات (OptionValueIds)
             if (dto.OptionValueIds != null && dto.OptionValueIds.Any())
             {
-                query = query.Where(p => dto.OptionValueIds.All(id =>
+                query = query.Where(p => dto.OptionValueIds.Any(id =>
                     p.ProductOptionValues.Any(pov => pov.OptionValueId == id)));
             }
 
