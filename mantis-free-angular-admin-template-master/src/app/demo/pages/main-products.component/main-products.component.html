@@ -30,17 +30,20 @@
         </thead>
         <tbody>
           <tr *ngFor="let m of mainProductList; let i = index">
-            <td>{{ m.id }}</td>
+            <td><img [src]="getImageUrl(m.imageUrl)" class="img-thumbnail" width="90" height="90"/></td>
             <td>{{ m.name }}</td>
             <td>{{ m.description }}</td>
             <td>
-              <button class="btn btn-link" (click)="open(content, m)">
-                <i class="fa-solid fa-pen-to-square"></i>
-              </button>
-              <button class="btn btn-link text-danger" (click)="deleteProduct(m?.id)">
-                <i nz-icon nzType="delete"></i>
+              <div class="btn-group" role="group" aria-label="Admin procedures">
 
-              </button>
+                <button class="btn btn-warning btn-sm" (click)="open(content, m)">
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn btn-danger btn-sm" (click)="deleteProduct(m?.id)">
+                  <i nz-icon nzType="delete"></i>
+
+                </button>
+                </div>
             </td>
           </tr>
         </tbody>
@@ -72,6 +75,26 @@
     <div class="mb-3">
       <label>Description:</label>
       <textarea class="form-control" [(ngModel)]="mainProductInput.description"></textarea>
+    </div>
+
+    <div class="section-card p-4 mb-4">
+      <h6 class="section-title mb-3">Product Images</h6>
+
+      <input type="file" class="form-control"  [(ngModel)]="mainProductInput.image"
+             (change)="onImagesSelected($event)" />
+
+      <div class="row mt-3 g-3">
+        <div class="col-4 col-md-2" >
+          <div class="image-box position-relative">
+            <img [src]="getImageUrl(imagePreviews)" class="img-fluid rounded border" />
+            <button type="button" 
+                    class="btn btn-sm btn-danger image-remove-btn"
+                    (click)="removeImage(imagePreviews)">
+              &times;
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 

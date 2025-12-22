@@ -4,6 +4,7 @@ using GraduationProjectInfastructure.Interface;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using System;
+using System.Buffers.Text;
 using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
 using System.Linq;
@@ -70,6 +71,7 @@ namespace GraduationProjectService.Services.ProductsServices
                 Name = a.Name,
                 Description = a.Description,
                 Id = a.Id,
+                ImageUrl=a.ImageUrl
             }).ToList();
 
         }
@@ -94,9 +96,12 @@ namespace GraduationProjectService.Services.ProductsServices
             {
                 return (false, "The Name already exist ");
             }
-
+            using var ms = new MemoryStream();
+            await dto.Image.CopyToAsync(ms);
+            var base64 = Convert.ToBase64String(ms.ToArray());
 
             MainProduct mp = new MainProduct() { Name = dto.Name, Description = dto.Description,
+                ImageUrl= base64,
                 CreatedDate = DateTime.Now, CreatedBy = adminDetails?.Username??"" };
             _MainProductsRepository.Add(mp);
             await _MainProductsRepository.SaveAsync();
@@ -124,7 +129,14 @@ namespace GraduationProjectService.Services.ProductsServices
             if (mainProduct == null) {
                 return (false, "proudct is not exist");
             }
+
+            using var ms = new MemoryStream();
+            await dto.Image.CopyToAsync(ms);
+            var base64 = Convert.ToBase64String(ms.ToArray());
+
             mainProduct.Name=dto.Name;
+            mainProduct.ImageUrl = base64;
+
             mainProduct.Description = dto.Description;
             _MainProductsRepository.Update(mainProduct);
             await _MainProductsRepository.SaveAsync();
@@ -176,7 +188,7 @@ namespace GraduationProjectService.Services.ProductsServices
           
 
 
-            var query = _ProductRepository.Query()
+            var query = _ProductRepository.Query().Where(x=>!x.IsDeleted)
                 .Include(p => p.Variants)
                 .Include(p => p.ProductOptionValues)
                 .Include(p=>p.ProductImages)                             
@@ -550,18 +562,18 @@ namespace GraduationProjectService.Services.ProductsServices
         #region Sub Product
         public async Task<List<SubProduct>> ListByMainProductAsync(int? mainProductId)
         {
-            var query = _subProductRepository.Query()
+            var query = _subProductRepository.Query().AsNoTracking()
                 .Include(x=>x.MainProduct);
-            var result = query.ToList(); 
             if (mainProductId.HasValue)
             {
-                result = query.Where(sp => sp.MainProductId == mainProductId).ToList(); 
+               var  result = query.Where(sp => sp.MainProductId == mainProductId).ToListAsync();
+                return await result;
                
             }
-            return result.ToList();
+            return await query.ToListAsync();
         }
 
-        public async Task<(bool Success, string Message)> AddsubpeoductAsync(SubProduct dto)
+        public async Task<(bool Success, string Message)> AddsubpeoductAsync(SubProductDto dto)
         {
             var adminId = _http.HttpContext?.User?
 .FindFirstValue(ClaimTypes.NameIdentifier);
@@ -582,11 +594,16 @@ namespace GraduationProjectService.Services.ProductsServices
                 return (false, "The Name already exist ");
             }
 
+            using var ms = new MemoryStream();
+            await dto.Image.CopyToAsync(ms);
+            var base64 = Convert.ToBase64String(ms.ToArray());
 
+          
             SubProduct mp = new SubProduct() { Name = dto.Name,
                 Description = dto.Description,
-                MainProductId=dto.MainProductId,
+                MainProductId=dto.MainProductId.Value,
                 CreatedDate = DateTime.Now,
+                ImageUrl = base64,  
                 CreatedBy = adminDetails?.Username??"" };
 
             _subProductRepository.Add(mp);
@@ -595,7 +612,7 @@ namespace GraduationProjectService.Services.ProductsServices
             return (true, "Add Success");
         }
 
-        public async Task<(bool Success, string Message)> EditsubproductAsync(SubProduct dto)
+        public async Task<(bool Success, string Message)> EditsubproductAsync(SubProductDto dto)
         {
          
             if (dto == null)
@@ -615,9 +632,14 @@ namespace GraduationProjectService.Services.ProductsServices
             {
                 return (false, "proudct is not exist");
             }
+            using var ms = new MemoryStream();
+            await dto.Image.CopyToAsync(ms);
+            var base64 = Convert.ToBase64String(ms.ToArray());
+
+            mainProduct.ImageUrl= base64;       
             mainProduct.Name = dto.Name;
             mainProduct.Description = dto.Description;
-            _subProductRepository.Update(dto);
+            _subProductRepository.Update(mainProduct);
             await _subProductRepository.SaveAsync();
             return (true, "Add Success");
 

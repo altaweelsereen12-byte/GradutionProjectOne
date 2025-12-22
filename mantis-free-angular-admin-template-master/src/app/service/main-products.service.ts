@@ -17,7 +17,7 @@ export class MainProductsService {
   private CreateModelUrl = 'https://localhost:44343/api/Products/Create'
   private EditModelUrl ='https://localhost:44343/api/Products/Edit'
   private OptionListlUrl ='https://localhost:44343/api/Products/option'
-  private subProductlUrl ='https://localhost:44343/api/Products/getsubProducts'
+  private subProductlUrl ='https://localhost:44343/api/Products/getsubProducts/'
   private OptionValuesListlUrl ='https://localhost:44343/api/Products/optionValues'
   private ProductsSearchlUrl = 'https://localhost:44343/api/products/search'
   private ProductsCreateUrl = 'https://localhost:44343/api/products/CreateProduct'
@@ -27,6 +27,7 @@ export class MainProductsService {
   private DeleteUrl ='https://localhost:44343/api/Products/Delete'
   private mainProductListUrl ='https://localhost:44343/api/Products/mainProductList'
   private baseUrl = 'https://localhost:44343/api/products';
+  private deleteProductlUrl = 'https://localhost:44343/api/products/deleteProduct/';
 
   //// عناوين الـ API
   //private readonly mainProductsUrl = `${environment.apiUrl}Products/listProducts`;
@@ -40,11 +41,11 @@ export class MainProductsService {
   }
 
   
-  mainProductCreate(mainProductInput: MainProductsModel): Observable<any> {
+  mainProductCreate(mainProductInput: FormData): Observable<any> {
     return this.http.post<any>(this.CreateModelUrl, mainProductInput);
 
   } 
-  mainProductEdit(mainProductInput: MainProductsModel): Observable<any> {
+  mainProductEdit(mainProductInput: FormData): Observable<any> {
     return this.http.post<any>(this.EditModelUrl, mainProductInput);
 
   } 
@@ -71,6 +72,11 @@ export class MainProductsService {
   }
   getOptionValuesSelect() {
     return this.http.get<OptionValueModel[]>(this.OptionValuesListlUrl);
+
+
+  }
+  deleteProduct(id:number) {
+    return this.http.get<any>(this.deleteProductlUrl+id);
 
 
   }
@@ -111,8 +117,8 @@ export class MainProductsService {
 
 
   // جلب السب برودكت حسب المين برودكت
-  getAll(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.baseUrl}/listsubProduct`);
+  getAll(id:number=null): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/listsubProduct/`+id);
   }
 
   // إضافة سب برودكت

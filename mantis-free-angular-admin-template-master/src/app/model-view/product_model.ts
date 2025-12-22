@@ -23,6 +23,8 @@ export class SubProductModel {
   description: string
   mainProductId: number;
   mainProduct: MainProductsModel;
+  image: File;
+  imageUrl: string;
 }
 export class OptionValueModel {
 

@@ -40,27 +40,33 @@
               </td>
               <td>{{ order.createdAt | date:'short' }}</td>
               <td class="text-center">
-                <button class="btn btn-link" (click)="openItemsModal(order.id)">
-                  <i class="fa fa-eye"></i>
-                </button>
+                <div class="btn-group" role="group" aria-label="Admin procedures">
 
-                <button class="btn btn-sm btn-dark me-1" (click)="changeStatus(order.id, 2)" *ngIf="order.status==1">
-                  Processing
-                </button>
-                <button class="btn btn-sm btn-info me-1" (click)="changeStatus(order.id, 3)" *ngIf="order.status==2">
-                  Shipped
-                </button>
-                <button class="btn btn-sm btn-primary me-1" (click)="changeStatus(order.id, 4)" *ngIf="order.status==3">
-                  Delivered
-                </button>
 
-                <button class="btn btn-link btn-primary" (click)="openInvoiceModal(order)" *ngIf="order.status>=4">
-                  <i class="fa fa-receipt"></i>
-                </button>
 
-                <button class="btn btn-sm btn-danger" (click)="changeStatus(order.id, 5)" *ngIf="order.status!=4 && order.status!=5">
-                  Cancel
-                </button>
+
+                  <button class="btn btn-info btn-sm" (click)="openItemsModal(order.id)">
+                    <i class="fa fa-eye"></i>
+                  </button>
+                  <button class="btn btn-primary btn-sm" (click)="openInvoiceModal(order)" *ngIf="order.status>=4">
+                    <i class="fa fa-receipt"></i>
+                  </button>
+                  <button class="btn btn-sm btn-dark me-1" (click)="changeStatus(order.id, 2)" *ngIf="order.status==1">
+                    Processing
+                  </button>
+                  <button class="btn btn-sm btn-info me-1" (click)="changeStatus(order.id, 3)" *ngIf="order.status==2">
+                    Shipped
+                  </button>
+                  <button class="btn btn-sm btn-primary me-1" (click)="changeStatus(order.id, 4)" *ngIf="order.status==3">
+                    Delivered
+                  </button>
+
+
+
+                  <button class="btn btn-danger btn-sm" (click)="changeStatus(order.id, 5)" *ngIf="order.status!=4 && order.status!=5">
+                    Cancel
+                  </button>
+                </div>
               </td>
             </tr>
           </tbody>

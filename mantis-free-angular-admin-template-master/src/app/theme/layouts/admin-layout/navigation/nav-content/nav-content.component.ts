@@ -39,6 +39,7 @@ import {
   UserOutline
 } from '@ant-design/icons-angular/icons';
 import { NgScrollbarModule } from 'ngx-scrollbar';
+import { LoginService } from '../../../../../service/login-service';
 
 @Component({
   selector: 'app-nav-content',
@@ -50,6 +51,7 @@ export class NavContentComponent implements OnInit {
   private location = inject(Location);
   private locationStrategy = inject(LocationStrategy);
   private iconService = inject(IconService);
+  private loginservice = inject(LoginService);
 
   // public props
   NavCollapsedMob = output();
@@ -135,4 +137,16 @@ export class NavContentComponent implements OnInit {
       this.NavCollapsedMob.emit();
     }
   }
+  checkAvailable(isAdmin: boolean = null): boolean {
+    debugger
+    if (isAdmin != null && isAdmin) {
+      if (this.loginservice.getLoggedInUser().given_name == "SuperAdmin")
+        return true;
+      else
+        return false;
+    }
+    return true
+  }
+
+
 }

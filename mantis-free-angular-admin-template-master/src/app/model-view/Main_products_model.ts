@@ -7,6 +7,9 @@ export class MainProductsModel {
   createdDate: Date;
   createdBy: number;
   isDeleted: boolean;
+  image: File;
+  imageUrl: string;
+
 }
 export class MainProductsFilterModel {
  

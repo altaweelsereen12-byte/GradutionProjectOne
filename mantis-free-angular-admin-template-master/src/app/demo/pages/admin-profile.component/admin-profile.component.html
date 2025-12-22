@@ -1,3 +1,7 @@
+
+<div *ngIf="isLoadingSearch" class="loader-overlay">
+  <nz-spin nzSize="large"></nz-spin>
+</div>
 <div class="row">
   <div class="col-sm-12">
     <app-card cardTitle="Admin Profile">
@@ -9,7 +13,7 @@
             <p class="text-muted mb-0">View and edit your personal information</p>
           </div>
           <div class="col-md-6 text-end">
-            <button class="btn btn-primary btn-lg" (click)="open(content)">
+            <button class="btn btn-outline-primary btn-lg" (click)="open(content)">
               <i class="fas fa-edit me-2"></i>
               Edit Profile
             </button>
@@ -21,7 +25,7 @@
       <div class="info-card mb-4">
         <div class="row">
           <div class="col-md-12">
-            <div class="alert alert-info">
+            <div class="alert alert-warning">
               <i class="fas fa-info-circle me-2"></i>
               You can update your username, email, and contact information by clicking the edit button.
             </div>
@@ -45,7 +49,7 @@
               <th scope="row">Mobile Number</th>
               <td>{{currentAdminInput.mobileNumber || 'Not provided'}}</td>
             </tr>
-            <tr>            
+            <tr>
               <th scope="row">Address</th>
               <td>{{currentAdminInput.address || 'Not provided'}}</td>
             </tr>
@@ -58,7 +62,7 @@
 
 <!-- نافذة تعديل البيانات -->
 <ng-template #content let-modal>
-  <div class="modal-header bg-primary text-white">
+  <div class="modal-header bg-white text-white">
     <h4 class="modal-title">
       <i class="fas fa-user-edit me-2"></i>
       Edit Profile

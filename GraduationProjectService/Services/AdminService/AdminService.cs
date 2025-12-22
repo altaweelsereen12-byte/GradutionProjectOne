@@ -25,7 +25,7 @@ namespace GraduationProjectService.Services.AdminService
         // 1️⃣ إرجاع قائمة الإدمنز
         public List<Admin> AdminList()
         {
-            var admins = _adminRepository.Query();
+            var admins = _adminRepository.Query().Where(x=>x.IsActive);
             return admins.ToList();
         }
         // 2️⃣ جلب إدمن بالـ Id → admin-profile
@@ -146,9 +146,8 @@ namespace GraduationProjectService.Services.AdminService
             var admin = _adminRepository.List().FirstOrDefault(a => a.Id == id);
             if (admin == null) return false;
             admin.IsActive = false;
-            _adminRepository.Add(admin);
+            _adminRepository.Update(admin);
             await _adminRepository.SaveAsync();
-            _unitOfWork.SaveChanges();
             return true;
         }
 

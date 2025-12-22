@@ -72,7 +72,26 @@ export class ProductComponent {
     }
     return '';
   }
+  deleteProduct(id:number) {
+    this.isLoadingSearch = true;
+    this.ProductsService.deleteProduct(id).subscribe({
+      next: (data) => {
 
+        if (data) {
+
+          this.isLoadingSearch = false;
+          this.toastr.success("deleted successfully");
+          this.searchProducts();
+        }
+      },
+      error: (err) => {
+        this.isLoadingSearch = false;
+
+        this.toastr.error("deleted failed");
+      }
+    });
+  
+  }
   getTotalQuantity(variants: any[]): number {
     return variants.reduce((sum, v) => sum + v.quantity, 0);
   }

@@ -7,6 +7,7 @@ import { NavigationItem } from '../../navigation';
 
 import { NavCollapseComponent } from '../nav-collapse/nav-collapse.component';
 import { NavItemComponent } from '../nav-item/nav-item.component';
+import { LoginService } from '../../../../../../service/login-service';
 
 @Component({
   selector: 'app-nav-group',
@@ -16,6 +17,7 @@ import { NavItemComponent } from '../nav-item/nav-item.component';
 })
 export class NavGroupComponent implements OnInit {
   private location = inject(Location);
+  private loginservice = inject(LoginService);
 
   // public props
 
@@ -60,4 +62,16 @@ export class NavGroupComponent implements OnInit {
       last_parent.classList.add('active');
     }
   }
+
+  checkAvailable(isAdmin: boolean = null): boolean {
+    debugger
+    if (isAdmin != null && isAdmin) {
+      if (this.loginservice.getLoggedInUser().given_name == "SuperAdmin")
+        return true;
+      else
+        return false;
+    }
+    return true
+  }
+
 }

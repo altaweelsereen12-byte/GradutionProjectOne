@@ -14,6 +14,7 @@ import { HttpClient } from '@angular/common/http';
 import { Chart } from 'chart.js/auto';
 import { Dashboard, OrdersSummary } from '../../../model-view/dashboard_mmode';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { LoginService } from '../../../service/login-service';
 
 @Component({
   selector: 'app-default',
@@ -30,7 +31,7 @@ export class DefaultComponent {
   private iconService = inject(IconService);
   OrdersSummary: OrdersSummary = new OrdersSummary();
   Dashboard: Dashboard = new Dashboard()
-
+  tokenuser: any;
   
 
 
@@ -40,6 +41,7 @@ export class DefaultComponent {
   }
   private http = inject(HttpClient);
 
+  private loginservice = inject(LoginService);
 
 
   // ================== COUNTERS ==================
@@ -71,6 +73,9 @@ export class DefaultComponent {
     this.loadUsersInfo();
     this.loadMonthlySalesChart();
     this.loadTopProducts();
+
+    this.tokenuser=  this.loginservice.getLoggedInUser();
+
   }
  
 

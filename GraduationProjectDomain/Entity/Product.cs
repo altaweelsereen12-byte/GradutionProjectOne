@@ -26,6 +26,7 @@ namespace GraduationProjectDomain.Entity
         public decimal BasePrice { get; set; }
         public SubProduct SubProduct { get; set; }
         public int SubProductId { get; set; }
+        public bool IsDeleted { get; set; }=false;
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 

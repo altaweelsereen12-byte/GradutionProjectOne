@@ -48,14 +48,14 @@ namespace ControlPanleAPI.Controllers
 
 
 
-        [HttpPost]
-        [Route("Create")]//name api
-        public async Task<IActionResult> Creat([FromBody] CreatMainProductsDto dto)
-        {
-            var (success, message) = await _ProductsService.Creat(dto);
-            return Ok(new { success = success, message = message });
+        //[HttpPost]
+        //[Route("Create")]//name api
+        //public async Task<IActionResult> Creat([FromBody] CreatMainProductsDto dto)
+        //{
+        //    var (success, message) = await _ProductsService.Creat(dto);
+        //    return Ok(new { success = success, message = message });
 
-        }
+        //}
 
         [HttpPost]
         [Route("search")]//name api
@@ -134,14 +134,14 @@ namespace ControlPanleAPI.Controllers
             });
         }
 
-        [HttpPost]
-        [Route("Edit")]//name api
-        public async Task<IActionResult> Edit([FromBody] EditMainProductsDto dto)
-        {
-            var (success, message) = await _ProductsService.Edit(dto);
-            return Ok(new { success = success, message = message });
+        //[HttpPost]
+        //[Route("Edit")]//name api
+        //public async Task<IActionResult> Edit([FromBody] EditMainProductsDto dto)
+        //{
+        //    var (success, message) = await _ProductsService.Edit(dto);
+        //    return Ok(new { success = success, message = message });
 
-        }
+        //}
 
         [HttpGet]
         [Route("Delete/{id}")] // اسم الـ API
@@ -155,7 +155,7 @@ namespace ControlPanleAPI.Controllers
 
         [HttpPost]
         [Route("Create")]//name api
-        public async Task<IActionResult> Create([FromBody] CreatMainProductsDto dto)
+        public async Task<IActionResult> Create([FromForm] CreatMainProductsDto dto)
         {
             var (success, message) = await _ProductsService.Creat(dto);
             return Ok(new { success = success, message = message });
@@ -165,7 +165,7 @@ namespace ControlPanleAPI.Controllers
 
         [HttpPost]
         [Route("Edit")]//name api
-        public async Task<IActionResult> Edite([FromBody] EditMainProductsDto dto)
+        public async Task<IActionResult> Edite([FromForm] EditMainProductsDto dto)
         {
             var (success, message) = await _ProductsService.Edit(dto);
             return Ok(new { success = success, message = message });
@@ -290,13 +290,14 @@ namespace ControlPanleAPI.Controllers
         }
         [HttpGet]
         [Route("mainProductList")]//name api
-        public async Task<IActionResult> MainProductList()
+        public async Task<IActionResult> subProduct()
         {
             var option = _MainProductRepository.Query().Select(x => new MainProductsDto
             {
                 Id = x.Id,
                 Name = x.Name,
-                Description=x.Description
+                Description=x.Description,
+                ImageUrl= x.ImageUrl
             });
 
 
@@ -311,7 +312,9 @@ namespace ControlPanleAPI.Controllers
             {
                 Id = x.Id,
                 Name = x.Name,
-                Description=x.Description
+                Description=x.Description,
+                ImageUrl = x.ImageUrl
+
             }).Take(3).ToList();
 
 
@@ -387,10 +390,10 @@ namespace ControlPanleAPI.Controllers
             }
         }
 
-        [HttpGet("listsubProduct")]
-        public async Task<ActionResult<List<SubProductDto>>> List(int? mainProductId)
+        [HttpGet("listsubProduct/{id}")]
+        public async Task<ActionResult<List<SubProductDto>>> List(int? id=null)
         {
-            var items = await _ProductsService.ListByMainProductAsync(mainProductId);
+            var items = await _ProductsService.ListByMainProductAsync(id);
 
             var result = items.Select(x => new SubProductDto
             {
@@ -398,6 +401,7 @@ namespace ControlPanleAPI.Controllers
                 Name = x.Name,
                 Description = x.Description,
                 MainProductId = x.MainProductId,
+                ImageUrl=x.ImageUrl,
                 MainProduct = x.MainProduct.Adapt<MainProductsDto>()
 
             });
@@ -409,13 +413,15 @@ namespace ControlPanleAPI.Controllers
         [HttpPost]
         [Route("addsubProduct")]//name api
 
-        public async Task<IActionResult> AddsubProduct([FromBody] SubProductDto dto)
+        public async Task<IActionResult> AddsubProduct([FromForm] SubProductDto dto)
         {
-            var entity = new SubProduct
+
+            var entity = new SubProductDto
             {
                 Name = dto.Name,
                 Description = dto.Description,
-                MainProductId = dto.MainProductId.Value
+                MainProductId = dto.MainProductId.Value,
+                Image=dto.Image,
             };
 
 
@@ -424,18 +430,32 @@ namespace ControlPanleAPI.Controllers
         }
 
         [HttpPut("editsubProduct")]
-        public async Task<IActionResult> EditsubProduct(SubProductDto dto)
+        public async Task<IActionResult> EditsubProduct([FromForm] SubProductDto dto)
         {
-            var entity = new SubProduct
+            var entity = new SubProductDto
             {
                 Id = dto.Id.Value,
                 Name = dto.Name,
                 Description = dto.Description,
-                MainProductId = dto.MainProductId.Value
+                MainProductId = dto.MainProductId.Value,
+                Image = dto.Image,  
             };
 
             var (success, message) = await _ProductsService.EditsubproductAsync(entity);
             return Ok(new { success = success, message = message });
+        }
+        [HttpGet("deleteProduct/{id}")]
+        public async Task<IActionResult> EditsubProduct(int? id)
+        {
+            var product = await _ProductsRepository.Query().Where(x => x.Id == id).FirstOrDefaultAsync();
+
+            if (product != null)
+            {
+                product.IsDeleted = true;
+                _ProductsRepository.Update(product);
+                await _ProductsRepository.SaveAsync();
+            }
+            return Ok(new { success =true});
         }
 
     }

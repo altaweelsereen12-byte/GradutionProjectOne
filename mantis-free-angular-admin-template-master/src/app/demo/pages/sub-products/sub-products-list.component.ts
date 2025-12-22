@@ -34,6 +34,8 @@ export class SubProductsListComponent implements OnInit {
   toastr = inject(ToastrService);
   deletingMap: any;
   showLoader: boolean = false;
+  imagePreviews: string;
+  mainProductId: number;
   constructor() { }
 
   ngOnInit(): void {
@@ -42,17 +44,25 @@ export class SubProductsListComponent implements OnInit {
   }
 
   loadData(): void {
-    this.subProductService.getAll().subscribe({
+    this.isLoadingSearch = true;
+
+    this.subProductService.getAll(this.mainProductId).subscribe({
       next: (data) => {
+        this.isLoadingSearch = false;
+
         this.subProducts = data;
         console.log('Sub products: ', data);
       },
       error: (err) => {
+        this.isLoadingSearch = false;
+
         console.error('Error loading sub products', err);
       }
     });
   }
-
+  search() {
+    this.loadData();
+  }
   loadMainProduct(): void {
     this.isLoadingSearch = true;
 
@@ -71,12 +81,64 @@ export class SubProductsListComponent implements OnInit {
   }
 
 
+  onImagesSelected(event: any) {
+    const files = event.target.files;
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        const base64 = e.target.result as string;
+        this.subProductInput.image = file;
+        // حفظ للعرض
+        this.imagePreviews = base64;
+
+        // حفظ بالمنتج كـ Base64
+
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+
+  removeImage(img: string) {
+    const index = this.imagePreviews.indexOf(img);
+    if (index >= 0) {
+      this.imagePreviews = null;
+      this.subProductInput.image = null;;
+    }
+  }
+
+  getImageUrl(base64: string): string {
+    if (!base64) return '';
+
+    // إذا السلسلة تبدأ بـ "data:image/"، نرجعها كما هي
+    if (base64.startsWith('data:image/')) {
+      return base64;
+    }
+
+    // نحدد النوع بناءً على البادئة الخاصة بالـ base64
+    let prefix = 'data:image/';
+    if (base64.startsWith('iVBORw0KGgo')) {
+      prefix += 'png';
+    } else if (base64.startsWith('/9j/')) {
+      prefix += 'jpeg';
+    } else if (base64.startsWith('UklGR')) {
+      prefix += 'webp';
+    } else {
+      prefix += 'png'; // افتراضي
+    }
+
+    return `${prefix};base64,${base64}`;
+  }
+
 
 
   open(content: any, subproduct: SubProductModel = null) {
     if (subproduct) {
       this.currnteProduct = subproduct.id;
       this.isLoadingSearch = false;
+      this.imagePreviews = subproduct.imageUrl;
 
       this.subProductInput = structuredClone(subproduct);
     } else {
@@ -86,10 +148,26 @@ export class SubProductsListComponent implements OnInit {
   }
 
   save() {
-    this.isLoadingSearch = true;
+    if (!this.subProductInput.name || this.subProductInput.name.trim() === '') {
+      this.toastr.error('please fill name');
+      return;
+    }
+    const formData = new FormData();
+
+    formData.append('name', this.subProductInput.name || '');
+    formData.append('description', this.subProductInput.description || '');
+    formData.append('image', this.subProductInput.image);
+    formData.append('mainProductId', this.subProductInput.mainProductId.toString());
+    if (this.currnteProduct)
+      formData.append('id', this.currnteProduct.toString());
+
+
+
 
     if (!this.currnteProduct) {
-      this.subProductService.add(this.subProductInput).subscribe({
+      this.isLoadingSearch = true;
+
+      this.subProductService.add(formData).subscribe({
 
         next: (res) => {
           if (res && res.success) {
@@ -113,7 +191,9 @@ export class SubProductsListComponent implements OnInit {
       });
 
     } else {
-      this.subProductService.edit(this.subProductInput).subscribe({
+      this.isLoadingSearch = true;
+
+      this.subProductService.edit(formData).subscribe({
         next: (res) => {
           if (res && res.success) {
             this.modalService.dismissAll()

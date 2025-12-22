@@ -9,6 +9,7 @@ import Swal from 'sweetalert2';
 import { AdminService } from '../../../service/admin.service';
 import { AdminDto } from '../../../model-view/admin.model';
 import { NzSpinModule } from 'ng-zorro-antd/spin';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-admin-list.component',
@@ -21,6 +22,7 @@ export class AdminListComponent {
   private adminService = inject(AdminService);
   private modalService = inject(NgbModal);
   private router = inject(Router);
+  toastr = inject(ToastrService);
 
   adminList: AdminDto[] = [];
   currentAdminInput: AdminDto = new AdminDto();
@@ -50,7 +52,7 @@ currentAdminId: number | null = null;
 
   open(content: any, admin: AdminDto | null = null) {
     if (admin) {
-this.currentAdminId = admin.Id || null;
+this.currentAdminId = admin.id || null;
       this.currentAdminInput = structuredClone(admin);
     } else {
       this.currentAdminId = null;
@@ -118,17 +120,18 @@ this.currentAdminId = admin.Id || null;
 
   confirmDelete(admin: AdminDto) {
     Swal.fire({
-      title: 'هل أنت متأكد؟',
-      text: `ستقوم بحذف الإدمن "${admin.username}" نهائياً`,
+      title: 'Are you sure ?',
+      text: `Admin  "${admin.username}" will be deleted`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
       cancelButtonColor: '#3085d6',
-      confirmButtonText: 'نعم، احذفه',
-      cancelButtonText: 'إلغاء'
+      confirmButtonText: 'yes, delete',
+      cancelButtonText: 'cancel'
     }).then((result) => {
-      if (result.isConfirmed && admin.Id != null) {
-        this.deleteAdmin(admin.Id);
+   
+      if (result.isConfirmed && admin.id != null) {
+        this.deleteAdmin(admin.id);
       }
     });
   }
@@ -136,12 +139,12 @@ this.currentAdminId = admin.Id || null;
   deleteAdmin(adminId: number) {
     this.adminService.deleteAdmin(adminId).subscribe({
       next: () => {
-        this.showSuccessAlert('تم حذف الإدمن بنجاح');
+        this.toastr.success("deleted successfully");
         this.getAdminList();
       },
       error: (err) => {
-        console.error('❌ فشل في حذف الإدمن', err);
-        this.showErrorAlert('فشل في حذف الإدمن');
+        this.toastr.error("deleted failed");
+
       }
     });
   }

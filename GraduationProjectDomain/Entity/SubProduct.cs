@@ -19,6 +19,8 @@ namespace GraduationProjectDomain.Entity
         public DateTime CreatedDate { get; set; }
         public MainProduct MainProduct { get; set; }    
         public string? CreatedBy { get; set; }
+        public string ?ImageUrl { get; set; }
+
 
     }
 }

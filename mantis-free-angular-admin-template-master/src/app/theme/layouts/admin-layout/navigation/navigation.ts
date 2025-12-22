@@ -11,6 +11,7 @@ export interface NavigationItem {
   exactMatch?: boolean;
   external?: boolean;
   target?: boolean;
+  isAdmin?: boolean;
   breadcrumbs?: boolean;
   children?: NavigationItem[];
   link?: string;
@@ -37,6 +38,25 @@ export const NavigationItems: NavigationItem[] = [
     ]
   },
   {
+    id: 'Admins',
+    title: 'Admins',
+    type: 'group',
+    icon: 'icon-navigation',
+    isAdmin: true,
+    children: [
+      {
+        id: 'Admins',
+        title: 'Admins',
+        type: 'item',
+        classes: 'nav-item',
+        url: '/adminlist',
+        icon: 'setting',
+        isAdmin:true,
+        target: false,
+        breadcrumbs: true
+      }]
+  },
+  {
     id: 'Product details',
     title: 'Product details',
     type: 'group',
@@ -49,7 +69,7 @@ export const NavigationItems: NavigationItem[] = [
         classes: 'nav-item',
         url: '/mainproducts',
         icon: 'shop',
-
+        isAdmin: true,
         target: false,
         breadcrumbs: true
       },
@@ -61,6 +81,7 @@ export const NavigationItems: NavigationItem[] = [
         url: '/subproducts',
         icon: 'branches'
         ,
+        isAdmin:true,
         target: false,
         breadcrumbs: true
       },
@@ -102,6 +123,8 @@ export const NavigationItems: NavigationItem[] = [
     title: 'Orders',
     type: 'group',
     icon: 'icon-navigation',
+    isAdmin: true,
+
     children: [
       {
         id: 'orders',
@@ -111,6 +134,7 @@ export const NavigationItems: NavigationItem[] = [
         classes: 'nav-item',
         icon: 'ordered-list',
         target: false,
+        isAdmin: true,
         breadcrumbs: true
       }
     ]

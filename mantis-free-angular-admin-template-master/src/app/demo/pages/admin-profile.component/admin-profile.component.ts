@@ -9,10 +9,11 @@ import Swal from 'sweetalert2';
 import { LoginService } from '../../../service/login-service';
 import { AdminDto } from '../../../model-view/admin.model';
 import { AdminService } from '../../../service/admin.service';   // ⭐ تمت الإضافة
+import { NzSpinModule } from 'ng-zorro-antd/spin';
 
 @Component({            
   selector: 'app-admin-profile',
-  imports: [RouterModule, FormsModule, HttpClientModule, CommonModule, CardComponent],
+  imports: [RouterModule, FormsModule, HttpClientModule, CommonModule, CardComponent, NzSpinModule],
   templateUrl: './admin-profile.component.html',
   styleUrls: ['./admin-profile.component.scss']
 })
@@ -31,6 +32,7 @@ export class AdminProfileComponent {
     console.log('📌 Admin Profile Loaded');
     this.loadAdminProfile();
   }
+  isLoadingSearch = false;
 
   loadAdminProfile() {
 
@@ -42,15 +44,20 @@ export class AdminProfileComponent {
       this.router.navigate(['/user-login']);
       return;
     }*/
-  const adminId = Number(user.sub); // رقم الإدمن من JWT
+    const adminId = Number(user.sub); // رقم الإدمن من JWT
+    this.isLoadingSearch = true;
 
     // ⭐ تعبئة القيم بناءً على UserToken
     this.adminService.getAdminById(adminId).subscribe({
-    next: (res) => {
+      next: (res) => {
+        this.isLoadingSearch = false;
+
       this.currentAdminInput = res; // تعبئة النموذج بالبيانات
       this.isLoading = false;
     },
-    error: () => {
+      error: () => {
+        this.isLoadingSearch = false;
+
       this.showErrorAlert('فشل تحميل بيانات الإدمن');
       this.isLoading = false;
     }

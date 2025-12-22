@@ -31,12 +31,18 @@
               </ul>
             </td>
             <td>
-              <button class="btn btn-sm btn-link me-1" (click)="openEditModal(option)">
-                <i class="fa-solid fa-pen-to-square"></i>
-              </button>
-              <button class="btn btn-sm btn-link text-danger" (click)="deleteOption(option)">
-                <i nz-icon nzType="delete"></i>
-              </button>
+              <div class="btn-group" role="group" aria-label="Admin procedures">
+
+                <button class="btn btn-warning btn-sm" (click)="openEditModal(option)">
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn btn-danger btn-sm" (click)="deleteOption(option)">
+                  <i nz-icon nzType="delete"></i>
+
+                </button>
+              </div>
+
+             
             </td>
           </tr>
         </tbody>

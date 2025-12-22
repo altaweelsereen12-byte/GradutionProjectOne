@@ -1,5 +1,5 @@
 export class AdminDto {
-   Id?: number;
+   id?: number;
   username?: string;
   email?: string;
   mobileNumber?: string;

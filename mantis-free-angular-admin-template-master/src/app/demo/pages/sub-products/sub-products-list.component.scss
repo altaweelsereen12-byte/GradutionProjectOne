@@ -23,3 +23,98 @@ nz-spin {
   display: inline-block;
   margin-right: 16px;
 }
+
+
+.image-box {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px dashed #dcdcdc;
+  padding: 4px;
+  background: #fafafa;
+  position: relative;
+  transition: .25s;
+}
+
+.image-box:hover {
+  border-color: #0d6efd;
+}
+
+.image-box img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+/* X Button */
+.image-remove-btn {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  border-radius: 50%;
+  padding: 3px 8px !important;
+  font-size: 14px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.2);
+}
+table {
+  margin-bottom: 0;
+
+
+
+  tbody {
+
+
+
+    .btn-group {
+      .btn {
+        padding: 0.375rem 0.75rem;
+        border-radius: 6px;
+        margin: 0 2px;
+        transition: all 0.2s ease;
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        &.btn-info {
+          background-color: #17a2b8;
+          border-color: #17a2b8;
+
+          &:hover {
+            background-color: #138496;
+            border-color: #117a8b;
+          }
+        }
+
+        &.btn-warning {
+          background-color: #ffc107;
+          border-color: #ffc107;
+          color: #212529;
+
+          &:hover {
+            background-color: #e0a800;
+            border-color: #d39e00;
+          }
+        }
+
+        &.btn-danger {
+          background-color: #dc3545;
+          border-color: #dc3545;
+
+          &:hover {
+            background-color: #c82333;
+            border-color: #bd2130;
+          }
+        }
+
+        i {
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
+}
+
+tr:last-child {
+  border-bottom: none;
+}
+

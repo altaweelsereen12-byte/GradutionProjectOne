@@ -16,6 +16,20 @@
 
 
         </div>
+        <div class="col-md-6">
+          <div class="form-group">
+            <label>Main Products </label>
+            <select [(ngModel)]="mainProductId" class="form-select" name="mainProductId"(ngModelChange)="search()">
+              <option  [value]="null"   >
+                select ...
+              </option>
+              <option *ngFor="let sp of mainproducts" [value]="sp.id"   >
+                {{ sp.name }}
+              </option>
+            </select>
+
+          </div>
+        </div>
       </div>
 
       <!-- جدول المنتجات -->
@@ -31,18 +45,22 @@
         </thead>
         <tbody>
           <tr *ngFor="let m of subProducts; let i = index">
-            <td>{{ m.id }}</td>
+            <td><img [src]="getImageUrl(m.imageUrl)" class="img-thumbnail" width="90" height="90" /></td>
             <td>{{ m.name }}</td>
             <td>{{ m.mainProduct?.name }}</td>
             <td>{{ m.description }}</td>
             <td>
-              <button class="btn btn-link" (click)="open(content, m)">
-                <i class="fa-solid fa-pen-to-square"></i>
-              </button>
-              <button class="btn btn-link text-danger" (click)="deleteSubProduct(m?.id)">
-                <i nz-icon nzType="delete"></i>
+              <div class="btn-group" role="group" aria-label="Admin procedures">
 
-              </button>
+                <button class="btn btn-warning btn-sm" (click)="open(content, m)">
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn btn-danger btn-sm" (click)="deleteSubProduct(m?.id)">
+                  <i nz-icon nzType="delete"></i>
+
+                </button>
+              </div>
+            
             </td>
           </tr>
         </tbody>
@@ -84,6 +102,23 @@
     <div class="mb-3">
       <label>Description:</label>
       <textarea class="form-control" [(ngModel)]="subProductInput.description"></textarea>
+    </div>
+
+    <input type="file" class="form-control" [(ngModel)]="subProductInput.image"
+           (change)="onImagesSelected($event)" />
+
+
+    <div class="row mt-3 g-3">
+      <div class="col-4 col-md-2">
+        <div class="image-box position-relative">
+          <img [src]="getImageUrl(imagePreviews)" class="img-fluid rounded border" />
+          <button type="button"
+                  class="btn btn-sm btn-danger image-remove-btn"
+                  (click)="removeImage(imagePreviews)">
+            &times;
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 

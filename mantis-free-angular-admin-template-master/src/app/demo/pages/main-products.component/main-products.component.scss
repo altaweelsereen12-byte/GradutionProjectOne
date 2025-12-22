@@ -1,322 +1,4 @@
-/* تنسيقات صفحة المنتجات الرئيسية */
 
-.page-header {
-  margin-bottom: 2rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid #e9ecef;
-
-  .card-title {
-    font-weight: 600;
-    color: #2c304d;
-  }
-
-  .text-muted {
-    font-size: 0.9rem;
-  }
-}
-
-.info-card {
-  .stat-card {
-    border-radius: 12px;
-    padding: 1.5rem;
-    color: white;
-    display: flex;
-    align-items: center;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-
-    .stat-icon {
-      font-size: 2.5rem;
-      margin-right: 1rem;
-      opacity: 0.9;
-    }
-
-    .stat-info {
-      h4 {
-        font-size: 2rem;
-        font-weight: 700;
-        margin-bottom: 0.25rem;
-      }
-
-      p {
-        margin-bottom: 0;
-        font-size: 0.9rem;
-        opacity: 0.9;
-      }
-    }
-  }
-}
-
-.table-responsive {
-  margin-top: 1rem;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
-
-  .table-loading {
-    text-align: center;
-    padding: 3rem;
-    background: #f8f9fa;
-    border-radius: 10px;
-
-    .spinner-border {
-      width: 3rem;
-      height: 3rem;
-      margin-bottom: 1rem;
-    }
-
-    p {
-      color: #6c757d;
-      font-size: 1.1rem;
-    }
-  }
-
-  table {
-    margin-bottom: 0;
-
-    thead {
-      th {
-        padding: 1rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        font-size: 0.85rem;
-        letter-spacing: 0.5px;
-        border-bottom: 2px solid #dee2e6;
-
-        &.text-center {
-          text-align: center;
-        }
-      }
-    }
-
-    tbody {
-      tr {
-        transition: all 0.3s ease;
-        border-bottom: 1px solid #f1f1f1;
-
-        &:hover {
-          background-color: #f8f9fa;
-          transform: translateY(-2px);
-          box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        td {
-          padding: 1rem;
-          vertical-align: middle;
-
-          .badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 32px;
-            height: 32px;
-            font-weight: 600;
-          }
-
-          .product-name {
-            font-weight: 600;
-            color: #2c304d;
-            display: flex;
-            align-items: center;
-
-            i {
-              font-size: 1.1rem;
-            }
-          }
-
-          .product-desc {
-            color: #6c757d;
-            line-height: 1.5;
-            max-width: 500px;
-          }
-
-          .btn-group {
-            .btn {
-              padding: 0.375rem 0.75rem;
-              border-radius: 6px;
-              margin: 0 2px;
-              transition: all 0.2s ease;
-
-              &:hover {
-                transform: translateY(-2px);
-                box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
-              }
-
-              &.btn-info {
-                background-color: #17a2b8;
-                border-color: #17a2b8;
-
-                &:hover {
-                  background-color: #138496;
-                  border-color: #117a8b;
-                }
-              }
-
-              &.btn-warning {
-                background-color: #ffc107;
-                border-color: #ffc107;
-                color: #212529;
-
-                &:hover {
-                  background-color: #e0a800;
-                  border-color: #d39e00;
-                }
-              }
-
-              &.btn-danger {
-                background-color: #dc3545;
-                border-color: #dc3545;
-
-                &:hover {
-                  background-color: #c82333;
-                  border-color: #bd2130;
-                }
-              }
-
-              i {
-                font-size: 0.9rem;
-              }
-            }
-          }
-        }
-      }
-
-      tr:last-child {
-        border-bottom: none;
-      }
-    }
-  }
-}
-
-/* تنسيقات النافذة المنبثقة */
-.modal-content {
-  border-radius: 15px;
-  overflow: hidden;
-  border: none;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-
-  .modal-header {
-    padding: 1.5rem;
-
-    .modal-title {
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-    }
-
-    .btn-close-white {
-      filter: invert(1) grayscale(100%) brightness(200%);
-    }
-  }
-
-  .modal-body {
-    padding: 2rem;
-
-    .form-label {
-      font-weight: 600;
-      color: #2c304d;
-      display: flex;
-      align-items: center;
-      margin-bottom: 0.5rem;
-    }
-
-    .form-control {
-      border: 1px solid #ced4da;
-      border-radius: 8px;
-      padding: 0.75rem 1rem;
-      transition: all 0.3s ease;
-
-      &:focus {
-        border-color: #4361ee;
-        box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.25);
-      }
-
-      &.form-control-lg {
-        font-size: 1.1rem;
-      }
-    }
-
-    .form-text {
-      font-size: 0.85rem;
-      color: #6c757d;
-      margin-top: 0.25rem;
-    }
-  }
-
-  .modal-footer {
-    padding: 1.5rem 2rem;
-    border-top: 1px solid #e9ecef;
-
-    .btn {
-      padding: 0.625rem 1.5rem;
-      border-radius: 8px;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.3s ease;
-
-      &:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      }
-
-      &.btn-primary {
-        background: linear-gradient(135deg, #4361ee 0%, #3a56d4 100%);
-        border: none;
-
-        &:hover {
-          background: linear-gradient(135deg, #3a56d4 0%, #2f48b9 100%);
-        }
-      }
-    }
-  }
-}
-
-
-/* تأثيرات إضافية */
-.btn-primary {
-  background: linear-gradient(135deg, #4361ee 0%, #3a56d4 100%);
-  border: none;
-  padding: 0.75rem 1.5rem;
-
-  &:hover {
-    background: linear-gradient(135deg, #3a56d4 0%, #2f48b9 100%);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
-  }
-}
-/* تأثير Active على الأزرار */
-.btn:active {
-  transform: scale(0.97);
-  transition: transform 0.1s;
-}
-
-/* تأثير Active على صف الجدول */
-.table tbody tr:active {
-  background-color: #e9ecef;
-  transform: translateY(0);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-/* تأثير Active على زر الإضافة */
-.btn-primary:active {
-  transform: scale(0.98);
-  box-shadow: 0 2px 5px rgba(67, 97, 238, 0.2);
-}
-
-
-/* رسالة عدم وجود بيانات */
-td.text-center {
-  i.fa-box-open {
-    color: #adb5bd;
-    margin-bottom: 1rem;
-  }
-
-  p {
-    color: #6c757d;
-    margin-bottom: 1rem;
-  }
-}
 .loader-overlay {
   position: fixed; /* يغطي الشاشة كاملة */
   top: 0;
@@ -341,4 +23,97 @@ nz-spin {
   margin-right: 16px;
 }
 
+
+.image-box {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px dashed #dcdcdc;
+  padding: 4px;
+  background: #fafafa;
+  position: relative;
+  transition: .25s;
+}
+
+.image-box:hover {
+  border-color: #0d6efd;
+}
+
+.image-box img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+/* X Button */
+.image-remove-btn {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  border-radius: 50%;
+  padding: 3px 8px !important;
+  font-size: 14px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.2);
+}
+table {
+  margin-bottom: 0;
+
+
+
+  tbody {
+
+
+
+    .btn-group {
+      .btn {
+        padding: 0.375rem 0.75rem;
+        border-radius: 6px;
+        margin: 0 2px;
+        transition: all 0.2s ease;
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        &.btn-info {
+          background-color: #17a2b8;
+          border-color: #17a2b8;
+
+          &:hover {
+            background-color: #138496;
+            border-color: #117a8b;
+          }
+        }
+
+        &.btn-warning {
+          background-color: #ffc107;
+          border-color: #ffc107;
+          color: #212529;
+
+          &:hover {
+            background-color: #e0a800;
+            border-color: #d39e00;
+          }
+        }
+
+        &.btn-danger {
+          background-color: #dc3545;
+          border-color: #dc3545;
+
+          &:hover {
+            background-color: #c82333;
+            border-color: #bd2130;
+          }
+        }
+
+        i {
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
+}
+
+tr:last-child {
+  border-bottom: none;
+}
 

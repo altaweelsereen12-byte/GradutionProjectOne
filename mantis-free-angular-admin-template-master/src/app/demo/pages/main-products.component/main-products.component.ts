@@ -36,6 +36,8 @@ export class MainProductsComponent {
   deletingMap: any;
   showLoader: boolean = false;
   currentModalRef: NgbModalRef | null = null;
+  imagePreviews: string;
+
   ngOnInit() {
     console.log('✅ تم تحميل صفحة المنتجات الرئيسية');
     this.getMainProductsList();
@@ -43,6 +45,57 @@ export class MainProductsComponent {
 
   isLoadingSearch = false;
 
+
+  onImagesSelected(event: any) {
+    const files = event.target.files;
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        const base64 = e.target.result as string;
+        this.mainProductInput.image = file;
+        // حفظ للعرض
+        this.imagePreviews=base64;
+
+        // حفظ بالمنتج كـ Base64
+
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+
+  removeImage(img: string) {
+    const index = this.imagePreviews.indexOf(img);
+    if (index >= 0) {
+      this.imagePreviews=null;
+      this.mainProductInput.image = null;;
+    }
+  }
+
+  getImageUrl(base64: string): string {
+    if (!base64) return '';
+
+    // إذا السلسلة تبدأ بـ "data:image/"، نرجعها كما هي
+    if (base64.startsWith('data:image/')) {
+      return base64;
+    }
+
+    // نحدد النوع بناءً على البادئة الخاصة بالـ base64
+    let prefix = 'data:image/';
+    if (base64.startsWith('iVBORw0KGgo')) {
+      prefix += 'png';
+    } else if (base64.startsWith('/9j/')) {
+      prefix += 'jpeg';
+    } else if (base64.startsWith('UklGR')) {
+      prefix += 'webp';
+    } else {
+      prefix += 'png'; // افتراضي
+    }
+
+    return `${prefix};base64,${base64}`;
+  }
   getMainProductsList() {
     this.isLoadingSearch = true;
 
@@ -61,10 +114,10 @@ export class MainProductsComponent {
 
 
   open(content: any, mainproduct: MainProductsModel = null) {
-    if (mainproduct) {
+    if (mainproduct && mainproduct.id) {
       this.currentProductId = mainproduct.id;
       this.isLoadingSearch = false;
-
+      this.imagePreviews = mainproduct.imageUrl;
       this.mainProductInput = structuredClone(mainproduct);
     } else {
       this.mainProductInput = new MainProductsModel();
@@ -80,35 +133,54 @@ export class MainProductsComponent {
 
   save() {
     if (!this.mainProductInput.name || this.mainProductInput.name.trim() === '') {
-      this.showErrorAlert('يرجى إدخال اسم المنتج');
+      this.showErrorAlert('please fill name');
       return;
     }
+    const formData = new FormData();
+
+    // الحقول العادية
+    formData.append('name', this.mainProductInput.name || '');
+    formData.append('description', this.mainProductInput.description || '');
+    formData.append('image', this.mainProductInput.image);
+    if (this.currentProductId)
+      formData.append('id', this.currentProductId.toString());
 
 
-    if (this.currentProductId === 0) {
+    if (this.currentProductId == null) {
+      this.isLoadingSearch = true
       // إنشاء منتج جديد
-      this.mainProductsService.mainProductCreate(this.mainProductInput).subscribe({
+      this.mainProductsService.mainProductCreate(formData).subscribe({
         next: (res) => {
-          this.showSuccessAlert('تم إضافة المنتج بنجاح');
+          this.isLoadingSearch = false
+
+          this.toastr.success('added successfully');
           this.closeModal();
           this.getMainProductsList();
         },
         error: (err) => {
+          this.isLoadingSearch = false
+
           console.error('❌ فشل في إضافة المنتج', err);
-          this.showErrorAlert('فشل في إضافة المنتج');
+          this.toastr.error('failed to create main product');
         }
       });
     } else {
       // تعديل منتج موجود
-      this.mainProductsService.mainProductEdit(this.mainProductInput).subscribe({
+      this.isLoadingSearch = true
+
+      this.mainProductsService.mainProductEdit(formData).subscribe({
         next: (res) => {
-          this.showSuccessAlert('تم تعديل المنتج بنجاح');
+          this.isLoadingSearch = false
+
+          this.toastr.success('update successfully');
           this.closeModal();
           this.getMainProductsList();
         },
         error: (err) => {
-          console.error('❌ فشل في تعديل المنتج', err);
-          this.showErrorAlert('فشل في تعديل المنتج');
+          this.isLoadingSearch = false
+
+          console.error('❌ failed', err);
+          this.toastr.error('failed to create main product');
         }
       });
     }
@@ -153,21 +225,19 @@ export class MainProductsComponent {
   deleteProduct(productId: number) {
     this.mainProductsService.deleteMainProduct(productId).subscribe({
       next: (res) => {
-        this.showSuccessAlert('تم حذف المنتج بنجاح');
+        this.toastr.success('deleted successfully');
         this.getMainProductsList();
       },
       error: (err) => {
-        console.error('❌ فشل في حذف المنتج', err);
-        this.showErrorAlert('فشل في حذف المنتج');
+        console.error('deleted failed', err);
+        this.toastr.error('deleted failed');
       }
     });
   }
 
   closeModal() {
-    if (this.currentModalRef) {
-      this.currentModalRef.close();
-      this.currentModalRef = null;
-    }
+    this.modalService.dismissAll();
+    
   }
 
   private showSuccessAlert(message: string) {
