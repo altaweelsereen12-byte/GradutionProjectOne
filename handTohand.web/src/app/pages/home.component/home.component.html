@@ -1,14 +1,19 @@
 <div *ngIf="isLoadingSearch" class="loader-overlay">
   <nz-spin nzSize="large"></nz-spin>
 </div>
+
 <div class="hero">
   <div class="container">
     <div class="row justify-content-between">
       <div class="col-lg-5">
         <div class="intro-excerpt">
-          <h1>Modern Interior <span clsas="d-block">Design Studio</span></h1>
-          <p class="mb-4">Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique.</p>
-          <p><a href="" class="btn btn-secondary me-2">Shop Now</a><a href="#" class="btn btn-white-outline">Explore</a></p>
+          <h1>Sharumi <h2> <span class="d-block">Your Social Marketplace</span></h2></h1>
+          
+          <p class="mb-4">A simple social platform to exchange products and services by supporting local skills and businesses in one place</p>
+          <p>
+            <a href="" class="btn btn-secondary me-2">Shop Now</a>
+            <a href="#" class="btn btn-white-outline">Explore</a>
+          </p>
         </div>
       </div>
       <div class="col-lg-7">
@@ -19,193 +24,118 @@
     </div>
   </div>
 </div>
-<!-- Auth Overlay -->
-<div class="auth-overlay" *ngIf="!isLogged ">
-  <div class="auth-card">
 
+<!-- Auth Overlay -->
+<div class="auth-overlay" *ngIf="!isLogged">
+  <div class="auth-card">
     <!-- Logo -->
     <div class="d-flex justify-content-center mb-3">
       <img src="../assets/images/login1.png" width="120" height="40" *ngIf="isLogin && !isforgot" />
       <img src="../assets/images/signup.png" width="140" height="40" *ngIf="!isLogin && !isforgot" />
       <img src="../assets/images/forget.png" width="200" height="40" *ngIf="isforgot" />
     </div>
-
     <!-- Switch Text -->
     <div class="text-end mb-3">
-      <a class="link-primary cursor-pointer"
-         (click)="toggleAuth()">
+      <a class="link-primary cursor-pointer" (click)="toggleAuth()">
         {{ isLogin ? "Don't have an account?" : "Already have an account?" }}
       </a>
     </div>
 
     <!-- Login Form -->
     <form *ngIf="isLogin && !isforgot" (ngSubmit)="createLogin()" #loginForm="ngForm">
-
       <div class="mb-3">
-        <input type="text" class="form-control"
-               placeholder="Username/Email"
-               name="username"
-               [(ngModel)]="loginModel.username"
-               required>
+        <input type="text" class="form-control" placeholder="Username/Email" name="username"
+               [(ngModel)]="loginModel.username" required>
       </div>
-
       <div class="mb-3">
-        <input type="password" class="form-control"
-               placeholder="Password"
-               name="password"
+        <input type="password" class="form-control" placeholder="Password" name="password"
                [(ngModel)]="loginModel.password">
       </div>
-
-      <button class="btn btn-primary w-100">
-        Login
-      </button>
+      <button class="btn btn-primary w-100">Login</button>
       <div class="text-start mb-3">
-        <a class="link-primary cursor-pointer"
-           (click)="toggleForgotPass()">
-          {{ "Forgot Your Password ?" }}
+        <a class="link-primary cursor-pointer" (click)="toggleForgotPass()">
+          Forgot Your Password ?
         </a>
       </div>
     </form>
 
     <!-- Register Form -->
-    <form *ngIf="!isLogin&& !isforgot" (ngSubmit)="register()" #registerForm="ngForm">
+    <form *ngIf="!isLogin && !isforgot" (ngSubmit)="register()" #registerForm="ngForm">
       <div class="row g-3">
-
-        <!-- Username + First Name -->
         <div class="col-md-6">
-          <input type="text"
-                 class="form-control"
-                 placeholder="Username"
-                 name="username"
-                 [(ngModel)]="registerModel.username"
-                 required>
+          <input type="text" class="form-control" placeholder="Username" name="username"
+                 [(ngModel)]="registerModel.username" required>
         </div>
         <div class="col-md-6">
-          <input type="text"
-                 class="form-control"
-                 placeholder="First Name"
-                 name="firstName"
-                 [(ngModel)]="registerModel.firstName"
-                 required>
-        </div>
-
-        <!-- Last Name + Email -->
-        <div class="col-md-6">
-          <input type="text"
-                 class="form-control"
-                 placeholder="Last Name"
-                 name="lastName"
-                 [(ngModel)]="registerModel.lastName"
-                 required>
+          <input type="text" class="form-control" placeholder="First Name" name="firstName"
+                 [(ngModel)]="registerModel.firstName" required>
         </div>
         <div class="col-md-6">
-          <input type="email"
-                 class="form-control"
-                 placeholder="Email"
-                 name="email"
-                 [(ngModel)]="registerModel.email"
-                 required>
-        </div>
-
-        <!-- Mobile Number + Address -->
-        <div class="col-md-6">
-          <input type="tel"
-                 class="form-control"
-                 placeholder="Mobile Number"
-                 name="mobileNumber"
-                 [(ngModel)]="registerModel.mobileNumber"
-                 required>
+          <input type="text" class="form-control" placeholder="Last Name" name="lastName"
+                 [(ngModel)]="registerModel.lastName" required>
         </div>
         <div class="col-md-6">
-          <input type="text"
-                 class="form-control"
-                 placeholder="Address"
-                 name="address"
-                 [(ngModel)]="registerModel.address"
-                 required>
-        </div>
-
-        <!-- Password + Confirm Password -->
-        <div class="col-md-6">
-          <input type="password"
-                 class="form-control"
-                 placeholder="Password"
-                 name="password"
-                 [(ngModel)]="registerModel.password"
-                 required>
+          <input type="email" class="form-control" placeholder="Email" name="email"
+                 [(ngModel)]="registerModel.email" required>
         </div>
         <div class="col-md-6">
-          <input type="password"
-                 class="form-control"
-                 placeholder="Confirm Password"
-                 name="confirmPassword"
-                 [(ngModel)]="registerModel.confirmPassword"
-                 required>
+          <input type="tel" class="form-control" placeholder="Mobile Number" name="mobileNumber"
+                 [(ngModel)]="registerModel.mobileNumber" required>
         </div>
-
-        <!-- زر التسجيل -->
+        <div class="col-md-6">
+          <input type="text" class="form-control" placeholder="Address" name="address"
+                 [(ngModel)]="registerModel.address" required>
+        </div>
+        <div class="col-md-6">
+          <input type="password" class="form-control" placeholder="Password" name="password"
+                 [(ngModel)]="registerModel.password" required>
+        </div>
+        <div class="col-md-6">
+          <input type="password" class="form-control" placeholder="Confirm Password" name="confirmPassword"
+                 [(ngModel)]="registerModel.confirmPassword" required>
+        </div>
         <div class="col-12">
-          <button type="submit" class="btn btn-primary w-100">
-            Create Account
-          </button>
+          <button type="submit" class="btn btn-primary w-100">Create Account</button>
         </div>
-
-
-
       </div>
     </form>
+
     <div class="" *ngIf="isforgot">
-
-
       <p class="text-dark mb-4" *ngIf="!isSend">
         Enter your registered email address and we’ll send you a link to reset your password.
       </p>
       <div class="row" *ngIf="!isChangeTrue">
         <div class="col-md-12" *ngIf="!isSend">
           <div class=" mb-3">
-            <input type="email"
-                   class="form-control"
-                   id="resetInput.email"
-                   placeholder="Enter your email"
+            <input type="email" class="form-control" placeholder="Enter your email"
                    [(ngModel)]="resetInput.email" />
           </div>
         </div>
         <div class="col-md-12">
           <div class="form-group mb-3" *ngIf="isSend">
-            <input type="text"
-                   class="form-control"
-                   id="resetInput.code"
-                   placeholder="Enter the code"
+            <input type="text" class="form-control" placeholder="Enter the code"
                    [(ngModel)]="resetInput.code" autocomplete="off" />
           </div>
         </div>
         <div class="col-md-12">
           <div class="form-group mb-3" *ngIf="isSend">
-            <input type="password"
-                   class="form-control"
-                   id="resetInput.newPassword"
-                   placeholder="Enter your new password"
+            <input type="password" class="form-control" placeholder="Enter your new password"
                    [(ngModel)]="resetInput.newPassword" autocomplete="off" />
           </div>
         </div>
         <div class="col-md-12">
           <div class="form-group mb-3" *ngIf="isSend">
-            <input type="password"
-                   class="form-control"
-                   id="resetInput.confirmPassword"
-                   placeholder="Enter the confirm Password"
-                   autocomplete="off"
-                   [(ngModel)]="resetInput.confirmPassword" />
+            <input type="password" class="form-control" placeholder="Enter the confirm Password"
+                   autocomplete="off" [(ngModel)]="resetInput.confirmPassword" />
           </div>
         </div>
-
       </div>
     </div>
+
     <div *ngIf="isChangeTrue">
       <p class="text-primary mb-4 w-100">
-        your password has been chnaged succssfully, you can back to <a class="link-primary cursor-pointer"
-                                                                       (click)="toggleAuth()">login</a> .
-
+        your password has been changed successfully, you can back to
+        <a class="link-primary cursor-pointer" (click)="toggleAuth()">login</a>.
       </p>
     </div>
 
@@ -213,184 +143,51 @@
       <button type="button" class="btn btn-primary" (click)="verificationcode()">verification code</button>
     </div>
 
-    <div class="d-grid mt-4" *ngIf="isSend &&!isChangeTrue && !isLogin&& isforgot">
+    <div class="d-grid mt-4" *ngIf="isSend &&!isChangeTrue && !isLogin && isforgot">
       <button type="button" class="btn btn-primary" (click)="changePassword()">change Password </button>
     </div>
-
-
 
   </div>
 </div>
 
-
-
-
-
+<!-- Product Section -->
 <div class="product-section">
   <div class="container">
     <div class="row">
-
-      <!-- Start Column 1 -->
       <div class="col-md-12 col-lg-3 mb-5 mb-lg-0">
-        <h2 class="mb-4 section-title">Crafted with excellent material.</h2>
-        <p class="mb-4">Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique. </p>
+        <h2 class="mb-4 section-title">Customer Favorites!</h2>
+        <h6 class="mb-4">See What Everyone’s Requesting.</h6>
         <p><a href="shop.html" class="btn">Explore</a></p>
       </div>
-      <!-- End Column 1 -->
-      <!-- Start Column 2 -->
+
       <div class="col-12 col-md-4 col-lg-3 mb-5 mb-md-0" *ngFor="let item of topProducts">
         <a class="product-item" routerLink="/productDetails/{{item.productId}}">
-          <!-- صورة المنتج -->
-          <img [src]="getImageUrl(item.productVariant.product.productImages?.[0]?.imageUrl)"
-               class="img-fluid product-thumbnail">
-
-          <!-- اسم المنتج -->
+          <img [src]="getImageUrl(item.productVariant.product.productImages?.[0]?.imageUrl)" class="img-fluid product-thumbnail">
           <h3 class="product-title">{{ item.productName }}</h3>
-
-          <!-- السعر -->
           <strong class="product-price">
-            {{
-          item.productVariant.price !== undefined
-            ? ('$' + item.productVariant.price)
-            : ('$' + item.productVariant.product.basePrice)
-            }}
+            {{ item.productVariant.price !== undefined ? ('$' + item.productVariant.price) : ('$' + item.productVariant.product.basePrice) }}
           </strong>
-
-          <!-- أيقونة الحذف -->
           <span class="icon-cross">
             <img src="assets/images/cross.svg" class="img-fluid">
           </span>
         </a>
       </div>
-
-
-
-      <!-- End Column 4 -->
-
     </div>
   </div>
 </div>
 
-<!-- Start Why Choose Us Section -->
-<div class="why-choose-section">
-  <div class="container">
-    <div class="row justify-content-between">
-      <div class="col-lg-6">
-        <h2 class="section-title">Why Choose Us</h2>
-        <p>Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique.</p>
-
-        <div class="row my-5">
-          <div class="col-6 col-md-6">
-            <div class="feature">
-              <div class="icon">
-                <img src="assets/images/truck.svg" alt="Image" class="imf-fluid">
-              </div>
-              <h3>Fast &amp; Free Shipping</h3>
-              <p>Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate.</p>
-            </div>
-          </div>
-
-          <div class="col-6 col-md-6">
-            <div class="feature">
-              <div class="icon">
-                <img src="assets/images/bag.svg" alt="Image" class="imf-fluid">
-              </div>
-              <h3>Easy to Shop</h3>
-              <p>Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate.</p>
-            </div>
-          </div>
-
-          <div class="col-6 col-md-6">
-            <div class="feature">
-              <div class="icon">
-                <img src="assets/images/support.svg" alt="Image" class="imf-fluid">
-              </div>
-              <h3>24/7 Support</h3>
-              <p>Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate.</p>
-            </div>
-          </div>
-
-          <div class="col-6 col-md-6">
-            <div class="feature">
-              <div class="icon">
-                <img src="assets/images/return.svg" alt="Image" class="imf-fluid">
-              </div>
-              <h3>Hassle Free Returns</h3>
-              <p>Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate.</p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="col-lg-5">
-        <div class="img-wrap">
-          <img src="assets/images/why.png" alt="Image" class="img-fluid">
-        </div>
-      </div>
-
-    </div>
-  </div>
-</div>
-<!-- End Why Choose Us Section -->
-<!-- Start We Help Section -->
-<div class="we-help-section">
-  <div class="container">
-    <div class="row justify-content-between">
-      <div class="col-lg-7 mb-5 mb-lg-0">
-        <div class="imgs-grid">
-          <div class="grid grid-1"><img src="assets/images/a1.png" alt="Untree.co"></div>
-          <div class="grid grid-2"><img src="assets/images/a2.png" alt="Untree.co"></div>
-          <div class="grid grid-3"><img src="assets/images/z1.png" alt="Untree.co"></div>
-        </div>
-      </div>
-      <div class="col-lg-5 ps-lg-5">
-        <h2 class="section-title mb-4">We Help You Make Modern Interior Design</h2>
-        <p>Donec facilisis quam ut purus rutrum lobortis. Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique. Pellentesque habitant morbi tristique senectus et netus et malesuada</p>
-
-        <ul class="list-unstyled custom-list my-4">
-          <li>Donec vitae odio quis nisl dapibus malesuada</li>
-          <li>Donec vitae odio quis nisl dapibus malesuada</li>
-          <li>Donec vitae odio quis nisl dapibus malesuada</li>
-          <li>Donec vitae odio quis nisl dapibus malesuada</li>
-        </ul>
-        <p><a herf="#" class="btn">Explore</a></p>
-      </div>
-    </div>
-  </div>
-</div>
-<!-- End We Help Section -->
-<!-- Start Popular Product -->
-<div class="popular-product">
-  <div class="container">
-    <div class="row ">
-
-      <div class="col-12 col-md-6 col-lg-4 mb-4 mb-lg-0 d-flex justify-content-center" *ngFor="let item of mainProducts">
-        <div class="product-item-sm d-flex">
-          <div class="thumbnail">
-            <img src="assets/images/product-1.png" alt="Image" class="img-fluid">
-          </div>
-          <div class="pt-3">
-            <h3>{{item.name}}</h3>
-            <p>{{item.description}}</p>
-            <p><a routerLink="/subproduct/{{item.id}}"class="text-primary" >View Subproduct</a></p>
-          </div>
-        </div>
-      </div>
-
-    
-
-    </div>
-  </div>
-</div>
-<!-- End Popular Product -->
-<!-- Start Testimonial Slider -->
+<!-- Our Team Section (Slider) -->
 <div class="testimonial-section">
   <div class="container">
     <div class="row">
       <div class="col-lg-7 mx-auto text-center">
-        <h2 class="section-title">Testimonials</h2>
+        <h2 class="section-title">
+          <i class="fas fa-users" style="margin-right:10px;"></i>
+          Our Team
+        </h2>
       </div>
+
+
     </div>
 
     <div class="row justify-content-center">
@@ -398,140 +195,75 @@
         <div class="testimonial-slider-wrap text-center">
 
           <div id="testimonial-nav">
-            <span class="prev" data-controls="prev"><span class="fa fa-chevron-left"></span></span>
-            <span class="next" data-controls="next"><span class="fa fa-chevron-right"></span></span>
+            <span class="prev" data-controls="prev">
+              <span class="fa fa-chevron-left"></span>
+            </span>
+            <span class="next" data-controls="next">
+              <span class="fa fa-chevron-right"></span>
+            </span>
           </div>
 
           <div class="testimonial-slider">
-
             <div class="item">
-              <div class="row justify-content-center">
-                <div class="col-lg-8 mx-auto">
-
-                  <div class="testimonial-block text-center">
-                    <blockquote class="mb-5">
-                      <p>&ldquo;Donec facilisis quam ut purus rutrum lobortis. Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Integer convallis volutpat dui quis scelerisque.&rdquo;</p>
-                    </blockquote>
-
-                    <div class="author-info">
-                      <div class="author-pic">
-                        <img src="assets/images/person-1.png" alt="Maria Jones" class="img-fluid">
-                      </div>
-                      <h3 class="font-weight-bold">Maria Jones</h3>
-                      <span class="position d-block mb-3">CEO, Co-Founder, XYZ Inc.</span>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
+              <h3 class="font-weight-bold">Sereen Altaweel</h3>
             </div>
-            <!-- END item -->
-
             <div class="item">
-              <div class="row justify-content-center">
-                <div class="col-lg-8 mx-auto">
-
-                  <div class="testimonial-block text-center">
-                    <blockquote class="mb-5">
-                      <p>&ldquo;Donec facilisis quam ut purus rutrum lobortis. Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Integer convallis volutpat dui quis scelerisque.&rdquo;</p>
-                    </blockquote>
-
-                    <div class="author-info">
-                      <div class="author-pic">
-                        <img src="assets/images/person-1.png" alt="Maria Jones" class="img-fluid">
-                      </div>
-                      <h3 class="font-weight-bold">Maria Jones</h3>
-                      <span class="position d-block mb-3">CEO, Co-Founder, XYZ Inc.</span>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
+              <h3 class="font-weight-bold">Leena Soub</h3>
             </div>
-            <!-- END item -->
-
             <div class="item">
-              <div class="row justify-content-center">
-                <div class="col-lg-8 mx-auto">
-
-                  <div class="testimonial-block text-center">
-                    <blockquote class="mb-5">
-                      <p>&ldquo;Donec facilisis quam ut purus rutrum lobortis. Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Integer convallis volutpat dui quis scelerisque.&rdquo;</p>
-                    </blockquote>
-
-                    <div class="author-info">
-                      <div class="author-pic">
-                        <img src="assets/images/person-1.png" alt="Maria Jones" class="img-fluid">
-                      </div>
-                      <h3 class="font-weight-bold">Maria Jones</h3>
-                      <span class="position d-block mb-3">CEO, Co-Founder, XYZ Inc.</span>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
+              <h3 class="font-weight-bold">Tala Almomani</h3>
             </div>
-            <!-- END item -->
+            <div class="item">
+              <h3 class="font-weight-bold">Marim Almashaqba</h3>
+            </div>
+          </div><!-- /.testimonial-slider -->
 
-          </div>
-
-        </div>
+        </div><!-- /.testimonial-slider-wrap -->
       </div>
     </div>
   </div>
 </div>
-<!-- End Testimonial Slider -->
-<!-- Start Blog Section -->
+<!-- End Our Team Section -->
+<!-- Blog Section -->
 <div class="blog-section">
   <div class="container">
     <div class="row mb-5">
       <div class="col-md-6">
-        <h2 class="section-title">Comming Soon</h2>
+        <h2 class="section-title">Coming Soon</h2>
       </div>
-      <!--<div class="col-md-6 text-start text-md-end">
-        <a href="#" class="more">View All Posts</a>
-      </div>-->
     </div>
-
     <div class="row">
-
       <div class="col-12 col-sm-6 col-md-4 mb-4 mb-md-0">
         <div class="post-entry">
-          <a href="#" class="post-thumbnail"><img src="assets/images/b1.png" alt="Image" class="img-fluid"></a>
+          <a href="#" class="post-thumbnail">
+            <img src="assets/images/b1.png" alt="Image" class="img-fluid">
+          </a>
           <div class="post-content-entry">
-            <h3><a href="#">First Time Home Owner Ideas</a></h3>
-            <div class="meta">
-              <span>by <a href="#">Kristin Watson</a></span> <span>on <a href="#">Dec 19, 2021</a></span>
-            </div>
+            <h3>Connect, share, and explore products and services.</h3>
           </div>
         </div>
       </div>
-
       <div class="col-12 col-sm-6 col-md-4 mb-4 mb-md-0">
         <div class="post-entry">
-          <a href="#" class="post-thumbnail"><img src="assets/images/b2.png" alt="Image" class="img-fluid"></a>
+          <a href="#" class="post-thumbnail">
+            <img src="assets/images/b2.png" alt="Image" class="img-fluid">
+          </a>
           <div class="post-content-entry">
-            <h3><a href="#">How To Keep Your Furniture Clean</a></h3>
-            <div class="meta">
-              <span>by <a href="#">Robert Fox</a></span> <span>on <a href="#">Dec 15, 2021</a></span>
-            </div>
+            <h3>Fast and reliable delivery through trusted partners.</h3>
           </div>
         </div>
       </div>
-
       <div class="col-12 col-sm-6 col-md-4 mb-4 mb-md-0">
         <div class="post-entry">
-          <a href="#" class="post-thumbnail"><img src="assets/images/b3.png" alt="Image" class="img-fluid"></a>
+          <a href="#" class="post-thumbnail">
+            <img src="assets/images/b3.png" alt="Image" class="img-fluid">
+          </a>
           <div class="post-content-entry">
-            <h3><a href="#">Small Space Furniture Apartment Ideas</a></h3>
-            <div class="meta">
-              <span>by <a href="#">Kristin Watson</a></span> <span>on <a href="#">Dec 12, 2021</a></span>
-            </div>
+            <h3>Offer your skills and services to the community.</h3>
           </div>
         </div>
       </div>
-
     </div>
   </div>
 </div>
-<!-- End Blog Section -->	
+<!-- End Blog Section -->
