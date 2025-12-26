@@ -66,7 +66,7 @@ namespace GraduationProjectDomain.Dtos
         public int Id { get; set; }
 
         public string Name { get; set; }
-        public List<OptionValueDto> Values { get; set; } = new List<OptionValueDto>();
+        public List<OptionValueDto>? Values { get; set; } = new List<OptionValueDto>();
 
 
     }
@@ -75,8 +75,8 @@ namespace GraduationProjectDomain.Dtos
         public int Id { get; set; }
 
         public int OptionId { get; set; }
-        public OptionDto Option { get; set; }
+        public OptionDto? Option { get; set; }
 
-        public string Value { get; set; }
+        public string ?Value { get; set; }
     }
 }

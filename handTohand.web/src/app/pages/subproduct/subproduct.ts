@@ -48,5 +48,23 @@ export class Subproduct {
         
       });
   }
+  getImageUrl(base64: string): string {
+    let prefix = 'data:image/';
+    if (base64) {
+      if (base64.startsWith('iVBORw0KGgo')) {
+        prefix += 'png';
+      } else if (base64.startsWith('/9j/')) {
+        prefix += 'jpeg';
+      } else if (base64.startsWith('UklGR')) {
+        prefix += 'webp';
+      } else {
+        prefix += 'png'; // افتراضي
+      }
+
+      return `${prefix};base64,${base64}`;
+    }
+    return '';
+  }
+
 
 }

@@ -29,7 +29,7 @@
             <label class="form-label fw-semibold">Sub Products</label>
             <select [(ngModel)]="product.subProduct" class="form-select" name="subProduct" [disabled]="isView">
               <option *ngFor="let sp of subProducts" [value]="sp.id">
-                {{ sp.name }}
+                {{sp.mainProduct.name}} / {{ sp.name }}
               </option>
             </select>
 
@@ -110,7 +110,7 @@
                      [(ngModel)]="v.sku"
                      name="sku{{ i }}"
                      class="form-control" [disabled]="isView"
-                     required minlength="3" maxlength="20" />
+                      minlength="3" maxlength="20" />
             </div>
 
             <div class="col-md-3">
@@ -118,7 +118,7 @@
                      [(ngModel)]="v.price"
                      name="price{{ i }}"
                      class="form-control" [disabled]="isView"
-                     required min="1" step="any" />
+                      min="0" step="any" />
             </div>
 
             <div class="col-md-3">
@@ -126,7 +126,7 @@
                      [(ngModel)]="v.quantity"
                      name="qty{{ i }}"
                      class="form-control" [disabled]="isView"
-                     required min="1" step="1" />
+                      min="1" step="1" />
             </div>
 
             <div class="col-md-3">
@@ -160,7 +160,7 @@
     ------------------------- -->
       <div class="d-flex justify-content-end mt-4">
         <button type="submit" class="btn btn-success" *ngIf="!isView"
-                [disabled]="!product.name || !product.basePrice || !product.optionValueIds || product.optionValueIds.length==0">
+                [disabled]="!product.name || product.basePrice==null ">
           Save Product
         </button>
       </div>

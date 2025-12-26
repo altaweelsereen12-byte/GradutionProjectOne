@@ -7,12 +7,11 @@
     <div class="row justify-content-between">
       <div class="col-lg-5">
         <div class="intro-excerpt">
-          <h1>Sharumi <h2> <span class="d-block">Your Social Marketplace</span></h2></h1>
-          
+          <h1>Sharumi <h2> <span class="d-block text-white">Your Social Marketplace</span></h2></h1>
+
           <p class="mb-4">A simple social platform to exchange products and services by supporting local skills and businesses in one place</p>
           <p>
-            <a href="" class="btn btn-secondary me-2">Shop Now</a>
-            <a href="#" class="btn btn-white-outline">Explore</a>
+            <a href="#" class="btn btn-warning  " routerLink="/shop">shop Now</a>
           </p>
         </div>
       </div>
@@ -155,10 +154,20 @@
   <div class="container">
     <div class="row">
       <div class="col-md-12 col-lg-3 mb-5 mb-lg-0">
-        <h2 class="mb-4 section-title">Customer Favorites!</h2>
-        <h6 class="mb-4">See What Everyone’s Requesting.</h6>
-        <p><a href="shop.html" class="btn">Explore</a></p>
+
+        <h2 class="mb-4 section-title">Trending on Sharumi!</h2>
+
+        <h6 class="mb-4">
+          Explore the products and services that are getting the most attention right now.
+          Discover what the community is actively looking for and engaging with...
+        </h6>
+
+        <p>
+          <a routerLink="/shop" class="btn">Explore</a>
+        </p>
+
       </div>
+
 
       <div class="col-12 col-md-4 col-lg-3 mb-5 mb-md-0" *ngFor="let item of topProducts">
         <a class="product-item" routerLink="/productDetails/{{item.productId}}">
@@ -172,6 +181,28 @@
           </span>
         </a>
       </div>
+    </div>
+  </div>
+</div>
+<div class="popular-product">
+  <div class="container">
+    <div class="row ">
+
+      <div class="col-12 col-md-6 col-lg-4 mb-4 mb-lg-0 d-flex justify-content-center" *ngFor="let item of mainProducts">
+        <div class="product-item-sm d-flex">
+          <div class="thumbnail">
+            <img [src]="getImageUrl(item.imageUrl)" alt="Image" class="img-fluid">
+          </div>
+          <div class="pt-3">
+            <h3>{{item.name}}</h3>
+            <p>{{item.description}}</p>
+            <p><a routerLink="/subproduct/{{item.id}}" class="text-primary">View Subproduct</a></p>
+          </div>
+        </div>
+      </div>
+
+
+
     </div>
   </div>
 </div>

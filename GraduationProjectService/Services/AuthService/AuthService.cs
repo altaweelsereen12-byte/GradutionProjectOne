@@ -23,11 +23,13 @@ namespace GraduationProjectService.Services.AuthService
     public class AuthService : IAuthService
     {
         private readonly IRepository<Admin> _adminRepository;
+        private readonly IUnitOfWork _unitOfWork;
 
 
         private readonly IConfiguration _configuration;
 
-        public AuthService(IRepository<Admin> adminRepository, IConfiguration configuration )
+        public AuthService(IRepository<Admin> adminRepository, IConfiguration configuration,
+            IUnitOfWork unitOfWork)
         {
             _adminRepository = adminRepository;
             
@@ -72,14 +74,14 @@ namespace GraduationProjectService.Services.AuthService
                 LastName = dto.LastName,
                 Address = dto.Address,
                 CreatedBy = dto.IsUserRegister ? "BY_USER" : "BY_SuperAdmin",
-                RoleId = dto.IsUserRegister ? (int)RoleEnum.ProductOwner : (int)RoleEnum.SuperAdmin,
+                RoleId =(int)RoleEnum.ProductOwner,
                 IsActive = true,
                 CreatedDate = DateTime.Now
 
             };
 
             _adminRepository.Add(admin);
-            await _adminRepository.SaveAsync();
+            await _unitOfWork.SaveChangesAsync();
 
             return (true, "Admin registered successfully!");
         }
@@ -91,30 +93,28 @@ namespace GraduationProjectService.Services.AuthService
             return Convert.ToBase64String(bytes);
         }
 
-        public async Task<(bool Success, string Token, string Message)> Login(string usernameOrEmail, string password)
+        public async Task<(bool Success, string Token, string Message)> Login(
+            string usernameOrEmail, string password)
         {
-            // 1️⃣ Validate input
             if (string.IsNullOrWhiteSpace(usernameOrEmail) || string.IsNullOrWhiteSpace(password))
                 return (false, null, "Username/Email and Password are required.");
 
-            // 2️⃣ Find admin by username or email
-            var admin = await _adminRepository.Query().FirstOrDefaultAsync(a =>
-                a.Username.ToLower().Trim() == usernameOrEmail.ToLower().Trim() ||
-                a.Email.ToLower().Trim() == usernameOrEmail.ToLower().Trim());
+            var admin = await _adminRepository.Query()
+                .AsNoTracking()
+                .FirstOrDefaultAsync(a =>
+                    a.Username == usernameOrEmail ||
+                    a.Email == usernameOrEmail);
 
             if (admin == null)
                 return (false, null, "Invalid username/email or password.");
 
-            // 3️⃣ Verify password
-            var hashedPassword = HashPassword(password);
-            if (admin.PasswordHash != hashedPassword)
+            if (admin.PasswordHash != HashPassword(password))
                 return (false, null, "Invalid username/email or password.");
 
-            // 4️⃣ Generate JWT token
             var token = GenerateJwtToken(admin);
-
             return (true, token, "Login successful.");
         }
+
 
         private string GenerateJwtToken(Admin admin)
         {
@@ -161,7 +161,8 @@ namespace GraduationProjectService.Services.AuthService
                 var verificationCode = code.ToString();
                 admain.VerificationCode = verificationCode;
                 _adminRepository.Update(admain);
-                await _adminRepository.SaveAsync();
+                //await _adminRepository.SaveAsync();
+                await _unitOfWork.SaveChangesAsync();
 
 
                 MailMessage mail = new MailMessage();
@@ -218,7 +219,8 @@ namespace GraduationProjectService.Services.AuthService
             admain.PasswordHash = HashPassword (dto.NewPassword);
 
             _adminRepository.Update(admain);
-            await _adminRepository.SaveAsync();
+            // await _adminRepository.SaveAsync();
+            await _unitOfWork.SaveChangesAsync();
 
 
             return (true, "Success");

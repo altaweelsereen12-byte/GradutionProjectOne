@@ -112,7 +112,7 @@ export class MainProductsService {
   }
 
   deleteMainProduct(id: number): Observable<any> {
-  return this.http.delete<any>(`${this.DeleteUrl}/${id}`);
+    return this.http.get<any>(`${this.DeleteUrl}/${id}`);
 }
 
 

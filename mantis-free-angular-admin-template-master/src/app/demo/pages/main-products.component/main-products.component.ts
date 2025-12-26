@@ -223,12 +223,18 @@ export class MainProductsComponent {
   }
 
   deleteProduct(productId: number) {
+    this.isLoadingSearch = true
+
     this.mainProductsService.deleteMainProduct(productId).subscribe({
       next: (res) => {
+        this.isLoadingSearch = false
+
         this.toastr.success('deleted successfully');
         this.getMainProductsList();
       },
       error: (err) => {
+        this.isLoadingSearch = false
+
         console.error('deleted failed', err);
         this.toastr.error('deleted failed');
       }

@@ -67,7 +67,7 @@
                 select ..
               </option>
               <option *ngFor="let sp of subProducts" [value]="sp.id" [selected]="filters.subProduct==sp.id">
-                {{ sp.name }}
+                {{sp.mainProduct.name}} /  {{ sp.name }}
               </option>
             </select>
 
@@ -158,6 +158,7 @@
                 </button>
               </div>
               <h3 class="product-title mt-3">{{ product.name }}</h3>
+              <p><small class="product-title mt-1 text-dark">{{product.subProductResult?.mainProduct?.name}} /{{ product.subProductResult?.name }}</small></p>
               <strong class="product-price">${{ product.basePrice }}</strong>
 
 

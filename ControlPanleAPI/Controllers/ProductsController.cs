@@ -19,13 +19,15 @@ namespace ControlPanleAPI.Controllers
         private readonly IRepository<OptionValue> _OptionValueRepository;
         private readonly IRepository<SubProduct> _SubProductRepository;
         private readonly IRepository<MainProduct> _MainProductRepository;
+        private readonly IUnitOfWork _unitOfWork;
 
         public ProductsController(IProductsService ProductsService,
             IRepository<Product> ProductsRepository,
             IRepository<Option> OptionRepository,
             IRepository<OptionValue> OptionValueRepository,
             IRepository<SubProduct> SubProductRepository,
-            IRepository<MainProduct> MainProductRepository)
+            IRepository<MainProduct> MainProductRepository,
+            IUnitOfWork unitOfWork)
         {
 
             _ProductsService = ProductsService;
@@ -34,6 +36,7 @@ namespace ControlPanleAPI.Controllers
             _OptionValueRepository = OptionValueRepository;
             _SubProductRepository = SubProductRepository;
             _MainProductRepository = MainProductRepository;
+            _unitOfWork = unitOfWork;
         }
 
 
@@ -58,43 +61,22 @@ namespace ControlPanleAPI.Controllers
         //}
 
         [HttpPost]
-        [Route("search")]//name api
+        [Route("search")]
         public async Task<IActionResult> Search([FromQuery] ProductSearchDto dto)
         {
-            var (products, total) = await _ProductsService.SearchProductsAsync(dto);
+            // جلب النتائج مع الـ DTO مباشرة من الخدمة
+            var (productsDto, total) = await _ProductsService.SearchProductsAsync(dto);
 
-            var result = products.Select(p => new ProductResultItemDto
-            {
-                Id = p.Id,
-                Name = p.Name,
-                Description = p.Description,
-                BasePrice = p.BasePrice,
-                SubProduct = p.SubProduct.Id,
-                SubProductResult = new SubProductrResultDto
-                {
-                    Id = p.SubProduct?.Id,
-                    Name = p.SubProduct?.Name,
-                    MainProduct = p.SubProduct?.MainProduct.Adapt<MainProductsDto>(),
-                },
-                Images = p.ProductImages.Adapt<List<ImageBase64Dto>>(),
-                Variants = p.Variants.Select(v => new VariantDto
-                {
-                    Id = v.Id,
-                    SKU = v.SKU,
-                    Price = v.Price,
-                    Quantity = v.Quantity
-                }),
-                OptionValueIds = p.ProductOptionValues.Select(pov => pov.OptionValueId)
-            });
-
+            // إذا كانت الخدمة تعطي DTO جاهز، لا حاجة لإعادة Select هنا
             return Ok(new SearchProductResultDto<ProductResultItemDto>
             {
                 TotalCount = total,
                 Page = dto.Page,
                 PageSize = dto.PageSize,
-                Items = result.ToList()
+                Items = productsDto
             });
         }
+
         [HttpPost]
         [Route("searchUser")]//name api
         public async Task<IActionResult> SearchUser([FromBody] ProductSearchDto dto)
@@ -221,7 +203,7 @@ namespace ControlPanleAPI.Controllers
         public async Task<IActionResult> GetProductUser(int id)
         {
             var product = await _ProductsRepository.Query()
-                .Where(p => p.Id == id)
+                .Where(p => p.Id == id && !p.IsDeleted && !p.SubProduct.IsDeleted && !p.SubProduct.MainProduct.IsDeleted)
                 .Select(p => new ProductResultItemDto
                 {
                     Id = p.Id,
@@ -278,7 +260,7 @@ namespace ControlPanleAPI.Controllers
         [Route("option")]//name api
         public async Task<IActionResult> GetOption()
         {
-            var option = _OptionRepository.Query().Select(x => new OptionDto
+            var option = _OptionRepository.Query().Where(x=>!x.IsDeleted).Select(x => new OptionDto
             {
                 Id = x.Id,
                 Name = x.Name,
@@ -298,6 +280,7 @@ namespace ControlPanleAPI.Controllers
                 Name = x.Name,
                 Description=x.Description,
                 ImageUrl= x.ImageUrl
+            
             });
 
 
@@ -325,11 +308,12 @@ namespace ControlPanleAPI.Controllers
         [Route("getSubProductListbyMain/{id}")]//name api
         public async Task<IActionResult> MainProductList(int id)
         {
-            var option = _SubProductRepository.Query().Where(x=>x.MainProductId==id).Select(x => new MainProductsDto
+            var option = _SubProductRepository.Query().Where(x=>x.MainProductId==id && !x.IsDeleted && !x.MainProduct.IsDeleted).Select(x => new MainProductsDto
             {
                 Id = x.Id,
                 Name = x.Name,
-                Description=x.Description
+                Description=x.Description,
+                ImageUrl=x.ImageUrl
             });
 
 
@@ -339,10 +323,15 @@ namespace ControlPanleAPI.Controllers
         [Route("getsubProducts")]//name api
         public async Task<IActionResult> SubProducts()
         {
-            var option = _SubProductRepository.Query().Select(x => new SubProductDto
+            var option = _SubProductRepository.Query().Where(x=>!x.IsDeleted && !x.MainProduct.IsDeleted).Select(x => new SubProductDto
             {
                 Id = x.Id,
                 Name = x.Name,
+                MainProduct=new MainProductsDto
+                {
+                    Id=x.MainProduct.Id,
+                    Name=x.MainProduct.Name
+                }
             });
 
 
@@ -353,7 +342,7 @@ namespace ControlPanleAPI.Controllers
         [Route("optionValues")]//name api
         public async Task<IActionResult> optionValues()
         {
-            var option = _OptionValueRepository.Query().Select(x => new OptionValueDto
+            var option = _OptionValueRepository.Query().Where(x=>!x.IsDeleted && !x.Option.IsDeleted).Select(x => new OptionValueDto
             {
                 Id = x.Id,
                 OptionId = x.OptionId,
@@ -453,7 +442,7 @@ namespace ControlPanleAPI.Controllers
             {
                 product.IsDeleted = true;
                 _ProductsRepository.Update(product);
-                await _ProductsRepository.SaveAsync();
+                await _unitOfWork.SaveChangesAsync();
             }
             return Ok(new { success =true});
         }

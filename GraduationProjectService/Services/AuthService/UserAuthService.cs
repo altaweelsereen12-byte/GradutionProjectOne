@@ -22,11 +22,15 @@ namespace GraduationProjectService.Services.AuthService
     {
         private readonly IRepository<User> _userRepository;
         private readonly IConfiguration _configuration;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public UserAuthService(IRepository<User> userRepository, IConfiguration configuration)
+        public UserAuthService(IRepository<User> userRepository,
+            IConfiguration configuration,
+            IUnitOfWork unitOfWork)
         {
             _userRepository = userRepository;
             _configuration = configuration;
+            _unitOfWork = unitOfWork;
         }
 
         // ========================= Register User =========================
@@ -76,7 +80,7 @@ namespace GraduationProjectService.Services.AuthService
             };
 
             _userRepository.Add(user);
-            await _userRepository.SaveAsync();
+            await _unitOfWork.SaveChangesAsync();
 
             return (true, "User registered successfully!");
         }
@@ -121,7 +125,7 @@ namespace GraduationProjectService.Services.AuthService
 
 
             _userRepository.Update(user);
-            await _userRepository.SaveAsync();
+            await _unitOfWork.SaveChangesAsync();
 
             return (true, "user updated successfully!");
         }
@@ -212,7 +216,7 @@ namespace GraduationProjectService.Services.AuthService
                 var verificationCode = code.ToString();
                 user.VerificationCode = verificationCode;
                 _userRepository.Update(user);
-                await _userRepository.SaveAsync();
+                await _unitOfWork.SaveChangesAsync();
 
 
                 MailMessage mail = new MailMessage();
@@ -269,7 +273,7 @@ namespace GraduationProjectService.Services.AuthService
             user.PasswordHash = HashPassword(dto.NewPassword);
 
             _userRepository.Update(user);
-            await _userRepository.SaveAsync();
+            await _unitOfWork.SaveChangesAsync();
 
 
             return (true, "Success");

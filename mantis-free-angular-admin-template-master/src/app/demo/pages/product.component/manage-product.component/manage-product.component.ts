@@ -200,7 +200,6 @@ export class ManageProductComponent implements OnInit {
 }
 
   submit() {
-
     this.isLoadingSearch = true;
 
     const formData = new FormData();

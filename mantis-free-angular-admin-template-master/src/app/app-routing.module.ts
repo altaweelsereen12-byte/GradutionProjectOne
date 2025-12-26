@@ -108,7 +108,7 @@ export const routes: Routes = [
           )
       },
       {
-        path: 'user-login',
+        path: 'register',
         loadComponent: () =>
           import('./demo/pages/authentication/auth-register/auth-register.component').then(
             (c) => c.AuthRegisterComponent

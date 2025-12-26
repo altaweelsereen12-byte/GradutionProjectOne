@@ -26,9 +26,9 @@
 
           <div class="form-group">
             <label>Sub Products </label>
-            <select [(ngModel)]="filters.subProduct" class="form-select" name="subProduct">
+            <select [(ngModel)]="filters.subProduct" class="form-select" name="filters.subProduct">
               <option *ngFor="let sp of subProducts" [value]="sp.id">
-                {{ sp.name }}
+                {{sp.mainProduct.name}} / {{ sp.name }}
               </option>
             </select>
 

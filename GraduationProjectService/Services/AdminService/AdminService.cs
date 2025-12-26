@@ -23,16 +23,16 @@ namespace GraduationProjectService.Services.AdminService
             _adminRepository = adminRepository;
         }
         // 1️⃣ إرجاع قائمة الإدمنز
-        public List<Admin> AdminList()
+        public async Task<List<Admin>> AdminList()
         {
-            var admins = _adminRepository.Query().Where(x=>x.IsActive);
-            return admins.ToList();
+            var admins = _adminRepository.Query().AsNoTracking().Where(x=>x.IsActive);
+            return await admins.ToListAsync();
         }
         // 2️⃣ جلب إدمن بالـ Id → admin-profile
         public Admin GetAdminById(int id)
         {
-            var admins = _adminRepository.List();
-            return admins.FirstOrDefault(a => a.Id == id);
+            var admins = _adminRepository.Query().FirstOrDefault(a => a.Id == id);
+            return admins;
         }
 
         // 3️⃣ إنشاء إدمن جديد → admin-list
@@ -74,14 +74,14 @@ namespace GraduationProjectService.Services.AdminService
                 LastName = dto.LastName,
                 Address = dto.Address,
                 CreatedBy = dto.IsUserRegister ? "BY_USER" : "BY_SuperAdmin",
-                RoleId = dto.IsUserRegister ? (int)RoleEnum.ProductOwner : (int)RoleEnum.SuperAdmin,
+                RoleId =  (int)RoleEnum.SuperAdmin,
                 IsActive = true,
                 CreatedDate = DateTime.Now
 
             };
 
             _adminRepository.Add(admin);
-            await _adminRepository.SaveAsync();
+            await _unitOfWork.SaveChangesAsync();
 
             return (true, "Admin registered successfully!");
         }
@@ -117,7 +117,7 @@ namespace GraduationProjectService.Services.AdminService
             if (exists)
                 return (false, "Username, Email, or Mobile number already exists.");
 
-            var admin = _adminRepository.List().FirstOrDefault(a => a.Id == id);
+            var admin = _adminRepository.Query().FirstOrDefault(a => a.Id == id);
             if (admin == null)
                 return (false, "Admin registered faild!");
             
@@ -135,19 +135,18 @@ namespace GraduationProjectService.Services.AdminService
                 admin.PasswordHash = passwordHash;
 
             _adminRepository.Update(admin);
-            await _adminRepository.SaveAsync();
-            _unitOfWork.SaveChanges();
+            await _unitOfWork.SaveChangesAsync();
 
             return (true, "Admin registered successfully!");
         }
         // 5️⃣ حذف إدمن
         public async Task<bool> DeleteAdmin(int id)
         {
-            var admin = _adminRepository.List().FirstOrDefault(a => a.Id == id);
+            var admin = _adminRepository.Query().FirstOrDefault(a => a.Id == id);
             if (admin == null) return false;
             admin.IsActive = false;
             _adminRepository.Update(admin);
-            await _adminRepository.SaveAsync();
+            await _unitOfWork.SaveChangesAsync();
             return true;
         }
 

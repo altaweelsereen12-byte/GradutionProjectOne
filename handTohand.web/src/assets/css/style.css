@@ -141,7 +141,7 @@ a {
           right: -50px; } }
       @media (min-width: 1200px) {
         .hero .hero-img-wrap img {
-          left: 140px;
+          left: 120px;
           top: -40px;
           right: -80px;
         } }

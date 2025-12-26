@@ -25,9 +25,9 @@ namespace ControlPanleAPI.Controllers
         }
         [HttpGet]
         [Route("listAdmins")]
-        public List<Admin> GetAdmins()
+        public async  Task<List<Admin>> GetAdmins()
         {
-            return _adminService.AdminList();
+            return await _adminService.AdminList();
         }
         // 2️⃣ جلب إدمن بالـ Id → مهم لصفحة admin-profile
         [HttpGet("getAdmin/{id}")]

@@ -1,5 +1,6 @@
 ﻿using GraduationProjectDomain.Dtos;
 using GraduationProjectDomain.Entity;
+using GraduationProjectInfastructure;
 using GraduationProjectInfastructure.Interface;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -10,10 +11,12 @@ using System;
 public class OptionController : ControllerBase
 {
     private readonly IRepository<Option> _OptionRepository;
+    private readonly IUnitOfWork _unitOfWork;
 
-    public OptionController(IRepository<Option> OptionRepository)
+    public OptionController(IRepository<Option> OptionRepository, IUnitOfWork unitOfWork)
     {
         _OptionRepository = OptionRepository;
+        _unitOfWork = unitOfWork;
     }
 
     [HttpGet]
@@ -72,9 +75,9 @@ public class OptionController : ControllerBase
         
         _OptionRepository.Add(option);
 
-      //  option.Values = dto.Values.Select(v => new OptionValue { Value = v.Value }).ToList();
+        //  option.Values = dto.Values.Select(v => new OptionValue { Value = v.Value }).ToList();
 
-        await _OptionRepository.SaveAsync();
+        await _unitOfWork.SaveChangesAsync();
         return Ok(new OptionDto
         {
             Id = option.Id,
@@ -110,12 +113,12 @@ public class OptionController : ControllerBase
             }
             else
             {
-                option.Values.Add(new OptionValue { Value = valDto.Value });
+                option.Values.Add(new OptionValue { Value = valDto.Value,OptionId=option.Id });
             }
         }
 
          _OptionRepository.Update(option);
-        await _OptionRepository.SaveAsync();
+        await _unitOfWork.SaveChangesAsync();
         return Ok(new OptionDto
         {
             Id = option.Id,
@@ -136,7 +139,7 @@ public class OptionController : ControllerBase
 
         option.IsDeleted = true;
          _OptionRepository.Update(option);
-        await _OptionRepository.SaveAsync();
+        await _unitOfWork.SaveChangesAsync();
         return Ok(new { message = "Option deleted successfully" });
     }
 }

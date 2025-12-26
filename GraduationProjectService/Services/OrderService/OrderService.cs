@@ -17,16 +17,19 @@ namespace GraduationProjectService.Services.OrderService
         private readonly IRepository<ProductVariant> _ProductVariantRepository;
         private readonly IRepository<CartItem> _CartItemRepository;
         private readonly IRepository<Cart> _CartRepository;
+        private readonly IUnitOfWork _unitOfWork;
 
         public OrderService(IRepository<Order> orderRepository,
             IRepository<ProductVariant> ProductVariantRepository,
             IRepository<CartItem> cartItemRepository,
-            IRepository<Cart> cartRepository)
+            IRepository<Cart> cartRepository,
+            IUnitOfWork unitOfWork)
         {
             _orderRepository = orderRepository;
             _ProductVariantRepository = ProductVariantRepository;
             _CartItemRepository = cartItemRepository;
             _CartRepository = cartRepository;
+            _unitOfWork = unitOfWork;
         }
 
 
@@ -101,11 +104,10 @@ namespace GraduationProjectService.Services.OrderService
                 var cart = _CartRepository.Query().Where(x => x.UserId == request.UserId).FirstOrDefault();
       
                 _orderRepository.Add(order);
-                await _orderRepository.SaveAsync();
                 if (cart != null)
                     cart.IsActive = false;
                 _CartRepository.Update(cart);
-                await _CartRepository.SaveAsync();
+                await _unitOfWork.SaveChangesAsync();
             }
             catch
             {
@@ -168,14 +170,14 @@ namespace GraduationProjectService.Services.OrderService
             order.Status = request.Status;
             order.UpdatedAt = DateTime.UtcNow;
 
-            await _ProductVariantRepository.SaveAsync();
+            await _unitOfWork.SaveChangesAsync();
             _orderRepository.Update(order);
-            await _orderRepository.SaveAsync();
+            await _unitOfWork.SaveChangesAsync();
 
         }
 
-    
-   
+
+
         // =======================
         // ADD TO CART
         // =======================
@@ -206,7 +208,7 @@ namespace GraduationProjectService.Services.OrderService
                 };
 
                 _CartRepository.Add(cart);
-                await _CartRepository.SaveAsync();
+                await _unitOfWork.SaveChangesAsync();
             }
 
             var cartItem = cart.CartItems
@@ -230,7 +232,7 @@ namespace GraduationProjectService.Services.OrderService
             }
            // _CartItemRepository.Add(cartItem);
             _CartRepository.Update(cart);
-            await _CartRepository.SaveAsync();
+            await _unitOfWork.SaveChangesAsync();
             return (true, "تمت الإضافة إلى السلة");
         }
 
@@ -259,8 +261,8 @@ namespace GraduationProjectService.Services.OrderService
                 cart.IsActive = false; // اختياري
             }
              _CartRepository.Update(cart);
-            await _CartRepository.SaveAsync();
-            await _CartItemRepository.SaveAsync();
+            await _unitOfWork.SaveChangesAsync();
+
             return (false, "item has been deleted successfully");
         }
     }

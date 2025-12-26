@@ -11,8 +11,7 @@ namespace GraduationProjectService.Services.AdminService
     public interface IAdminService
     {
         // 1️⃣ جلب كل الإدمنز → admin-list
-        List<Admin> AdminList();
-
+        Task<List<Admin>> AdminList();
         // 2️⃣ جلب إدمن واحد بالـ Id → admin-profile
         Admin GetAdminById(int id);
 

@@ -19,14 +19,16 @@ namespace ControlPanleAPI.Controllers
         private readonly IRepository<User> _userRepository;
 
         private readonly IOrderService _orderService;
+        private readonly IUnitOfWork _unitOfWork;
 
         public CartController(IRepository<Cart> cartRepository, IOrderService orderService,
-            IRepository<CartItem> cartItemRepository, IRepository<User> userRepository)
+            IRepository<CartItem> cartItemRepository, IRepository<User> userRepository, IUnitOfWork unitOfWork)
         {
             _cartRepository = cartRepository;
             _orderService = orderService;
             _cartItemRepository = cartItemRepository;
             _userRepository = userRepository;
+            _unitOfWork = unitOfWork;
         }
 
 
@@ -141,7 +143,7 @@ namespace ControlPanleAPI.Controllers
 
             cartItem.Quantity = dto.Quantity;
             _cartItemRepository.Update(cartItem);
-            await _cartItemRepository.SaveAsync();
+            await _unitOfWork.SaveChangesAsync();
 
             return Ok(new { message = "تم تحديث الكمية" });
         }
