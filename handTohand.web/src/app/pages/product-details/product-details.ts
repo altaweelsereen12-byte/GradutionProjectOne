@@ -50,6 +50,9 @@ export class ProductDetails {
     });
   
   }
+  getMax() {
+
+  }
 
   getProduct(id: number) {
     this.isLoadingSearch = true;
@@ -124,7 +127,7 @@ export class ProductDetails {
 
   addToCart() {
     if (!this.canAddToCart()) {
-      this.errorMessage = '⚠️ الرجاء اختيار جميع خيارات المنتج';
+      this.errorMessage = '⚠️ Please select all product options';
       return;
 
     }
@@ -149,8 +152,12 @@ export class ProductDetails {
     }).subscribe({
       next: (res: any) => {
         this.isLoadingSearch = false;
+        if (res != null && res.success)
+          this.toastr.success('product added to cart successfuly 🛒');
+        else if (res != null && !res.success){
+          this.toastr.error(res.message);
 
-        this.toastr.success('product added to cart successfuly 🛒');
+        }
       },
       error: () => {
         this.isLoadingSearch = false;

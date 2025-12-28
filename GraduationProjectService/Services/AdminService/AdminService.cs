@@ -109,10 +109,10 @@ namespace GraduationProjectService.Services.AdminService
                 return (false, "Please fill Password.");
 
             // 2️⃣ Duplicate check
-            var exists = await _adminRepository.Any(a =>a.Id!=id&&
+            var exists = await _adminRepository.Any(a =>a.Id!=id&&(
                 a.Username.ToLower().Trim() == dto.Username.ToLower().Trim() ||
                 a.Email.ToLower().Trim() == dto.Email.ToLower().Trim() ||
-                a.MobileNumber == dto.MobileNumber);
+                a.MobileNumber == dto.MobileNumber));
 
             if (exists)
                 return (false, "Username, Email, or Mobile number already exists.");
@@ -129,10 +129,10 @@ namespace GraduationProjectService.Services.AdminService
             admin.LastName = dto.LastName;
             admin.Address = dto.Address;
 
-            var passwordHash = HashPassword(dto.PasswordHash);
+           // var passwordHash = HashPassword(dto.PasswordHash);
 
-            if (!string.IsNullOrEmpty(dto.PasswordHash))
-                admin.PasswordHash = passwordHash;
+            //if (!string.IsNullOrEmpty(dto.PasswordHash))
+            //    admin.PasswordHash = passwordHash;
 
             _adminRepository.Update(admin);
             await _unitOfWork.SaveChangesAsync();

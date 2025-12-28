@@ -125,8 +125,7 @@ namespace ControlPanleAPI.Controllers
         public async Task<IActionResult> GetTopProductsUser()
         {
             var topProductsQuery =
-                from oi in _OrderItemRepository.Query()
-                where oi.Order.Status == (long)OrderStatus.Delivered
+                from oi in _OrderItemRepository.Query()                
                 group oi by oi.ProductVariantId into g
                 orderby g.Sum(x => x.Quantity) descending
                 select new

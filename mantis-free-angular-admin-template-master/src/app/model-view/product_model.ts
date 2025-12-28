@@ -5,12 +5,13 @@ export class SearchFilterModel{
   minPrice: number
   maxPrice: number;
   optionValueIds: []
+  optionValueIdss: any
   sortBy: string;
   page: number;
   pageSize: number;
   subProduct: number;
   admainId: number;
-
+  
 }
 export class OptionModel {
   id: number;

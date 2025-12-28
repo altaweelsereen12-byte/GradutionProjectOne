@@ -141,6 +141,12 @@ export class UserProfile {
     this.showModal = false;
   }
   changeStatus(orderId: number, status: number) {
+    const token = this.loggedInService.getToken();
+
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`
+    });
+
     if (status === 5) { // Cancelled
       Swal.fire({
         title: 'Cancel Order',
@@ -159,7 +165,9 @@ export class UserProfile {
 
           this.isLoadingSearch = true;
 
-          this.http.put(`https://localhost:44343/api/orders/updateOrderStatus/${orderId}`, { status, cancelReason }).subscribe(() => {
+          this.http.put(`https://localhost:44343/api/orders/updateOrderStatus/${orderId}`, { status, cancelReason }, {
+            headers: headers
+          }).subscribe(() => {
             this.isLoadingSearch = false;
 
             this.toastr.success('Updated successfully ✔️')

@@ -1,5 +1,5 @@
 import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { Component, inject } from '@angular/core';
+import { AfterViewInit, Component, inject } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { UserLoginModel, UserRegisterModel, UserToken, changepasswordModel, topProduct } from '../../model/register-model';
@@ -7,6 +7,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NzSpinModule } from 'ng-zorro-antd/spin';
 import jwtDecode from 'jwt-decode';
+import { ActivatedRoute } from '@angular/router';
+
 declare var tns: any;
 
 @Component({
@@ -16,11 +18,12 @@ declare var tns: any;
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
-export class HomeComponent {
+export class HomeComponent implements AfterViewInit {
   private http = inject(HttpClient);
   toastr = inject(ToastrService);
   isLoadingSearch = false;
   private router = inject(Router);
+  private route = inject(ActivatedRoute);  
   user: UserToken = new UserToken();
   isLogged: boolean = false;
   private tokenKey = 'jwtToken'; // مفتاح تخزين التوكن
@@ -64,23 +67,24 @@ export class HomeComponent {
       .get<any>('https://localhost:44343/api/products/mainProductListForUser')
       .subscribe(res => {
         this.isLoadingSearch = false;
-
         this.mainProducts = res;
-        
+
+        // بعد تحميل البيانات، نفّذ الـ slider
+        setTimeout(() => {
+          tns({
+            container: '.testimonial-slider',
+            items: 1,
+            slideBy: 'page',
+            autoplay: false,
+            controls: true,
+            controlsContainer: '#testimonial-nav',
+            nav: false,
+            autoplayButtonOutput: false
+          });
+        }, 0);
       });
   }
-  ngAfterViewInit(): void {
-    tns({
-      container: '.testimonial-slider',
-      items: 1,
-      slideBy: 'page',
-      autoplay: false,
-      controls: true,
-      controlsContainer: '#testimonial-nav',
-      nav: false, // إذا لا تريد النقاط تحت الـ slider
-      autoplayButtonOutput: false
-    });
-  }
+
   register() {
     if (this.registerModel.password !== this.registerModel.confirmPassword) {
       this.toastr.error("Passwords do not match!")
@@ -284,4 +288,18 @@ export class HomeComponent {
     return '';
   }
 
+
+  ngAfterViewInit() {
+    // تأخير بسيط للتأكد أن DOM تم تحميله
+    setTimeout(() => {
+      this.route.fragment.subscribe(fragment => {
+        if (fragment) {
+          const element = document.getElementById(fragment);
+          if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    }, 50);
+  }
 }

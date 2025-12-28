@@ -1,3 +1,7 @@
+<!-- Loader -->
+<div *ngIf="isLoadingSearch" class="loader-overlay d-flex justify-content-center align-items-center">
+  <nz-spin nzSize="large"></nz-spin>
+</div>
 <div class="row">
   <div class="col-sm-12">
     <app-card cardTitle="Admins">
@@ -46,7 +50,7 @@
           <div *ngIf="isLoading" class="loader-overlay">
             <nz-spin nzSize="large"></nz-spin>
           </div>
-     
+
         </div>
 
         <table class="table table-hover table-striped" *ngIf="!isLoading">
@@ -59,7 +63,7 @@
           </thead>
           <tbody>
             <tr *ngFor="let a of adminList; let i = index">
-             
+
               <td>
                 <div class="admin-username">
                   {{a.username}}
@@ -95,10 +99,10 @@
           </tbody>
         </table>
       </div>
-    </app-card>    
+    </app-card>
   </div>
 </div>
-  
+
 <!-- نافذة إضافة/تعديل الإدمن -->
 <ng-template #content let-modal>
   <div class="modal-header bg-white text-white">
@@ -109,10 +113,10 @@
     <button type="button" class="btn-close btn-close-white" aria-label="Close" (click)="modal.dismiss()">
     </button>
   </div>
-<div class="modal-body">
+  <div class="modal-body">
     <div class="mb-3">
       <label class="form-label">Username</label>
-      <input type="text" class="form-control" [(ngModel)]="currentAdminInput.username">
+      <input type="text" class="form-control" [(ngModel)]="currentAdminInput.username" [disabled]="currentAdminId!=null">
     </div>
 
     <div class="mb-3">
@@ -140,11 +144,15 @@
       <input type="text" class="form-control" [(ngModel)]="currentAdminInput.lastName">
     </div>
 
- 
+    <div class="mb-3"*ngIf="currentAdminId==null">
+      <label class="form-label">Password</label>
+      <input type="password" class="form-control" [(ngModel)]="currentAdminInput.passwordHash">
+    </div>
+
   </div>
- 
+
   <div class="modal-footer">
     <button type="button" class="btn btn-secondary" (click)="closeModal()">Cancel</button>
-    <button type="button" class="btn btn-primary" (click)="save()">Save</button>
+    <button type="button" class="btn btn-outline-primary" (click)="save()">Save</button>
   </div>
 </ng-template>

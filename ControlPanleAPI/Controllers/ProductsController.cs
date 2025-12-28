@@ -62,7 +62,7 @@ namespace ControlPanleAPI.Controllers
 
         [HttpPost]
         [Route("search")]
-        public async Task<IActionResult> Search([FromQuery] ProductSearchDto dto)
+        public async Task<IActionResult> Search([FromBody] ProductSearchDto dto)
         {
             // جلب النتائج مع الـ DTO مباشرة من الخدمة
             var (productsDto, total) = await _ProductsService.SearchProductsAsync(dto);

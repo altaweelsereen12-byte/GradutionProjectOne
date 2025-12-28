@@ -14,7 +14,7 @@
       </div>
       <div class="col-lg-7">
         <div class="hero-img-wrap">
-          <img src="assets/images/pd2.png" class="img-fluid" width="450" height="450"/>
+          <img src="assets/images/pd2.png" class="img-fluid" width="400" height="450"/>
         </div>
       </div>
     </div>
@@ -74,7 +74,7 @@
         <h4>{{ option.optionName }}</h4>
 
         <div class="option-values">
-          <button *ngFor="let value of option.values"
+          <button *ngFor="let value of option.values" 
                   (click)="selectOption(option.optionId, value.id)"
                   [class.active]="selectedOptions[option.optionId] === value.id">
 
@@ -88,7 +88,7 @@
       <!-- Quantity -->
       <div class="quantity">
         <label>الكمية</label>
-        <input type="number" min="1" [(ngModel)]="quantity" />
+        <input type="number" min="1" [(ngModel)]="quantity" [max]="selectedVariant?.quantity"  [disabled]="!canAddToCart()" />
       </div>
 
       <!-- Error -->
@@ -100,7 +100,7 @@
       <button class="add-to-cart"
               [disabled]="!canAddToCart()"
               (click)="addToCart()">
-        إضافة إلى السلة
+       Add To Cart
       </button>
 
     </div>

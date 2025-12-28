@@ -32,7 +32,7 @@ namespace GraduationProjectService.Services.AuthService
             IUnitOfWork unitOfWork)
         {
             _adminRepository = adminRepository;
-            
+            _unitOfWork = unitOfWork;
             _configuration = configuration;
         }
 

@@ -505,8 +505,10 @@ a {
   .testimonial-slider-wrap .item .testimonial-block .author-info .author-pic {
     margin-bottom: 20px; }
     .testimonial-slider-wrap .item .testimonial-block .author-info .author-pic img {
-      max-width: 80px;
-      border-radius: 50%; }
+      width: 450px; /* حجم أكبر */
+      height: 450px; /* حافظ على التناسب */
+      object-fit: cover;
+    }
   .testimonial-slider-wrap .item .testimonial-block .author-info h3 {
     font-size: 14px;
     font-weight: 700;

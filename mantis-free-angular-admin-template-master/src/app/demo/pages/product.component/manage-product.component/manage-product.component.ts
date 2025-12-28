@@ -168,28 +168,28 @@ export class ManageProductComponent implements OnInit {
   formData.append('name', product.name || '');
   formData.append('description', product.description || '');
   formData.append('basePrice', product.basePrice?.toString() || '0');
-  formData.append('subProduct', product.subProduct.toString());
+  formData.append('subProduct', product.subProduct?.toString());
 
   // Option Value Ids
   product.optionValueIds.forEach((id, index) => {
-    formData.append(`optionValueIds[${index}]`, id.toString());
+    formData.append(`optionValueIds[${index}]`, id?.toString());
   });
 
   // Variants
   product.variants.forEach((variant, vIndex) => {
     if (variant.sku) formData.append(`variants[${vIndex}].sku`, variant.sku);
-    formData.append(`variants[${vIndex}].price`, variant.price.toString());
-    formData.append(`variants[${vIndex}].quantity`, variant.quantity.toString());
+    formData.append(`variants[${vIndex}].price`, variant.price?.toString());
+    formData.append(`variants[${vIndex}].quantity`, variant.quantity?.toString());
     if (variant.barcode) formData.append(`variants[${vIndex}].barcode`, variant.barcode);
     variant.optionValueIds.forEach((id, iIndex) => {
-      formData.append(`variants[${vIndex}].optionValueIds[${iIndex}]`, id.toString());
+      formData.append(`variants[${vIndex}].optionValueIds[${iIndex}]`, id?.toString());
     });
   });
 
   // Images
   product.images.forEach((img, iIndex) => {
     if (img.file) {
-      formData.append(`images[${iIndex}].file`, img.file, img.file.name);
+      formData.append(`images[${iIndex}].file`, img.file, img.file?.name);
     }
     if (img.imageUrl) {
       formData.append(`images[${iIndex}].imageUrl`, img.imageUrl);
@@ -208,25 +208,25 @@ export class ManageProductComponent implements OnInit {
     formData.append('name', this.product.name || '');
     formData.append('description', this.product.description || '');
     formData.append('basePrice', this.product.basePrice?.toString() || '0');
-    formData.append('subProduct', this.product.subProduct.toString());
+    formData.append('subProduct', this.product.subProduct?.toString());
     if (this.product.id)
       formData.append('id', this.product.id.toString());
 
     // OptionValueIds
     this.product.optionValueIds.forEach((id, index) => {
-      formData.append(`optionValueIds[${index}]`, id.toString());
+      formData.append(`optionValueIds[${index}]`, id?.toString());
     });
 
     // Variants
     this.product.variants.forEach((variant, vIndex) => {
-      formData.append(`variants[${vIndex}].price`, variant.price.toString());
-      formData.append(`variants[${vIndex}].quantity`, variant.quantity.toString());
-      if (variant.sku) formData.append(`variants[${vIndex}].sku`, variant.sku);
-      if (variant.barcode) formData.append(`variants[${vIndex}].barcode`, variant.barcode);
-      if (variant.imageUrl) formData.append(`variants[${vIndex}].imageUrl`, variant.imageUrl);
+      formData.append(`variants[${vIndex}].price`, variant.price?.toString());
+      formData.append(`variants[${vIndex}].quantity`, variant.quantity?.toString());
+      if (variant.sku) formData.append(`variants[${vIndex}].sku`, variant?.sku);
+      if (variant.barcode) formData.append(`variants[${vIndex}].barcode`, variant?.barcode);
+      if (variant.imageUrl) formData.append(`variants[${vIndex}].imageUrl`, variant?.imageUrl);
 
       variant.optionValueIds.forEach((optId, oIndex) => {
-        formData.append(`variants[${vIndex}].optionValueIds[${oIndex}]`, optId.toString());
+        formData.append(`variants[${vIndex}].optionValueIds[${oIndex}]`, optId?.toString());
       });
     });
 

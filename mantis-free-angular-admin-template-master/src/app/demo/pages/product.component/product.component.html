@@ -58,7 +58,7 @@
           <!-- Options -->
           <div class="form-group options-filter">
             <label>Product Option</label>
-            <select [(ngModel)]="filters.optionValueIds">
+            <select [(ngModel)]="filters.optionValueIdss" name="filters.optionValueIdss">
               <option value="" disabled selected>اختر قيمة</option>
               <optgroup *ngFor="let option of allOptions" [label]="option.name">
                 <option *ngFor="let val of option.values" [value]="val.id">{{ val.value }}</option>

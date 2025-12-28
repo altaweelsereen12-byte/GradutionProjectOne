@@ -63,7 +63,7 @@
           <div class="filter-group">
             <label>Sub Products </label>
             <select [(ngModel)]="filters.subProduct" class="form-select" name="subProduct">
-              <option value="null">
+              <option value="-1">
                 select ..
               </option>
               <option *ngFor="let sp of subProducts" [value]="sp.id" [selected]="filters.subProduct==sp.id">

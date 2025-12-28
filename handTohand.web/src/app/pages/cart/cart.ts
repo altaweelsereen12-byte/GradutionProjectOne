@@ -1,6 +1,6 @@
 import { HttpClient, HttpClientModule, HttpHeaders } from '@angular/common/http';
 import { Component, inject } from '@angular/core';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { LogedinService } from '../../services/logedin.service';
 import { NgxSliderModule } from '@angular-slider/ngx-slider';
@@ -19,6 +19,7 @@ export class Cart {
   private http = inject(HttpClient);
   toastr = inject(ToastrService);
   route = inject(ActivatedRoute);
+  router = inject(Router);
   loggedInService = inject(LogedinService);
   cartItems: any[] = [];
   isLoadingSearch = false;
@@ -65,14 +66,17 @@ export class Cart {
 
   increaseQuantity(item: any) {
     item.quantity++;
-    this.calculateSubtotal();
+    this.updateCartItem(item);
     // هنا يمكن إرسال تحديث الكمية للـ API
   }
 
   decreaseQuantity(item: any) {
     if (item.quantity > 1) {
       item.quantity--;
-      this.calculateSubtotal();
+      this.updateCartItem(item);
+
+      //this.calculateSubtotal();
+
       // هنا يمكن إرسال تحديث الكمية للـ API
     }
   }
@@ -129,11 +133,20 @@ export class Cart {
 
     this.http.put(`https://localhost:44343/api/cart/update/${item.id}`, { quantity: item.quantity }, { headers })
       .subscribe({
-        next: (res) => {
+        next: (res:any) => {
           this.isLoadingSearch = false;
+          if (res != null && res.success) {
+            this.calculateSubtotal(); // إعادة حساب الإجمالي بعد التحديث
+            this.getCart();
+            this.toastr.success('cart has been updated successfully');
 
-          this.toastr.success('cart has been updated successfully');
-          this.calculateSubtotal(); // إعادة حساب الإجمالي بعد التحديث
+          }
+          else {
+            this.getCart();
+
+            this.toastr.error(res.message);
+
+          }
         },
         error: () => {
           this.isLoadingSearch = false;

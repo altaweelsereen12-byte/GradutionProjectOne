@@ -149,7 +149,8 @@ export class NavbarComponent {
   }
   logout() {
     localStorage.removeItem(this.tokenKey);
-    window.location.reload();
+    this.router.navigate(['/home']); // change to your route
+
 
   }
 

@@ -107,7 +107,8 @@ export class ProductComponent {
   
   searchProducts() {
     this.isLoadingSearch = true;
-
+    console.log("ksjfnkdsjfnksd");
+    console.log(this.filters);
       this.resultProduct.items = [];
       this.ProductsService.searchProduct(this.filters).subscribe(res => {
         if (res) {

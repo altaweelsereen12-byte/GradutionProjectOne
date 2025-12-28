@@ -74,8 +74,12 @@ namespace GraduationProjectService.Services.OrderService
                 var variant = variants.First(v => v.Id == item.ProductVariantId);
 
                 if (variant.Quantity < item.Quantity)
-                    throw new Exception($"Insufficient stock for SKU: {variant.SKU}");
-
+                    return new CreateOrderResponseDto
+                    {
+                        Success = false,
+                        Message = "Order Created Successfully",
+                      
+                    };
                 var subTotal = variant.Price * item.Quantity;
 
                 var orderItem = new OrderItem
@@ -101,22 +105,26 @@ namespace GraduationProjectService.Services.OrderService
 
             try
             {
-                var cart = _CartRepository.Query().Where(x => x.UserId == request.UserId).FirstOrDefault();
+                var cart = _CartRepository.Query().Where(x => x.UserId == request.UserId && x.IsActive).FirstOrDefault();
       
-                _orderRepository.Add(order);
                 if (cart != null)
                     cart.IsActive = false;
                 _CartRepository.Update(cart);
-                await _unitOfWork.SaveChangesAsync();
             }
-            catch
+            catch (Exception ex)
             {
-                throw;
+                throw new Exception(ex.Message) ;
             }
+
+            _orderRepository.Add(order);
+
+            await _unitOfWork.SaveChangesAsync();
 
             // 6️⃣ Response
             return new CreateOrderResponseDto
             {
+                Success = true,
+                Message = "Order Created Successfully",
                 OrderId = order.Id,
                 OrderNumber = order.OrderNumber,
                 TotalAmount = order.TotalAmount
@@ -164,6 +172,8 @@ namespace GraduationProjectService.Services.OrderService
                 {
                     var variant = variants.First(v => v.Id == item.ProductVariantId);
                     variant.Quantity += item.Quantity;
+
+                    _ProductVariantRepository.Update(variant);
                 }
             }
 
@@ -184,16 +194,16 @@ namespace GraduationProjectService.Services.OrderService
         public async Task<(bool Success, string Message)> AddToCartAsync(int userId, int productVariantId, int quantity)
         {
             if (quantity <= 0)
-                return (false, "الكمية غير صحيحة");
+                return (false, "The quantity is incorrect.");
 
             var variant = await _ProductVariantRepository.Query()
                 .FirstOrDefaultAsync(v => v.Id == productVariantId);
 
             if (variant == null)
-                return (false, "المنتج غير موجود");
+                return (false, "Product not available");
 
             if (variant.Quantity < quantity)
-                return (false, "الكمية المطلوبة غير متوفرة");
+                return (false, "The requested quantity is not available.");
 
             var cart = await _CartRepository.Query()
                 .Include(c => c.CartItems)
@@ -217,7 +227,7 @@ namespace GraduationProjectService.Services.OrderService
             if (cartItem != null)
             {
                 if (variant.Quantity < cartItem.Quantity + quantity)
-                    return   (false, "تجاوزت الكمية المتوفرة");
+                    return   (false, "The available quantity exceeded");
 
                 cartItem.Quantity += quantity;
             }
@@ -233,7 +243,7 @@ namespace GraduationProjectService.Services.OrderService
            // _CartItemRepository.Add(cartItem);
             _CartRepository.Update(cart);
             await _unitOfWork.SaveChangesAsync();
-            return (true, "تمت الإضافة إلى السلة");
+            return (true, "Added to cart");
         }
 
         // =======================

@@ -17,18 +17,21 @@ namespace ControlPanleAPI.Controllers
         private readonly IRepository<Cart> _cartRepository;
         private readonly IRepository<CartItem> _cartItemRepository;
         private readonly IRepository<User> _userRepository;
+        private readonly IRepository<ProductVariant> _productVariantRepository;
 
         private readonly IOrderService _orderService;
         private readonly IUnitOfWork _unitOfWork;
 
         public CartController(IRepository<Cart> cartRepository, IOrderService orderService,
-            IRepository<CartItem> cartItemRepository, IRepository<User> userRepository, IUnitOfWork unitOfWork)
+            IRepository<CartItem> cartItemRepository, IRepository<User> userRepository, IUnitOfWork unitOfWork,
+            IRepository<ProductVariant> productVariantRepository)
         {
             _cartRepository = cartRepository;
             _orderService = orderService;
             _cartItemRepository = cartItemRepository;
             _userRepository = userRepository;
             _unitOfWork = unitOfWork;
+            _productVariantRepository = productVariantRepository;   
         }
 
 
@@ -74,7 +77,7 @@ namespace ControlPanleAPI.Controllers
             ProductVariant = new GraduationProjectDomain.Dtos.ProductVariantDto
             {
                 Id = ci.ProductVariant.Id,
-
+                Quantity=ci.ProductVariant.Quantity,
                 Product=new ProductDto
                 {
                     Id=ci.ProductVariant.Product.Id,    
@@ -141,11 +144,17 @@ namespace ControlPanleAPI.Controllers
             var cartItem = await _cartItemRepository.Query().FirstOrDefaultAsync(ci => ci.Id == cartItemId);
             if (cartItem == null) return NotFound();
 
+            var getVairent = await _productVariantRepository.Query().Include(x=>x.Product).FirstOrDefaultAsync(x => x.Id == cartItem.ProductVariantId);
+            if (getVairent == null)
+                return Ok(new { success = false , message ="the variant not exist"});
+            if(getVairent.Quantity<dto.Quantity)
+                return Ok(new { success = false, message = $"Insufficient stock for item: {getVairent.Product.Name}" });
+
             cartItem.Quantity = dto.Quantity;
             _cartItemRepository.Update(cartItem);
             await _unitOfWork.SaveChangesAsync();
 
-            return Ok(new { message = "تم تحديث الكمية" });
+            return Ok(new { success = true, message = "Quantity updated"});
         }
 
       

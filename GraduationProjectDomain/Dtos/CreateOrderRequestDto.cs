@@ -30,6 +30,8 @@ namespace GraduationProjectDomain.Dtos
         public int OrderId { get; set; }
         public Guid OrderNumber { get; set; }
         public decimal TotalAmount { get; set; }
+        public bool Success { get; set; }
+        public string Message { get; set; }
     }
     public class UpdateOrderStatusDto
     {
@@ -89,6 +91,8 @@ namespace GraduationProjectDomain.Dtos
     {
         public int Id { get; set; }
         public ProductDto? Product { get; set; }
+        public int Quantity { get; set; }
+
         public List<VariantOptionDto> VariantOptions { get; set; } = new List<VariantOptionDto>();
     }
     public class VariantOptionDto

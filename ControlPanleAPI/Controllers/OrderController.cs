@@ -115,11 +115,12 @@ namespace HandToHand.API.Controllers
         {
             var updatedBy = "System";
 
-            if (User.FindFirst(ClaimTypes.NameIdentifier)!.Value != null)
-                updatedBy = "Me";
+            int? userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value);
+           if(userId.HasValue)
+            updatedBy = "Me";
 
             // التحقق من حالة الإلغاء
-            if (request.Status == 6 && string.IsNullOrWhiteSpace(request.CancelReason))
+            if (request.Status == 5 && string.IsNullOrWhiteSpace(request.CancelReason))
                 return BadRequest(new { message = "Cancel reason is required when cancelling an order" });
 
             await _orderService.UpdateOrderStatusAsync(orderId, request, updatedBy);

@@ -87,7 +87,7 @@
                     </div>
                     <input type="text" class="form-control text-center quantity-amount" [value]="item.quantity" readonly>
                     <div class="input-group-append">
-                      <button type="button" class="btn btn-outline-black increase" (click)="increaseQuantity(item)">+</button>
+                      <button type="button" class="btn btn-outline-black increase" [disabled]="item?.productVariant?.quantity==item.quantity" (click)="increaseQuantity(item)">+</button>
                     </div>
                   </div>
                 </td>

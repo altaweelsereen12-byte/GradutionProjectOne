@@ -184,41 +184,18 @@
     </div>
   </div>
 </div>
-<div class="popular-product">
-  <div class="container">
-    <div class="row ">
-
-      <div class="col-12 col-md-6 col-lg-4 mb-4 mb-lg-0 d-flex justify-content-center" *ngFor="let item of mainProducts">
-        <div class="product-item-sm d-flex">
-          <div class="thumbnail">
-            <img [src]="getImageUrl(item.imageUrl)" alt="Image" class="img-fluid">
-          </div>
-          <div class="pt-3">
-            <h3>{{item.name}}</h3>
-            <p>{{item.description}}</p>
-            <p><a routerLink="/subproduct/{{item.id}}" class="text-primary">View Subproduct</a></p>
-          </div>
-        </div>
-      </div>
 
 
 
-    </div>
-  </div>
-</div>
 
-<!-- Our Team Section (Slider) -->
+
+
 <div class="testimonial-section">
-  <div class="container">
+  <div class="container mainproductcontainer">
     <div class="row">
       <div class="col-lg-7 mx-auto text-center">
-        <h2 class="section-title">
-          <i class="fas fa-users" style="margin-right:10px;"></i>
-          Our Team
-        </h2>
+
       </div>
-
-
     </div>
 
     <div class="row justify-content-center">
@@ -226,36 +203,124 @@
         <div class="testimonial-slider-wrap text-center">
 
           <div id="testimonial-nav">
-            <span class="prev" data-controls="prev">
-              <span class="fa fa-chevron-left"></span>
-            </span>
-            <span class="next" data-controls="next">
-              <span class="fa fa-chevron-right"></span>
-            </span>
+            <span class="prev" data-controls="prev"><span class="fa fa-chevron-left"></span></span>
+            <span class="next" data-controls="next"><span class="fa fa-chevron-right"></span></span>
           </div>
 
           <div class="testimonial-slider">
-            <div class="item">
-              <h3 class="font-weight-bold">Sereen Altaweel</h3>
-            </div>
-            <div class="item">
-              <h3 class="font-weight-bold">Leena Soub</h3>
-            </div>
-            <div class="item">
-              <h3 class="font-weight-bold">Tala Almomani</h3>
-            </div>
-            <div class="item">
-              <h3 class="font-weight-bold">Marim Almashaqba</h3>
-            </div>
-          </div><!-- /.testimonial-slider -->
 
-        </div><!-- /.testimonial-slider-wrap -->
+            <div class="item" *ngFor="let item of mainProducts">
+              <div class="row justify-content-center">
+                <div class="col-lg-8 mx-auto">
+
+                  <div class="testimonial-block text-center">
+
+
+                    <div class="author-info">
+                      <div class="author-pic">
+
+                        <img [src]="getImageUrl(item.imageUrl)" alt=" Main Products " class="img-fluid thumbnail">
+                      </div>
+
+                      <h2 class="font-weight-bold">{{item.name}}</h2>
+                      <span class="position d-block mb-3">{{item.description}}</span>
+                      <p><a routerLink="/subproduct/{{item.id}}" class="text-primary underLine ">View Subproduct</a></p>
+
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+            <!-- END item -->
+            <!-- END item -->
+
+          </div>
+
+        </div>
       </div>
     </div>
   </div>
 </div>
-<!-- End Our Team Section -->
-<!-- Blog Section -->
+
+
+
+
+
+
+
+
+<div class="popular-product" id="team">
+  <div class="container">
+    <div class="row">
+
+      <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0 d-flex justify-content-center">
+        <div class="product-item-sm d-flex flex-column align-items-start">
+          <div class="d-flex align-items-center mb-2">
+            <i class="fas fa-users" style="color: #3b5d50; font-size: 1.5em; margin-right: 8px;"></i>
+            <h3 class="mb-0">Sereen Altaweel</h3>
+          </div>
+          <p>Computer science</p>
+          <p>2231293</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0 d-flex justify-content-center">
+        <div class="product-item-sm d-flex flex-column align-items-start">
+          <div class="d-flex align-items-center mb-2">
+            <i class="fas fa-users" style="color: #3b5d50; font-size: 1.5em; margin-right: 8px;"></i>
+            <h3 class="mb-0">Tala Almomani</h3>
+          </div>
+          <p>Computer science</p>
+          <p>2135864</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0 d-flex justify-content-center">
+        <div class="product-item-sm d-flex flex-column align-items-start">
+          <div class="d-flex align-items-center mb-2">
+            <i class="fas fa-users" style="color: #3b5d50; font-size: 1.5em; margin-right: 8px;"></i>
+            <h3 class="mb-0">Lina Alsoou’b</h3>
+          </div>
+          <p>Computer science</p>
+          <p>2240732</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0 d-flex justify-content-center">
+        <div class="product-item-sm d-flex flex-column align-items-start">
+          <div class="d-flex align-items-center mb-2">
+            <i class="fas fa-users" style="color: #3b5d50; font-size: 1.5em; margin-right: 8px;"></i>
+            <h3 class="mb-0">Maryam AlMashaqbeh</h3>
+          </div>
+          <p>Computer science</p>
+          <p>2234549</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <div class="blog-section">
   <div class="container">
     <div class="row mb-5">

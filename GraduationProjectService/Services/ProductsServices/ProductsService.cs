@@ -186,7 +186,7 @@ namespace GraduationProjectService.Services.ProductsServices
             bool isSuperAdmin = adminDetails?.RoleId == 1;
 
             // قاعدة query أساسية بدون Include
-            var query = _ProductRepository.Query(tracking: false)
+            var query = _ProductRepository.Query(tracking: false).AsNoTracking()
                 .Where(p => !p.IsDeleted &&
                             !p.SubProduct.IsDeleted &&
                             !p.SubProduct.MainProduct.IsDeleted);
@@ -240,7 +240,7 @@ namespace GraduationProjectService.Services.ProductsServices
                 .ToListAsync();
 
             // جلب البيانات مع Include فقط للصفحة الحالية
-            var productsPage = await _ProductRepository.Query()
+            var productsPage = await _ProductRepository.Query().AsNoTracking()
                 .Where(p => productIdsPage.Contains(p.Id))
                 .Include(p => p.Variants)
                 .Include(p => p.ProductOptionValues)
@@ -302,7 +302,7 @@ namespace GraduationProjectService.Services.ProductsServices
                     query = query.Where(p => p.BasePrice >= dto.MinPrice.Value);
                 if (dto.MaxPrice.HasValue)
                     query = query.Where(p => p.BasePrice <= dto.MaxPrice.Value);
-                if (dto.SubProduct.HasValue)
+                if (dto.SubProduct.HasValue && dto.SubProduct>0)
                     query = query.Where(p => p.SubProductId == dto.SubProduct);
                 if (dto.AdminId.HasValue)
                     query = query.Where(p => p.AdminId >= dto.AdminId.Value);

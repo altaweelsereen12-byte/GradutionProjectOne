@@ -125,7 +125,7 @@ export class OrderComponent {
         showCancelButton: true,
         confirmButtonColor: '#3085d6',
         cancelButtonColor: '#d33',
-        confirmButtonText: 'Yes, delete it!'
+        confirmButtonText: 'Yes, Im Sure!'
       }).then((result) => {
         this.isLoadingSearch = true;
 

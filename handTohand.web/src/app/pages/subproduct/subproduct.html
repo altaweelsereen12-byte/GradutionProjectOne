@@ -9,7 +9,7 @@
           <h1>
             <img src="assets/images/ca.png" class="img-fluid" />
           </h1>
-          <p class="mb-4">Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique.</p>
+          <p class="mb-4"> </p>
         </div>
       </div>
       <div class="col-lg-7">
@@ -31,10 +31,10 @@
             <div class="thumbnail">
               <img [src]="getImageUrl(item.imageUrl)" alt="Image" class="img-fluid">
             </div>
-            <div class="pt-3">
-              <h3>{{item.name}}</h3>
-              <p>{{item.description}}</p>
-              <p><a routerLink="/shop/{{item.id}}" class="text-primary">View product</a></p>
+            <div class="">
+              <h3 class="d-flex justify-content-center">{{item.name}}</h3>
+              <p class="d-flex justify-content-center">{{item.description}}</p>
+              <p class="d-flex justify-content-center"><a routerLink="/shop/{{item.id}}" class="text-primary">View product</a></p>
             </div>
           </div>
         </div>

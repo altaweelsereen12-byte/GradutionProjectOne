@@ -29,9 +29,10 @@ export class AdminListComponent {
 currentAdminId: number | null = null;
   currentModalRef: NgbModalRef | null = null;
   isLoading: boolean = false;
+  isLoadingSearch: boolean = false;
 
   ngOnInit() {
-    console.log('✅ تم تحميل صفحة قائمة الإدمن');
+    console.log('✅ The admin menu page has been loaded.');
     this.getAdminList();
   }
 
@@ -43,9 +44,9 @@ currentAdminId: number | null = null;
         this.isLoading = false;
       },
       error: (err) => {
-        console.error('❌ فشل في تحميل الإدمنز', err);
+        console.error('❌ Admin loading failed', err);
         this.isLoading = false;
-        this.showErrorAlert('فشل في تحميل الإدمنز');
+        this.showErrorAlert('Admin loading failed');
       }
     });
   }
@@ -67,34 +68,47 @@ this.currentAdminId = admin.id || null;
 
   save() {
     if (!this.currentAdminInput.username || this.currentAdminInput.username.trim() === '') {
-      this.showErrorAlert('يرجى إدخال اسم المستخدم');
+      this.showErrorAlert('Please enter your username');
       return;
     }
 
     if (!this.currentAdminId) {
       // إنشاء إدمن جديد
+      this.isLoadingSearch = true;
+
       this.adminService.createAdmin(this.currentAdminInput).subscribe({
-        next: () => {
-          this.showSuccessAlert('تم إضافة الإدمن بنجاح');
-          this.closeModal();
-          this.getAdminList();
+        next: (res:any) => {
+          this.isLoadingSearch = false;
+          if (res != null && res.success) {
+            this.toastr.success("Created successfully");
+            this.closeModal();
+            this.getAdminList();
+          } else {
+            this.toastr.error(res.message);
+ }
         },
         error: (err) => {
-          console.error('❌ فشل في إضافة الإدمن', err);
-          this.showErrorAlert('فشل في إضافة الإدمن');
+          this.isLoadingSearch = false;
+
+          console.error('❌ Failed to add admin', err);
+          this.toastr.error("Created successfully");
         }
       });
     } else {
       // تعديل إدمن موجود
       this.adminService.updateAdmin(this.currentAdminId, this.currentAdminInput).subscribe({
         next: () => {
-          this.showSuccessAlert('تم تعديل الإدمن بنجاح');
+          this.isLoadingSearch = false;
+
+          this.toastr.success("updated successfully");
           this.closeModal();
           this.getAdminList();
         },
         error: (err) => {
-          console.error('❌ فشل في تعديل الإدمن', err);
-          this.showErrorAlert('فشل في تعديل الإدمن');
+          this.isLoadingSearch = false;
+
+          console.error('❌ Failed to edit the admin', err);
+          this.showErrorAlert('Failed to edit the admin');
         }
       });
     }
@@ -111,7 +125,7 @@ this.currentAdminId = admin.id || null;
         </div>
       `,
       icon: 'info',
-      confirmButtonText: 'موافق',
+      confirmButtonText: 'Ok',
       customClass: {
         confirmButton: 'btn btn-primary'
       }
@@ -137,12 +151,18 @@ this.currentAdminId = admin.id || null;
   }
 
   deleteAdmin(adminId: number) {
+    this.isLoadingSearch = true;
+
     this.adminService.deleteAdmin(adminId).subscribe({
       next: () => {
+        this.isLoadingSearch = false;
+
         this.toastr.success("deleted successfully");
         this.getAdminList();
       },
       error: (err) => {
+        this.isLoadingSearch = false;
+
         this.toastr.error("deleted failed");
 
       }
@@ -154,14 +174,15 @@ this.currentAdminId = admin.id || null;
       this.currentModalRef.close();
       this.currentModalRef = null;
     }
+    this.modalService.dismissAll()
   }
 
   private showSuccessAlert(message: string) {
     Swal.fire({
-      title: 'نجاح!',
+      title: 'Success!',
       text: message,
       icon: 'success',
-      confirmButtonText: 'موافق',
+      confirmButtonText: 'Ok',
       customClass: {
         confirmButton: 'btn btn-success'
       }
@@ -170,10 +191,10 @@ this.currentAdminId = admin.id || null;
 
   private showErrorAlert(message: string) {
     Swal.fire({
-      title: 'خطأ!',
+      title: 'Error!',
       text: message,
       icon: 'error',
-      confirmButtonText: 'موافق',
+      confirmButtonText: 'Ok',
       customClass: {
         confirmButton: 'btn btn-danger'
       }

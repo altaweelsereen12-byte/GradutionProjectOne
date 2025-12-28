@@ -15,6 +15,7 @@ namespace GraduationProjectDomain.Dtos
         public decimal? MinPrice { get; init; }
         public decimal? MaxPrice { get; init; }
         public int[]? OptionValueIds { get; init; }
+        public int? OptionValueIdss { get; init; }
         public string? SortBy { get; init; } // "popular", "priceAsc", "priceDesc"
         public int Page { get; init; } = 1;
         public int PageSize { get; init; } = 10;

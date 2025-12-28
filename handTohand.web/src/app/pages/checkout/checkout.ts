@@ -57,7 +57,7 @@ export class Checkout {
       !this.checkoutModel.phone||
       !this.checkoutModel.postal ||
       !this.checkoutModel.state) {
-      this.toastr.error('الرجاء تعبئة جميع الحقول المطلوبة');
+      this.toastr.error('Please fill in all required fields');
       return;
     }
 
@@ -83,9 +83,15 @@ export class Checkout {
       next: (res: any) => {
         this.isLoadingSearch = false;
 
-        this.toastr.success("your order has been created successfully");
-        this.router.navigate(['/profile']); // أو أي route تاني
+        if (res != null && res.success) {
 
+          this.toastr.success("your order has been created successfully");
+          this.router.navigate(['/profile']); // أو أي route تاني
+        } if (res != null && !res.success) {
+
+          this.toastr.error(res.message);
+
+        }
       },
       error: () => {
         this.isLoadingSearch = false;
