@@ -198,6 +198,7 @@ namespace ControlPanleAPI.Controllers
             if (product == null) return NotFound();
             return Ok(product);
         }
+
         [HttpGet]
         [Route("GetProductUser/{id}")]//name api
         public async Task<IActionResult> GetProductUser(int id)

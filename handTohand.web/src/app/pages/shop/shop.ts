@@ -7,11 +7,13 @@ import { NzSpinModule } from 'ng-zorro-antd/spin';
 import { NgxSliderModule, Options } from '@angular-slider/ngx-slider';
 import { ToastrService } from 'ngx-toastr';
 import { SearchFilterModel, SearchProductResultDto, ProductResultItemDto, ProductCreateDto, SubProductsModel, OptionValuesModel, OptionsModel } from '../../guards/product.mode';
+import { FavoritesService } from '../../services/favorite.service';
 
 
 @Component({
   selector: 'app-shop',
   imports: [RouterModule, FormsModule, NzSpinModule, HttpClientModule, CommonModule, NgxSliderModule],
+  providers: [FavoritesService],
   templateUrl: './shop.html',
   styleUrl: './shop.scss'
 })
@@ -35,10 +37,12 @@ export class Shop implements OnInit {
   subProducts: SubProductsModel[]
   isFilterOpen = false;
   private http = inject(HttpClient);
+  public favService = inject(FavoritesService);
 
   toggleFilter() {
     this.isFilterOpen = !this.isFilterOpen;
   }
+
   toggleOption(id: number, event: any) {
     if (event.target.checked) {
       // أضف الـ id إذا مش موجود
@@ -174,6 +178,23 @@ export class Shop implements OnInit {
         console.log(this.resultProduct.totalPages)
         this.resultProduct.totalPages = Math.ceil(res.totalCount / this.filters.pageSize);
         this.resultProduct.page = res.page;
+        
+        this.favService.loadFavorites().subscribe();
+
+      }
+    });
+  }
+
+  toggleFavorite(event: Event, product: any): void {
+    event.preventDefault();
+    event.stopPropagation();
+
+    this.favService.toggleFavorite(product.id).subscribe({
+      next: (result: any) => {
+        this.toastr.success('Product added to favorite');
+      },
+      error: () => {
+        this.toastr.error('Please try again later');
       }
     });
   }

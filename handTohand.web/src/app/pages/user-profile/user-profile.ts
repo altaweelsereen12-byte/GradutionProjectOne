@@ -9,10 +9,12 @@ import { FormsModule } from '@angular/forms';
 import { NzSpinModule } from 'ng-zorro-antd/spin';
 import { OrderModel, OrderItemModel, PagedOrdersModel } from '../../model/order-model';
 import Swal from 'sweetalert2';
+import { FavoritesService } from '../../services/favorite.service';
 
 @Component({
   selector: 'app-user-profile',
   imports: [RouterModule, FormsModule, NzSpinModule, HttpClientModule, CommonModule, NgxSliderModule],
+  providers: [FavoritesService],
   templateUrl: './user-profile.html',
   styleUrl: './user-profile.scss',
   standalone: true
@@ -22,9 +24,11 @@ export class UserProfile {
   toastr = inject(ToastrService);
   route = inject(ActivatedRoute);
   loggedInService = inject(LogedinService);
+  favService = inject(FavoritesService);
   isLoadingSearch: boolean = false;
-  activeTab: 'profile' | 'orders' = 'profile';
+  activeTab: 'profile' | 'orders' | 'favorites' = 'profile';
   showModal = false;
+  isFavLoading = false;
   Math = Math; // ⚠️ أضف هذا السطر
 
   orders: OrderModel[] = [];
@@ -45,6 +49,7 @@ export class UserProfile {
   ngOnInit(): void {
     this.loadProfile();
     this.loadOrders();
+    this.loadFavorites();
   }
   getStatusText(status: number): string {
     switch (status) {
@@ -225,5 +230,30 @@ export class UserProfile {
 
       this.toastr.success('Error Updating Status', err.error?.message);
     });
+  }
+
+
+  loadFavorites(): void {
+    this.isFavLoading = true;
+    this.favService.loadFavorites().subscribe({
+      next: () => { this.isFavLoading = false; },
+      error: () => { this.isFavLoading = false; }
+    });
+  }
+
+  removeFavorite(productId: number): void {
+    this.favService.removeFavorite(productId).subscribe({
+      next: () => this.toastr.success('Removed from favorites'),
+      error: () => this.toastr.error('Something went wrong')
+    });
+  }
+  getImageUrl(base64: string): string {
+    if (!base64) return '';
+    const prefix =
+      base64.startsWith('iVBOR') ? 'png' :
+        base64.startsWith('/9j/') ? 'jpeg' :
+          base64.startsWith('UklGR') ? 'webp' : 'png';
+
+    return `data:image/${prefix};base64,${base64}`;
   }
 }

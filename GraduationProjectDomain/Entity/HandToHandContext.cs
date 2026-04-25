@@ -28,7 +28,11 @@ namespace GraduationProjectDomain.Entity
         public virtual DbSet<OrderItem>   OrderItems { get; set; }
         public virtual DbSet<CartItem>    CartItems { get; set; }
         public virtual DbSet<Cart>    Carts { get; set; }
-       
+        public virtual DbSet<ProductComment> ProductComments { get; set; }
+        public virtual DbSet<CommentReply> CommentReplies { get; set; }
+        public virtual DbSet<CommentReaction> CommentReactions { get; set; }
+        public virtual DbSet<ProductRating> ProductRatings { get; set; }
+        public virtual DbSet<UserFavorite> UserFavorites { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         { 
             modelBuilder.Entity<MainProduct>() .HasQueryFilter(p => !p.IsDeleted);

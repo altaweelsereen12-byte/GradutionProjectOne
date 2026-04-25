@@ -126,69 +126,75 @@
       <div class="col-lg-9">
         <div class="row">
 
+          <!-- استبدل الكارد الحالي بهذا — نفس التصميم + القلب -->
           <div class="col-6 col-md-4 col-lg-3 mb-4"
                *ngFor="let product of resultProduct.items; let i = index">
 
-            <!-- 🔴 كود المنتج تبعك نفسه -->
-            <a class="product-item" href="#" routerLink="/productDetails/{{product.id}}">
-              <div class="carousel slide"
-                   [id]="'carousel' + i"
-                   data-bs-ride="carousel">
-                <div class="carousel-inner">
-                  <div class="carousel-item"
-                       *ngFor="let img of product.images; let first = first"
-                       [class.active]="first">
-                    <img [src]="getImageUrl(img.imageUrl)"
-                         class="d-block w-100 product-img" />
+            <div class="product-item-wrapper">
+
+              <!-- زر القلب -->
+              <button class="fav-heart-btn"
+                      [class.is-fav]="favService.isFavorite(product.id)"
+                      (click)="toggleFavorite($event, product)"
+                      [attr.aria-label]="favService.isFavorite(product.id) ? 'Remove from favorites' : 'Add to favorites'">
+                <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5
+                 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09
+                 C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5
+                 c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              </button>
+
+              <!-- نفس الـ a tag الحالي بدون تغيير -->
+              <a class="product-item" routerLink="/productDetails/{{product.id}}">
+                <div class="carousel slide" [id]="'carousel' + i" data-bs-ride="carousel">
+                  <div class="carousel-inner">
+                    <div class="carousel-item"
+                         *ngFor="let img of product.images; let first = first"
+                         [class.active]="first">
+                      <img [src]="getImageUrl(img.imageUrl)" class="d-block w-100 product-img" />
+                    </div>
                   </div>
+                  <button class="carousel-control-prev" type="button"
+                          [attr.data-bs-target]="'#carousel' + i" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                  </button>
+                  <button class="carousel-control-next" type="button"
+                          [attr.data-bs-target]="'#carousel' + i" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                  </button>
                 </div>
 
-                <button class="carousel-control-prev"
-                        type="button"
-                        [attr.data-bs-target]="'#carousel' + i"
-                        data-bs-slide="prev">
-                  <span class="carousel-control-prev-icon"></span>
-                </button>
-
-                <button class="carousel-control-next"
-                        type="button"
-                        [attr.data-bs-target]="'#carousel' + i"
-                        data-bs-slide="next">
-                  <span class="carousel-control-next-icon"></span>
-                </button>
-              </div>
-              <h3 class="product-title mt-3">{{ product.name }}</h3>
-              <p><small class="product-title mt-1 text-dark">{{product.subProductResult?.mainProduct?.name}} /{{ product.subProductResult?.name }}</small></p>
-              <strong class="product-price">${{ product.basePrice }}</strong>
-
-
+                <h3 class="product-title mt-3">{{ product.name }}</h3>
+                <p>
+                  <small class="product-title mt-1 text-dark">
+                    {{ product.subProductResult?.mainProduct?.name }} / {{ product.subProductResult?.name }}
+                  </small>
+                </p>
+                <strong class="product-price">${{ product.basePrice }}</strong>
                 <span class="icon-cross">
-
-                  <img src="assets/images/cross.svg" class="img-fluid"/>
+                  <img src="assets/images/cross.svg" class="img-fluid" />
                 </span>
-
-            </a>
-
-
-          </div>
-
-        </div>
-        <div class="pagination-wrapper d-flex justify-content-center align-items-center gap-2" *ngIf="resultProduct&& resultProduct.items&&resultProduct.items.length==0">
-          <div class="row  d-flex justify-content-center">
-            <div class="col-12  d-flex justify-content-center">
-              <img src="assets/images/empty.png" class="empty-cart-img mb-3">
+              </a>
 
             </div>
-
-            <div class="col-12  d-flex justify-content-center">
-
-              <p class="empty-cart-text text-muted  d-flex justify-content-center mb-3">
-                No products found.
-              </p>
-            </div>
           </div>
-          
-        </div>
+          <div class="pagination-wrapper d-flex justify-content-center align-items-center gap-2" *ngIf="resultProduct&& resultProduct.items&&resultProduct.items.length==0">
+            <div class="row  d-flex justify-content-center">
+              <div class="col-12  d-flex justify-content-center">
+                <img src="assets/images/empty.png" class="empty-cart-img mb-3">
+
+              </div>
+
+              <div class="col-12  d-flex justify-content-center">
+
+                <p class="empty-cart-text text-muted  d-flex justify-content-center mb-3">
+                  No products found.
+                </p>
+              </div>
+            </div>
+
+          </div>
           <!-- PAGINATION -->
           <div class="pagination-wrapper d-flex justify-content-center align-items-center gap-2" *ngIf="resultProduct&& resultProduct.items&&resultProduct.items.length>0">
             <button class="page-btn"
@@ -211,6 +217,7 @@
 
       </div>
   </div>
+</div>
 </div>
 
 

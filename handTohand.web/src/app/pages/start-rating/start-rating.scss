@@ -1,0 +1,33 @@
+.stars-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  direction: ltr;
+}
+
+.star {
+  font-size: 28px;
+  color: #d1d5db;
+  cursor: pointer;
+  transition: color 0.15s, transform 0.1s;
+  user-select: none;
+  line-height: 1;
+}
+
+.star.filled {
+  color: #f59e0b;
+}
+
+.star.hovered {
+  transform: scale(1.15);
+}
+
+.readonly .star {
+  cursor: default;
+}
+
+.label {
+  margin-left: 8px;
+  font-size: 14px;
+  color: #6b7280;
+}

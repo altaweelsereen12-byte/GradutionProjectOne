@@ -40,7 +40,24 @@
            (click)="activeTab = 'orders'">
         Orders
       </div>
+      <div class="sidebar-item"
+           [class.active]="activeTab === 'favorites'"
+           (click)="activeTab = 'favorites'">
+        <svg viewBox="0 0 24 24" width="14" height="14" style="margin-left:6px; vertical-align:middle">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5
+            2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09
+            C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5
+            c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                fill="#e53e3e" stroke="#e53e3e" stroke-width="1" />
+        </svg>
+        Favorites
+        <span class="fav-count-badge" *ngIf="(favService.favorites$ | async)?.length">
+          {{ (favService.favorites$ | async)?.length }}
+        </span>
+      </div>
     </aside>
+
+
 
     <!-- CONTENT -->
     <section class="content">
@@ -58,26 +75,26 @@
 
           <div class="info-row">
             <span>Full Name</span>
-            <p>{{ user.firstName }} {{user.lastName}}</p>
+            <p>{{ user?.firstName }} {{user?.lastName}}</p>
           </div>
           <div class="info-row">
             <span>Name</span>
-            <p>{{ user.username }}</p>
+            <p>{{ user?.username }}</p>
           </div>
 
           <div class="info-row">
             <span>Email</span>
-            <p>{{ user.email }}</p>
+            <p>{{ user?.email }}</p>
           </div>
 
           <div class="info-row">
             <span>Phone</span>
-            <p>{{ user.mobileNumber }}</p>
+            <p>{{ user?.mobileNumber }}</p>
           </div>
 
           <div class="info-row">
             <span>Address</span>
-            <p>{{ user.address }}</p>
+            <p>{{ user?.address }}</p>
           </div>
 
         </div>
@@ -101,7 +118,7 @@
                   <th>Total</th>
                   <th>Status</th>
                   <th>Date</th>
-           
+
                   <th class="text-center">Actions</th>
                 </tr>
               </thead>
@@ -124,12 +141,12 @@
                     </span>
                   </td>
                   <td>{{ order.createdAt | date:'short' }}</td>
-                 
+
                   <td class="text-center">
                     <button class="btn btn-link m-2" (click)="openItemsModal(order.id,order)">
                       <i class="fa fa-eye"></i>
                     </button>
-                    <button class="btn btn-link m-2" (click)="openInvoiceModal(order)"*ngIf="order.status != 5">
+                    <button class="btn btn-link m-2" (click)="openInvoiceModal(order)" *ngIf="order.status != 5">
                       <i class="fa fa-receipt"></i>
                     </button>
 
@@ -162,6 +179,86 @@
         </div>
       </div>
 
+
+
+      <!-- في الـ sidebar أضف بعد Orders -->
+ 
+
+      <!-- في الـ content section أضف بعد ORDERS -->
+      <div *ngIf="activeTab === 'favorites'" class="card-elegant">
+
+        <div class="card-header-elegant">
+          <h5>My Favorites</h5>
+          <span class="badge"
+                style="background:#e53e3e; color:#fff; border-radius:20px; padding:4px 10px; font-size:12px">
+            {{ (favService.favorites$ | async)?.length || 0 }} items
+          </span>
+        </div>
+
+        <div class="card-body-elegant">
+
+          <!-- Loader -->
+          <div *ngIf="isFavLoading" class="text-center py-5">
+            <nz-spin nzSize="large"></nz-spin>
+          </div>
+
+          <!-- Empty state -->
+          <div *ngIf="!isFavLoading && (favService.favorites$ | async)?.length === 0"
+               class="fav-empty">
+            <svg viewBox="0 0 24 24" width="64" height="64">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5
+                 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09
+                 C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5
+                 c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                    fill="none" stroke="#ddd" stroke-width="1.5" />
+            </svg>
+            <p>No favorites yet</p>
+            <a routerLink="/shop" class="btn btn-outline-dark btn-sm">Browse Products</a>
+          </div>
+
+          <!-- Grid -->
+          <div *ngIf="!isFavLoading && (favService.favorites$ | async)?.length! > 0"
+               class="row g-3">
+
+            <div class="col-6 col-md-4"
+                 *ngFor="let product of (favService.favorites$ | async)">
+
+              <div class="fav-profile-card">
+
+                <!-- Remove -->
+                <button class="fav-profile-remove"
+                        (click)="removeFavorite(product.productId)"
+                        title="Remove">
+                  <svg viewBox="0 0 24 24" width="12" height="12">
+                    <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </button>
+
+                <a routerLink="/productDetails/{{ product.productId }}" class="fav-profile-link">
+
+                  <div class="fav-profile-img-wrap">
+                    <img [src]="getImageUrl(product.images[0]?.imageUrl)"
+                         [alt]="product.name"
+                         class="fav-profile-img" />
+                  </div>
+
+                  <div class="fav-profile-info">
+                    <p class="fav-profile-name">{{ product.name }}</p>
+                    <small class="fav-profile-sub text-muted">
+                      {{ product.subProductResult?.mainProduct?.name }} / {{ product.subProductResult?.name }}
+                    </small>
+                    <strong class="fav-profile-price">${{ product.basePrice }}</strong>
+                  </div>
+
+                </a>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
     </section>
   </div>
 

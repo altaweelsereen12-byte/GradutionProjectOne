@@ -228,3 +228,116 @@ nz-spin {
   display: inline-block;
   margin-right: 16px;
 }
+// ===== FAVORITES TAB =====
+
+.fav-count-badge {
+  display: inline-block;
+  background: #e53e3e;
+  color: #fff;
+  border-radius: 10px;
+  font-size: 10px;
+  padding: 1px 6px;
+  margin-right: 4px;
+  vertical-align: middle;
+  line-height: 16px;
+}
+
+.fav-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 0;
+  gap: 12px;
+  color: #bbb;
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    color: #aaa;
+  }
+}
+
+.fav-profile-card {
+  position: relative;
+  border: 1px solid #f0f0f0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  transition: box-shadow 0.22s ease, transform 0.22s ease;
+
+  &:hover {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .fav-profile-remove {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    z-index: 5;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.92);
+    color: #e53e3e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.12);
+    transition: background 0.18s;
+
+    &:hover {
+      background: #ffe4e4;
+    }
+  }
+
+  .fav-profile-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .fav-profile-img-wrap {
+    width: 100%;
+    height: 150px;
+    overflow: hidden;
+  }
+
+  .fav-profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover .fav-profile-img {
+    transform: scale(1.05);
+  }
+
+  .fav-profile-info {
+    padding: 10px 12px 12px;
+  }
+
+  .fav-profile-name {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #222;
+  }
+
+  .fav-profile-sub {
+    font-size: 11px;
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .fav-profile-price {
+    font-size: 14px;
+    color: #e53e3e;
+  }
+}

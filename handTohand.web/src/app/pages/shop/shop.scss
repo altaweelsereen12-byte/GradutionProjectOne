@@ -224,3 +224,49 @@ nz-spin {
   max-width: 100%;
   opacity: 0.8;
 }
+.product-item-wrapper {
+  position: relative;
+
+  .fav-heart-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.93);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.13);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    svg path {
+      fill: none;
+      stroke: #aaa;
+      stroke-width: 2;
+      transition: fill 0.25s ease, stroke 0.25s ease;
+    }
+
+    &:hover {
+      transform: scale(1.18);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+
+      svg path {
+        stroke: #e53e3e;
+      }
+    }
+    // الحالة النشطة — مفضّل
+    &.is-fav svg path {
+      fill: #e53e3e;
+      stroke: #e53e3e;
+    }
+    // انيميشن pop عند الضغط
+    &:active {
+      transform: scale(0.9);
+    }
+  }
+}

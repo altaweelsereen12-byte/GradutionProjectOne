@@ -1,20 +1,18 @@
 <div *ngIf="isLoadingSearch" class="loader-overlay">
   <nz-spin nzSize="large"></nz-spin>
 </div>
+
 <div class="hero">
   <div class="container">
     <div class="row justify-content-between">
       <div class="col-lg-5">
         <div class="intro-excerpt">
-          <h1>
-            <img src="assets/images/pd.png" class="img-fluid" />
-          </h1>
-          
+          <h1><img src="assets/images/pd.png" class="img-fluid" /></h1>
         </div>
       </div>
       <div class="col-lg-7">
         <div class="hero-img-wrap">
-          <img src="assets/images/pd2.png" class="img-fluid" width="400" height="450"/>
+          <img src="assets/images/pd2.png" class="img-fluid" width="400" height="450" />
         </div>
       </div>
     </div>
@@ -22,15 +20,13 @@
 </div>
 
 <div class="untree_co-section product-section before-footer-section">
-
   <div class="product-container" *ngIf="product">
 
-    <!-- Images -->
+    <!-- ══ Images ══ -->
     <div class="image-section">
       <div class="carousel slide"
            [id]="'carousel' + product.id"
            data-bs-ride="carousel">
-
         <div class="carousel-inner">
           <div class="carousel-item"
                *ngFor="let img of product.images; let first = first"
@@ -39,70 +35,226 @@
                  class="d-block w-100 product-img" />
           </div>
         </div>
-
-        <button class="carousel-control-prev"
-                type="button"
-                [attr.data-bs-target]="'#carousel' + product.id"
-                data-bs-slide="prev">
+        <button class="carousel-control-prev" type="button"
+                [attr.data-bs-target]="'#carousel' + product.id" data-bs-slide="prev">
           <span class="carousel-control-prev-icon"></span>
         </button>
-
-        <button class="carousel-control-next"
-                type="button"
-                [attr.data-bs-target]="'#carousel' + product.id"
-                data-bs-slide="next">
+        <button class="carousel-control-next" type="button"
+                [attr.data-bs-target]="'#carousel' + product.id" data-bs-slide="next">
           <span class="carousel-control-next-icon"></span>
         </button>
       </div>
+
+      <!-- Rating badge under image -->
+      <div class="image-rating-badge d-flex justify-content-center" *ngIf="ratingStats.totalRatings > 0">
+        <span class="badge-star">★</span>
+        <span class="badge-avg">{{ ratingStats.averageStars | number:'1.1-1' }}</span>
+        <span class="badge-sep">·</span>
+        <span class="badge-count">{{ ratingStats.totalRatings }} Rete</span>
+      </div>
     </div>
 
-    <!-- Info -->
+    <!-- ══ Info ══ -->
     <div class="info-section">
+      <div class="product-breadcrumb">
+        {{ product.subProductResult?.mainProduct?.name }} / {{ product.subProductResult?.name }}
+      </div>
       <h1>{{ product.name }}</h1>
-      <p class="description " style="font-weight:bolder">{{ product.subProductResult?.mainProduct?.name }}/{{ product.subProductResult?.name }}</p>
-
       <p class="description">{{ product.description }}</p>
 
-      <!-- Price -->
       <div class="price">
-        {{ selectedVariant?.price || product.basePrice }}
+        <span class="price-value">{{ selectedVariant?.price || product.basePrice }}</span>
+        <span class="price-currency">JD</span>
       </div>
 
-      <!-- OPTIONS (Color / Size / ...) -->
       <div class="options" *ngFor="let option of options">
-
         <h4>{{ option.optionName }}</h4>
-
         <div class="option-values">
-          <button *ngFor="let value of option.values" 
+          <button *ngFor="let value of option.values"
                   (click)="selectOption(option.optionId, value.id)"
                   [class.active]="selectedOptions[option.optionId] === value.id">
-
             {{ value.value }}
-
           </button>
         </div>
-
       </div>
 
-      <!-- Quantity -->
       <div class="quantity">
-        <label>الكمية</label>
-        <input type="number" min="1" [(ngModel)]="quantity" [max]="selectedVariant?.quantity"  [disabled]="!canAddToCart()" />
+        <label>Quatity</label>
+        <div class="qty-control">
+          <input type="number" min="1"
+                 [(ngModel)]="quantity"
+                 [max]="selectedVariant?.quantity"
+                 [disabled]="!canAddToCart()" />
+        </div>
       </div>
 
-      <!-- Error -->
-      <div class="error" *ngIf="errorMessage">
-        {{ errorMessage }}
-      </div>
+      <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
 
-      <!-- Add to Cart -->
-      <button class="add-to-cart"
-              [disabled]="!canAddToCart()"
-              (click)="addToCart()">
-       Add To Cart
+      <button class="add-to-cart ant-btn-block" [disabled]="!canAddToCart()" (click)="addToCart()">
+        <span class="cart-icon">🛒</span>Add to cart
       </button>
-
     </div>
-  </div>
-  </div>
+
+  </div><!-- /product-container -->
+  <!-- ══════════════════════════════════════════════════════════
+       RATINGS + COMMENTS — Full-width section below product
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="engagement-wrapper" *ngIf="product">
+
+    <!-- ── Rating Hero ── -->
+    <div class="rating-hero">
+      <div class="rating-score-block">
+        <div class="score-number">{{ ratingStats.averageStars | number:'1.1-1' }}</div>
+        <div class="score-stars">
+          <app-start-rating [current]="ratingStats.averageStars" [readonly]="true" [showLabel]="false"></app-start-rating>
+        </div>
+        <div class="score-label">{{ ratingStats.totalRatings }} review</div>
+      </div>
+
+      <div class="rating-divider"></div>
+
+      <div class="user-rate-block">
+        @if (currentUserId) {
+        <p class="rate-prompt">Rate this product</p>
+        <app-start-rating [current]="ratingStats.userStars" (rated)="onRated($event)"></app-start-rating>
+        <span class="rate-sub" *ngIf="ratingStats.userStars > 0">Your Rating: {{ ratingStats.userStars }}/5 ★</span>
+        } @else {
+        <p class="rate-prompt guest">Login to rate the product</p>
+        }
+      </div>
+    </div>
+
+    <!-- ── Comments Section ── -->
+    <div class="comments-wrapper">
+
+      <!-- Header -->
+      <div class="comments-header">
+        <h3 class="section-title">Comments <span class="count-chip">{{ comments.length }}</span></h3>
+      </div>
+
+      <!-- New Comment -->
+      @if (currentUserId) {
+      <div class="new-comment-box">
+        <div class="commenter-avatar large">{{ currentUser.charAt(0).toUpperCase() }}</div>
+        <div class="comment-input-wrap">
+          <textarea [(ngModel)]="newComment"
+                    placeholder="share you opinion in the product..."
+                    rows="3" maxlength="1000"></textarea>
+          <div class="comment-actions-row">
+            <span class="char-count">{{ newComment.length }}/1000</span>
+            <button class="btn-submit" (click)="submitComment()" [disabled]="!newComment.trim()">
+              Post a comment ✦
+            </button>
+          </div>
+        </div>
+      </div>
+      } @else {
+      <div class="guest-prompt">
+        <span class="guest-icon">💬</span>
+        <p>Login for comment or rating the product </p>
+      </div>
+      }
+
+      <!-- Loading -->
+      @if (loading) {
+      <div class="loading-row">
+        <div class="skeleton-comment"></div>
+        <div class="skeleton-comment"></div>
+      </div>
+      }
+
+      <!-- Comments List -->
+      <div class="comments-list">
+        @for (comment of comments; track comment.id) {
+        <div class="comment-card">
+          <div class="commenter-avatar">{{ comment.userName.charAt(0) }}</div>
+          <div class="comment-body">
+
+            <!-- Meta -->
+            <div class="comment-meta">
+              <span class="c-username">{{ comment.userName }}</span>
+              <span class="c-date">{{ comment.createdAt | date:'dd MMM yyyy' }}</span>
+              @if (isOwner(comment.userId)) {
+              <button class="btn-delete" (click)="deleteComment(comment.id)">Delete</button>
+              }
+            </div>
+
+            <!-- Content -->
+            <p class="c-content text-primary">{{ comment.content }}</p>
+
+            <!-- Reactions + Replies toggle -->
+            <div class="c-footer">
+              <div class="reactions">
+                <button class="react-btn like"
+                        [class.active]="comment.userReaction === true"
+                        (click)="react(comment.id, true)">
+                  <span class="react-icon">👍</span>
+                  <span>{{ comment.likesCount }}</span>
+                </button>
+                <button class="react-btn dislike"
+                        [class.active]="comment.userReaction === false"
+                        (click)="react(comment.id, false)">
+                  <span class="react-icon">👎</span>
+                  <span>{{ comment.dislikesCount }}</span>
+                </button>
+              </div>
+
+              <button class="replies-toggle" (click)="toggleReplies(comment)">
+                <span>{{ comment.replies.length }} {{ comment.replies.length === 1 ? 'Replay' : 'Replays' }}</span>
+                <span class="toggle-arrow">{{ comment.showReplies ? '▲' : '▼' }}</span>
+              </button>
+            </div>
+
+            <!-- Replies -->
+            @if (comment.showReplies) {
+            <div class="replies-block">
+
+              @for (reply of comment.replies; track reply.id) {
+              <div class="reply-item">
+                <div class="commenter-avatar sm">{{ reply.userName.charAt(0) }}</div>
+                <div class="reply-body">
+                  <div class="reply-meta">
+                    <span class="c-username">{{ reply.userName }}</span>
+                    <span class="c-date">{{ reply.createdAt | date:'dd MMM yyyy' }}</span>
+                  </div>
+                  <p>{{ reply.content }}</p>
+                </div>
+              </div>
+              }
+
+              @if (currentUserId) {
+              <div class="reply-compose">
+                <div class="commenter-avatar sm">{{ currentUser.charAt(0).toUpperCase() }}</div>
+                <div class="reply-input-wrap">
+                  <input type="text"
+                         [(ngModel)]="replyText[comment.id]"
+                         placeholder="Writ your replay..."
+                         maxlength="500"
+                         (keyup.enter)="submitReply(comment.id)" />
+                  <button class="btn-reply" (click)="submitReply(comment.id)">Send</button>
+                </div>
+              </div>
+              }
+
+            </div>
+            }
+
+          </div>
+        </div>
+        }
+
+        @if (!loading && comments.length === 0) {
+        <div class="empty-comments">
+          <div class="empty-icon">✦</div>
+          <p>There is no comment yet </p>
+          <span>
+            Be the first to share your opinion on this product
+          </span>
+        </div>
+        }
+      </div>
+
+    </div><!-- /comments-wrapper -->
+  </div><!-- /engagement-wrapper -->
+
+</div><!-- /untree_co-section -->

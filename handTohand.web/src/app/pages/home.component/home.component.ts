@@ -8,19 +8,22 @@ import { FormsModule } from '@angular/forms';
 import { NzSpinModule } from 'ng-zorro-antd/spin';
 import jwtDecode from 'jwt-decode';
 import { ActivatedRoute } from '@angular/router';
+import { FavoritesService } from '../../services/favorite.service';
 
 declare var tns: any;
 
 @Component({
   selector: 'app-home.component',
   imports: [RouterModule, FormsModule, CommonModule, NzSpinModule, HttpClientModule],
-  standalone:true,
+  standalone: true,
+  providers: [FavoritesService],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
 export class HomeComponent implements AfterViewInit {
   private http = inject(HttpClient);
   toastr = inject(ToastrService);
+  favoritesService = inject(FavoritesService);
   isLoadingSearch = false;
   private router = inject(Router);
   private route = inject(ActivatedRoute);  
@@ -155,6 +158,8 @@ export class HomeComponent implements AfterViewInit {
             localStorage.setItem(this.tokenKey, res.token); // حفظ التوكن بعد تسجيل الدخول
 
             window.location.reload();
+            this.favoritesService.loadFavorites().subscribe();
+
           } else {
             this.isLoadingSearch = false;
 
@@ -190,6 +195,8 @@ export class HomeComponent implements AfterViewInit {
   }
   logout() {
     localStorage.removeItem(this.tokenKey);
+    this.favoritesService.clearFavorites();
+
   }
 
 
@@ -302,4 +309,12 @@ export class HomeComponent implements AfterViewInit {
       });
     }, 50);
   }
+
+  // في AuthService أو AppComponent بعد نجاح الـ login أضف:
+
+// في constructor:
+
+// بعد نجاح الـ login:
+
+// عند logout:
 }

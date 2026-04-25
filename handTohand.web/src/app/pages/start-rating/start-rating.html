@@ -1,0 +1,19 @@
+<div class="stars-wrapper" [class.readonly]="readonly">
+  @for (star of stars; track star) {
+  <span class="star"
+        [class.filled]="star <= (hovered || current)"
+        [class.hovered]="!readonly && star <= hovered"
+        (mouseenter)="!readonly && (hovered = star)"
+        (mouseleave)="!readonly && (hovered = 0)"
+        (click)="!readonly && select(star)"
+        [attr.aria-label]="star + ' نجوم'"
+        role="button">
+    ★
+  </span>
+  }
+  @if (showLabel) {
+  <span class="label">
+    {{ current ? current + '/5' : 'لم تقيّم بعد' }}
+  </span>
+  }
+</div>
