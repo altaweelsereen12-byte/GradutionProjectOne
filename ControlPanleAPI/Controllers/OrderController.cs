@@ -1,4 +1,5 @@
 ﻿using GraduationProjectDomain.Dtos;
+using GraduationProjectDomain.Dtos.WebDto;
 using GraduationProjectDomain.Entity;
 using GraduationProjectInfastructure.Interface;
 using GraduationProjectService.Services.OrderService;
@@ -26,62 +27,102 @@ namespace HandToHand.API.Controllers
             _OrderItemRepository = OrderItemRepository;
 
         }
-        [HttpGet("{orderId}/items")]
+        [HttpGet("orderItems/{orderId}")]
         public async Task<IActionResult> GetOrderItems(int orderId)
         {
-      
-                    var orderItem = await _OrderItemRepository.Query().Where(o => o.OrderId == orderId)
+            var orderItems = await _OrderItemRepository.Query()
+                .Where(o => o.OrderId == orderId)
+                // Include للمنتج
                 .Include(ci => ci.ProductVariant)
-            .ThenInclude(pv => pv.VariantOptions)
-                .ThenInclude(vo => vo.OptionValue)
-                    .ThenInclude(ov => ov.Option)
-               .Select(i => new OrderItemDto
-            {
-                ProductName = i.ProductName,
-                CancelReason=i.Order.CancelReason,
-                ProductVariant = new ProductVariantDto
-                {
-                    Id=i.ProductVariant.Id,
-                    Product=new GraduationProjectDomain.Dtos.WebDto.ProductDto
-                    {
-                        Id= i.ProductVariant.Product.Id,
-                        Name= i.ProductVariant.Product.Name,
-                        BasePrice=i.ProductVariant.Product.BasePrice,
-                        SubProduct=new GraduationProjectDomain.Dtos.WebDto.SubProductDto
-                        {
-                            Id= i.ProductVariant.Product.SubProduct.Id,
-                            Name= i.ProductVariant.Product.SubProduct.Name
-                        }
+                    .ThenInclude(pv => pv.VariantOptions)
+                        .ThenInclude(vo => vo.OptionValue)
+                            .ThenInclude(ov => ov.Option)
+                .Include(ci => ci.ProductVariant)
+                    .ThenInclude(pv => pv.Product)
+                        .ThenInclude(p => p.SubProduct)
+                // ✅ Include للخدمة
+                .Include(ci => ci.ServiceOffering)
+                    .ThenInclude(s => s.Provider)
+                .ToListAsync();
 
-                    },
-                    VariantOptions = i.ProductVariant.VariantOptions.Select(v=>new VariantOptionDto
-                    {
-                        Id= v.Id,
-                        VariantId=v.VariantId,
-                        OptionValue=new OptionValueDto
-                        {
-                            Value = v.OptionValue.Value,
-                            Id = v.OptionValue.Id,
-                            OptionId=v.OptionValue.OptionId,
-                            Option = new OptionDto
-                            {
-                                Id = v.OptionValue.Option.Id,
-                                Name = v.OptionValue.Option.Name,
-                            }
-                        }
-                    }).ToList()
-                },
-                Quantity = i.Quantity,
-                UnitPrice = i.UnitPrice,
-                SubTotal = i.SubTotal
-            }).ToListAsync();
-            if (orderItem == null)
+            if (orderItems == null || !orderItems.Any())
                 return NotFound(new { message = "Order not found" });
 
-            return Ok(orderItem);
+            var result = orderItems.Select(i =>
+            {
+                // ── خدمة ──────────────────────────────────────
+                if (i.ServiceOfferingId != null && i.ServiceOffering != null)
+                {
+                    return new OrderItemDto
+                    {
+                        Id = i.Id,
+                        ProductName = i.ProductName,
+                        UnitPrice = i.UnitPrice,
+                        Quantity = i.Quantity,
+                        SubTotal = i.SubTotal,
+                        CancelReason = i.Order.CancelReason,
+                        IsService = true,
+                        Notes = i.Notes,
+                        ServiceItem = new CartServiceItemDto
+                        {
+                            ServiceOfferingId = i.ServiceOffering.Id,
+                            Title = i.ServiceOffering.Title,
+                            Category = i.ServiceOffering.Category,
+                            ImageUrl = i.ServiceOffering.ImageUrl,
+                            ProviderName = i.ServiceOffering.Provider.FirstName
+                                              + " " + i.ServiceOffering.Provider.LastName
+                        }
+                    };
+                }
+
+                // ── منتج — نفس الكود الأصلي ────────────────────
+                return new OrderItemDto
+                {
+                    Id = i.Id,
+                    ProductName = i.ProductName,
+                    UnitPrice = i.UnitPrice,
+                    Quantity = i.Quantity,
+                    SubTotal = i.SubTotal,
+                    CancelReason = i.Order.CancelReason,
+                    IsService = false,
+                    ProductVariant = i.ProductVariant == null ? null : new ProductVariantUserDto
+                    {
+                        Id = i.ProductVariant.Id,
+                        Product = new GraduationProjectDomain.Dtos.WebDto.ProductDto
+                        {
+                            Id = i.ProductVariant.Product.Id,
+                            Name = i.ProductVariant.Product.Name,
+                            BasePrice = i.ProductVariant.Product.BasePrice,
+                            SubProduct = new GraduationProjectDomain.Dtos.WebDto.SubProductDto
+                            {
+                                Id = i.ProductVariant.Product.SubProduct.Id,
+                                Name = i.ProductVariant.Product.SubProduct.Name
+                            }
+                        },
+                        VariantOptions = i.ProductVariant.VariantOptions
+                            .Select(v => new VariantOptionDto
+                            {
+                                Id = v.Id,
+                                VariantId = v.VariantId,
+                                OptionValue = new GraduationProjectDomain.Dtos.OptionValueDto
+                                {
+                                    Id = v.OptionValue.Id,
+                                    Value = v.OptionValue.Value,
+                                    OptionId = v.OptionValue.OptionId,
+                                    Option = new GraduationProjectDomain.Dtos.OptionDto
+                                    {
+                                        Id = v.OptionValue.Option.Id,
+                                        Name = v.OptionValue.Option.Name
+                                    }
+                                }
+                            }).ToList()
+                    }
+                };
+            }).ToList();
+
+            return Ok(result);
         }
-      
-       
+
 
 
         [HttpPost("create")]

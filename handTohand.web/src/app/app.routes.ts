@@ -53,6 +53,15 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/shop/shop').then((c) => c.Shop)
   },
+  {
+    path: 'service',
+    loadComponent: () =>
+      import('./pages/services-list/services-list').then((c) => c.ServicesList)
+  }, {
+    path: 'service/:id',
+    loadComponent: () =>
+      import('./pages/service-detail/service-detail').then((c) => c.ServiceDetail)
+  },
 
   {
     path: '',

@@ -1,365 +1,511 @@
+<!-- Loader -->
 <div *ngIf="isLoadingSearch" class="loader-overlay">
-  <nz-spin nzSize="large"></nz-spin>
+  <div class="loader-ring"></div>
 </div>
 
-<div class="hero">
-  <div class="container">
-    <div class="row justify-content-between">
-      <div class="col-lg-5">
-        <div class="intro-excerpt">
-          <h1>Sharumi <h2> <span class="d-block text-white">Your Social Marketplace</span></h2></h1>
+<!-- ═══════════════════════════════════════════
+     HERO
+     ═══════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero__bg-dots"></div>
+  <div class="hero__bg-circle hero__bg-circle--1"></div>
+  <div class="hero__bg-circle hero__bg-circle--2"></div>
 
-          <p class="mb-4">A simple social platform to exchange products and services by supporting local skills and businesses in one place</p>
-          <p>
-            <a href="#" class="btn btn-warning  " routerLink="/shop">shop Now</a>
+  <div class="container hero__container">
+
+    <!-- Left: Text -->
+    <div class="hero__text">
+      <span class="hero__pill">🌿 Jordan's Social Marketplace</span>
+      <h1 class="hero__title">
+        Buy, sell &amp; hire<br>
+        <span class="hero__title-accent">locally — on Sharumi</span>
+      </h1>
+      <p class="hero__desc">
+        One platform for products and services. Support your community,
+        discover local talent, and grow your business.
+      </p>
+      <div class="hero__actions">
+        <a routerLink="/shop" class="btn-hero btn-hero--primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" /><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" /></svg>
+          Shop Now
+        </a>
+        <a routerLink="/services" class="btn-hero btn-hero--outline">
+          Browse Services
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+        </a>
+      </div>
+      <div class="hero__stats">
+        <div class="hero__stat"><span class="hero__stat-num">2.4k+</span><span class="hero__stat-lbl">Products</span></div>
+        <div class="hero__stat-divider"></div>
+        <div class="hero__stat"><span class="hero__stat-num">800+</span><span class="hero__stat-lbl">Services</span></div>
+        <div class="hero__stat-divider"></div>
+        <div class="hero__stat"><span class="hero__stat-num">1.2k+</span><span class="hero__stat-lbl">Members</span></div>
+      </div>
+    </div>
+
+    <!-- Right: Auth Card -->
+    <div class="auth-overlay" *ngIf="!isLogged">
+      <div class="auth-card">
+
+        <div class="auth-card__logo">
+          <img src="../assets/images/login1.png" width="110" height="36" *ngIf="isLogin && !isforgot" alt="Login" />
+          <img src="../assets/images/signup.png" width="130" height="36" *ngIf="!isLogin && !isforgot" alt="Sign Up" />
+          <img src="../assets/images/forget.png" width="170" height="36" *ngIf="isforgot" alt="Forgot Password" />
+        </div>
+
+        <div class="auth-card__toggle">
+          <a class="auth-card__toggle-link" (click)="toggleAuth()">
+            {{ isLogin ? "Don't have an account? Sign up" : "Already have an account? Log in" }}
+          </a>
+        </div>
+
+        <!-- Login -->
+        <form *ngIf="isLogin && !isforgot" (ngSubmit)="createLogin()" #loginForm="ngForm" class="auth-form">
+          <div class="auth-field">
+            <svg class="auth-field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+            <input type="text" class="auth-field__input" placeholder="Username or Email" name="username" [(ngModel)]="loginModel.username" required />
+          </div>
+          <div class="auth-field">
+            <svg class="auth-field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+            <input type="password" class="auth-field__input" placeholder="Password" name="password" [(ngModel)]="loginModel.password" />
+          </div>
+          <button type="submit" class="auth-btn">Login</button>
+          <div class="auth-card__forgot">
+            <a class="auth-card__toggle-link" (click)="toggleForgotPass()">Forgot your password?</a>
+          </div>
+        </form>
+
+        <!-- Register -->
+        <form *ngIf="!isLogin && !isforgot" (ngSubmit)="register()" #registerForm="ngForm" class="auth-form auth-form--register">
+          <div class="auth-form__grid">
+            <div class="auth-field">
+              <input type="text" class="auth-field__input" placeholder="Username" name="username" [(ngModel)]="registerModel.username" required />
+            </div>
+            <div class="auth-field">
+              <input type="text" class="auth-field__input" placeholder="First Name" name="firstName" [(ngModel)]="registerModel.firstName" required />
+            </div>
+            <div class="auth-field">
+              <input type="text" class="auth-field__input" placeholder="Last Name" name="lastName" [(ngModel)]="registerModel.lastName" required />
+            </div>
+            <div class="auth-field">
+              <input type="email" class="auth-field__input" placeholder="Email" name="email" [(ngModel)]="registerModel.email" required />
+            </div>
+            <div class="auth-field">
+              <input type="tel" class="auth-field__input" placeholder="Mobile Number" name="mobileNumber" [(ngModel)]="registerModel.mobileNumber" required />
+            </div>
+            <div class="auth-field">
+              <input type="text" class="auth-field__input" placeholder="Address" name="address" [(ngModel)]="registerModel.address" required />
+            </div>
+            <div class="auth-field">
+              <input type="password" class="auth-field__input" placeholder="Password" name="password" [(ngModel)]="registerModel.password" required />
+            </div>
+            <div class="auth-field">
+              <input type="password" class="auth-field__input" placeholder="Confirm Password" name="confirmPassword" [(ngModel)]="registerModel.confirmPassword" required />
+            </div>
+          </div>
+          <button type="submit" class="auth-btn">Create Account</button>
+        </form>
+
+        <!-- Forgot Password -->
+        <div *ngIf="isforgot" class="auth-form">
+          <p class="auth-card__hint" *ngIf="!isSend">Enter your email and we'll send you a reset code.</p>
+          <div *ngIf="!isChangeTrue">
+            <div class="auth-field" *ngIf="!isSend">
+              <input type="email" class="auth-field__input" placeholder="Your email address" [(ngModel)]="resetInput.email" />
+            </div>
+            <div class="auth-field" *ngIf="isSend">
+              <input type="text" class="auth-field__input" placeholder="Enter the code" [(ngModel)]="resetInput.code" autocomplete="off" />
+            </div>
+            <div class="auth-field" *ngIf="isSend">
+              <input type="password" class="auth-field__input" placeholder="New password" [(ngModel)]="resetInput.newPassword" autocomplete="off" />
+            </div>
+            <div class="auth-field" *ngIf="isSend">
+              <input type="password" class="auth-field__input" placeholder="Confirm new password" autocomplete="off" [(ngModel)]="resetInput.confirmPassword" />
+            </div>
+          </div>
+          <p class="auth-card__success" *ngIf="isChangeTrue">
+            Password changed! <a class="auth-card__toggle-link" (click)="toggleAuth()">Back to login →</a>
           </p>
+          <button type="button" class="auth-btn" *ngIf="!isSend && !isChangeTrue" (click)="verificationcode()">Send Verification Code</button>
+          <button type="button" class="auth-btn" *ngIf="isSend && !isChangeTrue && isforgot" (click)="changePassword()">Change Password</button>
         </div>
-      </div>
-      <div class="col-lg-7">
-        <div class="hero-img-wrap">
-          <img src="assets/images/logon.png" class="img-fluid" />
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
 
-<!-- Auth Overlay -->
-<div class="auth-overlay" *ngIf="!isLogged">
-  <div class="auth-card">
-    <!-- Logo -->
-    <div class="d-flex justify-content-center mb-3">
-      <img src="../assets/images/login1.png" width="120" height="40" *ngIf="isLogin && !isforgot" />
-      <img src="../assets/images/signup.png" width="140" height="40" *ngIf="!isLogin && !isforgot" />
-      <img src="../assets/images/forget.png" width="200" height="40" *ngIf="isforgot" />
+      </div>
+    </div><!-- /auth-overlay -->
+    <!-- Hero image when logged in -->
+    <div class="hero__img-wrap" *ngIf="isLogged">
+      <img src="assets/images/logon.png" class="hero__img" alt="Sharumi marketplace" />
     </div>
-    <!-- Switch Text -->
-    <div class="text-end mb-3">
-      <a class="link-primary cursor-pointer" (click)="toggleAuth()">
-        {{ isLogin ? "Don't have an account?" : "Already have an account?" }}
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SERVICE CATEGORIES
+     ═══════════════════════════════════════════ -->
+
+<section class="section products-section">
+  <div class="container">
+    <div class="section__header section__header--row">
+      <div>
+        <div class="section__tag">Trending</div>
+        <h2 class="section__title">Trending on Sharumi</h2>
+      </div>
+      <a routerLink="/shop" class="section__see-all">Explore all →</a>
+    </div>
+
+    <div class="products-grid">
+      <div class="col-intro">
+        <p class="col-intro__text">Products getting the most attention from the community right now.</p>
+        <a routerLink="/shop" class="btn-ghost">View shop</a>
+      </div>
+
+      <a class="product-card" routerLink="/productDetails/{{item.productId}}"
+         *ngFor="let item of topProducts">
+        <div class="product-card__thumb">
+          <img [src]="getImageUrl(item.productVariant.product.productImages?.[0]?.imageUrl)"
+               alt="{{ item.productName }}" class="product-card__img" />
+        </div>
+        <div class="product-card__body">
+          <h3 class="product-card__name">{{ item.productName }}</h3>
+          <strong class="product-card__price">
+            {{
+ item.productVariant.price !== undefined
+               ? ('$' + item.productVariant.price)
+               : ('$' + item.productVariant.product.basePrice)
+            }}
+          </strong>
+        </div>
       </a>
     </div>
-
-    <!-- Login Form -->
-    <form *ngIf="isLogin && !isforgot" (ngSubmit)="createLogin()" #loginForm="ngForm">
-      <div class="mb-3">
-        <input type="text" class="form-control" placeholder="Username/Email" name="username"
-               [(ngModel)]="loginModel.username" required>
-      </div>
-      <div class="mb-3">
-        <input type="password" class="form-control" placeholder="Password" name="password"
-               [(ngModel)]="loginModel.password">
-      </div>
-      <button class="btn btn-primary w-100">Login</button>
-      <div class="text-start mb-3">
-        <a class="link-primary cursor-pointer" (click)="toggleForgotPass()">
-          Forgot Your Password ?
-        </a>
-      </div>
-    </form>
-
-    <!-- Register Form -->
-    <form *ngIf="!isLogin && !isforgot" (ngSubmit)="register()" #registerForm="ngForm">
-      <div class="row g-3">
-        <div class="col-md-6">
-          <input type="text" class="form-control" placeholder="Username" name="username"
-                 [(ngModel)]="registerModel.username" required>
-        </div>
-        <div class="col-md-6">
-          <input type="text" class="form-control" placeholder="First Name" name="firstName"
-                 [(ngModel)]="registerModel.firstName" required>
-        </div>
-        <div class="col-md-6">
-          <input type="text" class="form-control" placeholder="Last Name" name="lastName"
-                 [(ngModel)]="registerModel.lastName" required>
-        </div>
-        <div class="col-md-6">
-          <input type="email" class="form-control" placeholder="Email" name="email"
-                 [(ngModel)]="registerModel.email" required>
-        </div>
-        <div class="col-md-6">
-          <input type="tel" class="form-control" placeholder="Mobile Number" name="mobileNumber"
-                 [(ngModel)]="registerModel.mobileNumber" required>
-        </div>
-        <div class="col-md-6">
-          <input type="text" class="form-control" placeholder="Address" name="address"
-                 [(ngModel)]="registerModel.address" required>
-        </div>
-        <div class="col-md-6">
-          <input type="password" class="form-control" placeholder="Password" name="password"
-                 [(ngModel)]="registerModel.password" required>
-        </div>
-        <div class="col-md-6">
-          <input type="password" class="form-control" placeholder="Confirm Password" name="confirmPassword"
-                 [(ngModel)]="registerModel.confirmPassword" required>
-        </div>
-        <div class="col-12">
-          <button type="submit" class="btn btn-primary w-100">Create Account</button>
-        </div>
-      </div>
-    </form>
-
-    <div class="" *ngIf="isforgot">
-      <p class="text-dark mb-4" *ngIf="!isSend">
-        Enter your registered email address and we’ll send you a link to reset your password.
-      </p>
-      <div class="row" *ngIf="!isChangeTrue">
-        <div class="col-md-12" *ngIf="!isSend">
-          <div class=" mb-3">
-            <input type="email" class="form-control" placeholder="Enter your email"
-                   [(ngModel)]="resetInput.email" />
-          </div>
-        </div>
-        <div class="col-md-12">
-          <div class="form-group mb-3" *ngIf="isSend">
-            <input type="text" class="form-control" placeholder="Enter the code"
-                   [(ngModel)]="resetInput.code" autocomplete="off" />
-          </div>
-        </div>
-        <div class="col-md-12">
-          <div class="form-group mb-3" *ngIf="isSend">
-            <input type="password" class="form-control" placeholder="Enter your new password"
-                   [(ngModel)]="resetInput.newPassword" autocomplete="off" />
-          </div>
-        </div>
-        <div class="col-md-12">
-          <div class="form-group mb-3" *ngIf="isSend">
-            <input type="password" class="form-control" placeholder="Enter the confirm Password"
-                   autocomplete="off" [(ngModel)]="resetInput.confirmPassword" />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div *ngIf="isChangeTrue">
-      <p class="text-primary mb-4 w-100">
-        your password has been changed successfully, you can back to
-        <a class="link-primary cursor-pointer" (click)="toggleAuth()">login</a>.
-      </p>
-    </div>
-
-    <div class="d-grid mt-4" *ngIf="!isSend && !isChangeTrue && isforgot ">
-      <button type="button" class="btn btn-primary" (click)="verificationcode()">verification code</button>
-    </div>
-
-    <div class="d-grid mt-4" *ngIf="isSend &&!isChangeTrue && !isLogin && isforgot">
-      <button type="button" class="btn btn-primary" (click)="changePassword()">change Password </button>
-    </div>
-
   </div>
-</div>
+</section>
 
-<!-- Product Section -->
-<div class="product-section">
+
+<!-- ═══════════════════════════════════════════
+     HOW IT WORKS
+     ═══════════════════════════════════════════ -->
+<section class="section how-section" style="background: #aebba329">
   <div class="container">
-    <div class="row">
-      <div class="col-md-12 col-lg-3 mb-5 mb-lg-0">
-
-        <h2 class="mb-4 section-title">Trending on Sharumi!</h2>
-
-        <h6 class="mb-4">
-          Explore the products and services that are getting the most attention right now.
-          Discover what the community is actively looking for and engaging with...
-        </h6>
-
-        <p>
-          <a routerLink="/shop" class="btn">Explore</a>
-        </p>
-
+    <div class="section__header">
+      <div class="section__tag">How it works</div>
+      <h2 class="section__title">Post a service in minutes</h2>
+    </div>
+    <div class="how-steps"style="
+    background: #aebba3;">
+      <div class="how-step">
+        <div class="how-step__num">01</div>
+        <div class="how-step__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+        </div>
+        <h4 class="how-step__title">Create account</h4>
+        <p class="how-step__desc">Sign up free and complete your profile</p>
       </div>
-
-
-      <div class="col-12 col-md-4 col-lg-3 mb-5 mb-md-0" *ngFor="let item of topProducts">
-        <a class="product-item" routerLink="/productDetails/{{item.productId}}">
-          <img [src]="getImageUrl(item.productVariant.product.productImages?.[0]?.imageUrl)" class="img-fluid product-thumbnail">
-          <h3 class="product-title">{{ item.productName }}</h3>
-          <strong class="product-price">
-            {{ item.productVariant.price !== undefined ? ('$' + item.productVariant.price) : ('$' + item.productVariant.product.basePrice) }}
-          </strong>
-          <span class="icon-cross">
-            <img src="assets/images/cross.svg" class="img-fluid">
-          </span>
-        </a>
+      <div class="how-step__arrow">→</div>
+      <div class="how-step">
+        <div class="how-step__num">02</div>
+        <div class="how-step__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" /></svg>
+        </div>
+        <h4 class="how-step__title">Post a service</h4>
+        <p class="how-step__desc">Describe your skill and set your price</p>
+      </div>
+      <div class="how-step__arrow">→</div>
+      <div class="how-step">
+        <div class="how-step__num">03</div>
+        <div class="how-step__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+        </div>
+        <h4 class="how-step__title">Get contacted</h4>
+        <p class="how-step__desc">Clients reach out and book directly</p>
+      </div>
+      <div class="how-step__arrow">→</div>
+      <div class="how-step">
+        <div class="how-step__num">04</div>
+        <div class="how-step__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
+        </div>
+        <h4 class="how-step__title">Get paid</h4>
+        <p class="how-step__desc">Complete the job and earn your rate</p>
       </div>
     </div>
   </div>
-</div>
+</section>
 
-
-
-
-
-
-<div class="testimonial-section">
-  <div class="container mainproductcontainer">
-    <div class="row">
-      <div class="col-lg-7 mx-auto text-center">
-
-      </div>
+<!--<section class="section services-section">
+  <div class="container">
+    <div class="section__header">
+      <div class="section__tag">Services</div>
+      <h2 class="section__title">Hire a local expert</h2>
+      <p class="section__sub">Real skills offered by real people in your community — browse by category.</p>
     </div>
 
-    <div class="row justify-content-center">
-      <div class="col-lg-12">
-        <div class="testimonial-slider-wrap text-center">
+    <div class="services-grid">
+      <a routerLink="/services" class="service-cat-card">
+        <div class="service-cat-card__icon service-cat-card__icon--teal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" /></svg>
+        </div>
+        <span class="service-cat-card__name">Electrical</span>
+        <span class="service-cat-card__count">34 providers</span>
+        <span class="service-cat-card__from">From 5 JD</span>
+      </a>
+      <a routerLink="/services" class="service-cat-card">
+        <div class="service-cat-card__icon service-cat-card__icon--blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" /></svg>
+        </div>
+        <span class="service-cat-card__name">Tech &amp; IT</span>
+        <span class="service-cat-card__count">58 providers</span>
+        <span class="service-cat-card__from">From 10 JD</span>
+      </a>
+      <a routerLink="/services" class="service-cat-card">
+        <div class="service-cat-card__icon service-cat-card__icon--amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>
+        </div>
+        <span class="service-cat-card__name">Home Repair</span>
+        <span class="service-cat-card__count">41 providers</span>
+        <span class="service-cat-card__from">From 8 JD</span>
+      </a>
+      <a routerLink="/services" class="service-cat-card">
+        <div class="service-cat-card__icon service-cat-card__icon--coral">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="13.5" cy="6.5" r="2.5" /><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+        </div>
+        <span class="service-cat-card__name">Design</span>
+        <span class="service-cat-card__count">27 providers</span>
+        <span class="service-cat-card__from">From 15 JD</span>
+      </a>
+      <a routerLink="/services" class="service-cat-card">
+        <div class="service-cat-card__icon service-cat-card__icon--purple">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+        </div>
+        <span class="service-cat-card__name">Tutoring</span>
+        <span class="service-cat-card__count">63 providers</span>
+        <span class="service-cat-card__from">From 7 JD</span>
+      </a>
+      <a routerLink="/services" class="service-cat-card">
+        <div class="service-cat-card__icon service-cat-card__icon--pink">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg>
+        </div>
+        <span class="service-cat-card__name">Beauty</span>
+        <span class="service-cat-card__count">19 providers</span>
+        <span class="service-cat-card__from">From 12 JD</span>
+      </a>
+    </div>
+  </div>
+</section>-->
 
-          <div id="testimonial-nav">
-            <span class="prev" data-controls="prev"><span class="fa fa-chevron-left"></span></span>
-            <span class="next" data-controls="next"><span class="fa fa-chevron-right"></span></span>
+<!-- ═══════════════════════════════════════════
+     FEATURED SERVICES (top-rated)
+     ═══════════════════════════════════════════ -->
+<section class="section featured-services-section">
+  <div class="container">
+    <div class="section__header section__header--row">
+      <div>
+        <div class="section__tag">Featured</div>
+        <h2 class="section__title">Top-rated services this week</h2>
+      </div>
+      <a routerLink="/services" class="section__see-all">See all services →</a>
+    </div>
+
+    <div class="featured-services-grid">
+      <!-- Card 1 -->
+      <div class="fs-card">
+        <div class="fs-card__top fs-card__top--teal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" /></svg>
+        </div>
+        <div class="fs-card__body">
+          <span class="fs-card__cat">Tech &amp; IT</span>
+          <h3 class="fs-card__title">Full website design &amp; development</h3>
+          <p class="fs-card__desc">Modern responsive websites — Angular or React, custom to your brand.</p>
+          <div class="fs-card__rating">
+            <span class="fs-card__stars">★★★★★</span>
+            <span class="fs-card__reviews">(48 reviews)</span>
           </div>
-
-          <div class="testimonial-slider">
-
-            <div class="item" *ngFor="let item of mainProducts">
-              <div class="row justify-content-center">
-                <div class="col-lg-8 mx-auto">
-
-                  <div class="testimonial-block text-center">
-
-
-                    <div class="author-info">
-                      <div class="author-pic">
-
-                        <img [src]="getImageUrl(item.imageUrl)" alt=" Main Products " class="img-fluid thumbnail">
-                      </div>
-
-                      <h2 class="font-weight-bold">{{item.name}}</h2>
-                      <span class="position d-block mb-3">{{item.description}}</span>
-                      <p><a routerLink="/subproduct/{{item.id}}" class="text-primary underLine ">View Subproduct</a></p>
-
-                    </div>
-                  </div>
-
-                </div>
-              </div>
+          <div class="fs-card__footer">
+            <div class="fs-card__provider">
+              <div class="fs-card__avatar">AM</div>
+              <span>Ahmad M.</span>
             </div>
-            <!-- END item -->
-            <!-- END item -->
-
+            <div class="fs-card__price">120 JD<span>/project</span></div>
           </div>
-
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="fs-card">
+        <div class="fs-card__top fs-card__top--blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+        </div>
+        <div class="fs-card__body">
+          <span class="fs-card__cat">Tutoring</span>
+          <h3 class="fs-card__title">Math &amp; physics private tutoring</h3>
+          <p class="fs-card__desc">Tawjihi and university-level, online or in-person in Amman.</p>
+          <div class="fs-card__rating">
+            <span class="fs-card__stars">★★★★★</span>
+            <span class="fs-card__reviews">(63 reviews)</span>
+          </div>
+          <div class="fs-card__footer">
+            <div class="fs-card__provider">
+              <div class="fs-card__avatar fs-card__avatar--blue">SA</div>
+              <span>Sara A.</span>
+            </div>
+            <div class="fs-card__price">15 JD<span>/hour</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="fs-card">
+        <div class="fs-card__top fs-card__top--amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>
+        </div>
+        <div class="fs-card__body">
+          <span class="fs-card__cat">Home Repair</span>
+          <h3 class="fs-card__title">Plumbing &amp; maintenance service</h3>
+          <p class="fs-card__desc">Fast, reliable home maintenance — available same-day across Zarqa.</p>
+          <div class="fs-card__rating">
+            <span class="fs-card__stars">★★★★☆</span>
+            <span class="fs-card__reviews">(29 reviews)</span>
+          </div>
+          <div class="fs-card__footer">
+            <div class="fs-card__provider">
+              <div class="fs-card__avatar fs-card__avatar--amber">KH</div>
+              <span>Khalid H.</span>
+            </div>
+            <div class="fs-card__price">25 JD<span>/visit</span></div>
+          </div>
         </div>
       </div>
     </div>
   </div>
-</div>
+</section>
 
 
-
-
-
-
-
-
-<div class="popular-product" id="team">
+<!-- ═══════════════════════════════════════════
+     TRENDING PRODUCTS
+     ═══════════════════════════════════════════ -->
+<!-- ═══════════════════════════════════════════
+     MAIN PRODUCT CATEGORIES (Slider)
+     ═══════════════════════════════════════════ -->
+<section class="section categories-section">
   <div class="container">
-    <div class="row">
+    <div class="section__header">
+      <div class="section__tag">Categories</div>
+      <h2 class="section__title">Explore main categories</h2>
+    </div>
 
-      <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0 d-flex justify-content-center">
-        <div class="product-item-sm d-flex flex-column align-items-start">
-          <div class="d-flex align-items-center mb-2">
-            <i class="fas fa-users" style="color: #3b5d50; font-size: 1.5em; margin-right: 8px;"></i>
-            <h3 class="mb-0">Sereen Altaweel</h3>
-          </div>
-          <p>Computer science</p>
-          <p>2231293</p>
-        </div>
+    <div class="testimonial-slider-wrap">
+      <div id="testimonial-nav" class="slider-nav">
+        <span class="slider-nav__btn prev" data-controls="prev">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6" /></svg>
+        </span>
+        <span class="slider-nav__btn next" data-controls="next">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6" /></svg>
+        </span>
       </div>
 
-      <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0 d-flex justify-content-center">
-        <div class="product-item-sm d-flex flex-column align-items-start">
-          <div class="d-flex align-items-center mb-2">
-            <i class="fas fa-users" style="color: #3b5d50; font-size: 1.5em; margin-right: 8px;"></i>
-            <h3 class="mb-0">Tala Almomani</h3>
+      <div class="testimonial-slider">
+        <div class="item" *ngFor="let item of mainProducts">
+          <div class="cat-slide">
+            <div class="cat-slide__img-wrap">
+              <img [src]="getImageUrl(item.imageUrl)" alt="{{ item.name }}" class="cat-slide__img" />
+            </div>
+            <h2 class="cat-slide__name">{{ item.name }}</h2>
+            <p class="cat-slide__desc">{{ item.description }}</p>
+            <a routerLink="/subproduct/{{ item.id }}" class="btn-ghost">View products →</a>
           </div>
-          <p>Computer science</p>
-          <p>2135864</p>
         </div>
       </div>
-
-      <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0 d-flex justify-content-center">
-        <div class="product-item-sm d-flex flex-column align-items-start">
-          <div class="d-flex align-items-center mb-2">
-            <i class="fas fa-users" style="color: #3b5d50; font-size: 1.5em; margin-right: 8px;"></i>
-            <h3 class="mb-0">Lina Alsoou’b</h3>
-          </div>
-          <p>Computer science</p>
-          <p>2240732</p>
-        </div>
-      </div>
-
-      <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0 d-flex justify-content-center">
-        <div class="product-item-sm d-flex flex-column align-items-start">
-          <div class="d-flex align-items-center mb-2">
-            <i class="fas fa-users" style="color: #3b5d50; font-size: 1.5em; margin-right: 8px;"></i>
-            <h3 class="mb-0">Maryam AlMashaqbeh</h3>
-          </div>
-          <p>Computer science</p>
-          <p>2234549</p>
-        </div>
-      </div>
-
     </div>
   </div>
-</div>
+</section>
 
 
+<!-- ═══════════════════════════════════════════
+     CTA BANNER
+     ═══════════════════════════════════════════ -->
+<section class="cta-banner">
+  <div class="container cta-banner__inner">
+    <div class="cta-banner__text">
+      <h2 class="cta-banner__title">Ready to offer your skills?</h2>
+      <p class="cta-banner__sub">Join 800+ providers already earning on Sharumi — takes less than 2 minutes.</p>
+    </div>
+    <a routerLink="/provider-dashboard" class="btn-cta">Start offering</a>
+  </div>
+</section>
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<div class="blog-section">
+<!-- ═══════════════════════════════════════════
+     COMING SOON
+     ═══════════════════════════════════════════ -->
+<section class="section blog-section">
   <div class="container">
-    <div class="row mb-5">
-      <div class="col-md-6">
-        <h2 class="section-title">Coming Soon</h2>
-      </div>
+    <div class="section__header">
+      <div class="section__tag">Coming Soon</div>
+      <h2 class="section__title">What's next on Sharumi</h2>
     </div>
-    <div class="row">
-      <div class="col-12 col-sm-6 col-md-4 mb-4 mb-md-0">
-        <div class="post-entry">
-          <a href="#" class="post-thumbnail">
-            <img src="assets/images/b1.png" alt="Image" class="img-fluid">
-          </a>
-          <div class="post-content-entry">
-            <h3>Connect, share, and explore products and services.</h3>
-          </div>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-card__img-wrap">
+          <img src="assets/images/b1.png" alt="Connect" class="blog-card__img" />
+        </div>
+        <div class="blog-card__body">
+          <h3 class="blog-card__title">Connect, share, and explore products and services.</h3>
         </div>
       </div>
-      <div class="col-12 col-sm-6 col-md-4 mb-4 mb-md-0">
-        <div class="post-entry">
-          <a href="#" class="post-thumbnail">
-            <img src="assets/images/b2.png" alt="Image" class="img-fluid">
-          </a>
-          <div class="post-content-entry">
-            <h3>Fast and reliable delivery through trusted partners.</h3>
-          </div>
+      <div class="blog-card">
+        <div class="blog-card__img-wrap">
+          <img src="assets/images/b2.png" alt="Delivery" class="blog-card__img" />
+        </div>
+        <div class="blog-card__body">
+          <h3 class="blog-card__title">Fast and reliable delivery through trusted partners.</h3>
         </div>
       </div>
-      <div class="col-12 col-sm-6 col-md-4 mb-4 mb-md-0">
-        <div class="post-entry">
-          <a href="#" class="post-thumbnail">
-            <img src="assets/images/b3.png" alt="Image" class="img-fluid">
-          </a>
-          <div class="post-content-entry">
-            <h3>Offer your skills and services to the community.</h3>
-          </div>
+      <div class="blog-card">
+        <div class="blog-card__img-wrap">
+          <img src="assets/images/b3.png" alt="Skills" class="blog-card__img" />
+        </div>
+        <div class="blog-card__body">
+          <h3 class="blog-card__title">Offer your skills and services to the community.</h3>
         </div>
       </div>
     </div>
   </div>
-</div>
-<!-- End Blog Section -->
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     TEAM
+     ═══════════════════════════════════════════ -->
+<section class="section team-section" id="team">
+  <div class="container">
+    <div class="section__header">
+      <div class="section__tag">Our Team</div>
+      <h2 class="section__title">Built with ❤️ by</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-card__avatar">SA</div>
+        <h4 class="team-card__name">Sereen Altaweel</h4>
+        <p class="team-card__role">Computer Science</p>
+        <span class="team-card__id">2231293</span>
+      </div>
+      <div class="team-card">
+        <div class="team-card__avatar">TA</div>
+        <h4 class="team-card__name">Tala Almomani</h4>
+        <p class="team-card__role">Computer Science</p>
+        <span class="team-card__id">2135864</span>
+      </div>
+      <div class="team-card">
+        <div class="team-card__avatar">LA</div>
+        <h4 class="team-card__name">Lina Alsoou'b</h4>
+        <p class="team-card__role">Computer Science</p>
+        <span class="team-card__id">2240732</span>
+      </div>
+      <div class="team-card">
+        <div class="team-card__avatar">MA</div>
+        <h4 class="team-card__name">Maryam AlMashaqbeh</h4>
+        <p class="team-card__role">Computer Science</p>
+        <span class="team-card__id">2234549</span>
+      </div>
+    </div>
+  </div>
+</section>

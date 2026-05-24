@@ -36,19 +36,26 @@ public class RatingsController : ControllerBase
     [HttpGet("product/{productId}")]
     public async Task<IActionResult> GetStats(int productId)
     {
-        var userId =  int.Parse( User.FindFirstValue(ClaimTypes.NameIdentifier));
-        var ratings = await _ratingRepository.Query()
-            .Where(r => r.ProductId == productId)
-            .ToListAsync();
+        if (User.Identity.IsAuthenticated)
+        {
+            var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
 
-        var stats = new RatingStatsDto(
-            AverageStars: ratings.Count == 0 ? 0 : Math.Round(ratings.Average(r => r.Stars), 1),
-            TotalRatings: ratings.Count,
-            UserStars: userId ==null?0
-                : ratings.FirstOrDefault(r => r.UserId == userId)?.Stars ?? 0
-        );
+            var ratings = await _ratingRepository.Query()
+                .Where(r => r.ProductId == productId)
+                .ToListAsync();
 
-        return Ok(stats);
+            var stats = new RatingStatsDto(
+                AverageStars: ratings.Count == 0 ? 0 : Math.Round(ratings.Average(r => r.Stars), 1),
+                TotalRatings: ratings.Count,
+                UserStars: userId == null ? 0
+                    : ratings.FirstOrDefault(r => r.UserId == userId)?.Stars ?? 0
+            );
+
+            return Ok(stats);
+        }
+        else return Ok(new RatingStatsDto(AverageStars:(double)0.0,
+                TotalRatings:0, UserStars:0));
+
     }
 
     // ─────────────────────────────────────────

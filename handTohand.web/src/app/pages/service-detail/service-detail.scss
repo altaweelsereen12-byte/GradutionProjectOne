@@ -1,0 +1,330 @@
+// service-detail.component.scss
+// يرث كل tokens من productDetails
+
+// ── Design Tokens — نفس productDetails ──────────
+$sage: #aab79e;
+$sage-dark: #8fa082;
+$sage-light: #d4e0cb;
+$sage-pale: #f2f6f0;
+$ink: #1c1e1a;
+$ink-mid: #3d4039;
+$muted: #6e7269;
+$muted-light: #9ea89a;
+$border: #e4ebe0;
+$white: #ffffff;
+$surface: #fafbf9;
+$amber: #e6a817;
+$amber-pale: #fef7e7;
+$red-soft: #dc2626;
+$red-pale: #fef2f2;
+$green-soft: #16a34a;
+$green-pale: #f0fdf4;
+
+// ── Loader ─────────────────────────────────────
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.75);
+  display: grid;
+  place-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(4px);
+}
+
+// ── Product Container — مشترك مع productDetails ─
+// (مورّث من الـ global styles أو أعد تعريفه هنا)
+.product-container {
+  max-width: 1080px;
+  margin: 50px auto 0;
+  padding: 36px 40px;
+  background: $white;
+  border-radius: 24px;
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 52px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 32px rgba(0,0,0,.07);
+
+  @media (max-width: 1000px) {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 24px;
+    margin: 24px 16px 0;
+  }
+}
+
+// ── Image Section ──────────────────────────────
+.image-section {
+  position: relative;
+}
+
+// wrapper للصورة أو الـ placeholder
+.service-img-wrap {
+  border-radius: 18px;
+  overflow: hidden;
+  background: $surface;
+  height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @media (max-width: 600px) {
+    height: 250px;
+  }
+}
+
+// نفس product-img
+.product-img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 18px;
+
+  @media (max-width: 600px) {
+    height: 250px;
+  }
+}
+
+// placeholder لو مفيش صورة
+.service-img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $sage-pale;
+
+  .placeholder-icon {
+    font-size: 72px;
+    opacity: .5;
+  }
+}
+
+// Badge التصنيف — نفس image-rating-badge
+.image-rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+  background: $amber-pale;
+  border: 1px solid rgba($amber, .25);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 13px;
+
+  .badge-star {
+    color: $amber;
+    font-size: 15px;
+  }
+
+  .badge-avg {
+    font-weight: 700;
+    color: $ink-mid;
+  }
+
+  .badge-sep {
+    color: $muted-light;
+  }
+
+  .badge-count {
+    color: $muted;
+  }
+}
+
+// ── Info Section ───────────────────────────────
+.info-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 4px;
+
+  .product-breadcrumb {
+    font-size: 12px;
+    color: $muted-light;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: $ink;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  .description {
+    font-size: 14px;
+    color: $muted;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .price {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin-bottom: 28px;
+
+    .price-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: $sage-dark;
+    }
+
+    .price-currency {
+      font-size: 14px;
+      color: $muted;
+    }
+  }
+}
+
+// ── Provider Tag — داخل .options ───────────────
+.options {
+  margin-bottom: 20px;
+
+  h4 {
+    font-size: 12px;
+    font-weight: 600;
+    color: $muted;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-bottom: 10px;
+  }
+}
+
+.provider-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid $border;
+  background: $surface;
+}
+
+.provider-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: $sage;
+  color: $white;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+.provider-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: $ink-mid;
+}
+
+// ── Notes — يشبه .quantity ─────────────────────
+.quantity {
+  margin: 18px 0;
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: $muted;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-bottom: 8px;
+  }
+}
+
+.notes-control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid $border;
+    font-size: 14px;
+    font-family: inherit;
+    color: $ink;
+    resize: none;
+    outline: none;
+    line-height: 1.6;
+    background: $white;
+    transition: border-color .2s;
+
+    &:focus {
+      border-color: $sage;
+    }
+
+    &::placeholder {
+      color: $muted-light;
+    }
+  }
+
+  .char-count {
+    font-size: 12px;
+    color: $muted-light;
+    text-align: right;
+  }
+}
+
+// ── Error — نفس productDetails ─────────────────
+.error {
+  color: $red-soft;
+  font-size: 13px;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  background: $red-pale;
+  border-radius: 8px;
+}
+
+// ── Success ────────────────────────────────────
+.success-msg {
+  color: $green-soft;
+  font-size: 13px;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  background: $green-pale;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+// ── Add to Cart — نفس productDetails تماماً ────
+.add-to-cart {
+  margin-top: 10px;
+  padding: 15px 28px;
+  border-radius: 14px;
+  border: none;
+  background: $sage;
+  color: $white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all .25s ease;
+  align-self: flex-start;
+
+  .cart-icon {
+    font-size: 17px;
+  }
+
+  &:hover {
+    background: $sage-dark;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba($sage, .45);
+  }
+
+  &:disabled {
+    background: #d4d4d4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+}

@@ -12,11 +12,14 @@ namespace GraduationProjectDomain.Entity
 
         public int CartId { get; set; }
 
-        public int ProductVariantId { get; set; }
+        public int ?ProductVariantId { get; set; }
 
         public int Quantity { get; set; }
 
         public decimal UnitPrice { get; set; }
+        public string? Notes { get; set; }
+        public int? ServiceOfferingId { get; set; }   // null لو كان منتج
+        public ServiceOffering? ServiceOffering { get; set; }
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 

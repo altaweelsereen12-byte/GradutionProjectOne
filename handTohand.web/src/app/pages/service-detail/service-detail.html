@@ -1,0 +1,118 @@
+<!-- service-detail.component.html -->
+<div *ngIf="isLoadingSearch" class="loader-overlay">
+  <nz-spin nzSize="large"></nz-spin>
+</div>
+
+<!-- Hero — نفس productDetails -->
+<div class="hero">
+  <div class="container">
+    <div class="row justify-content-between">
+      <div class="col-lg-5">
+        <div class="intro-excerpt">
+          <h1><img src="assets/images/pd.png" class="img-fluid" /></h1>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="hero-img-wrap">
+          <img src="assets/images/pd2.png" class="img-fluid" width="400" height="450" />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="untree_co-section product-section before-footer-section">
+  <div class="product-container" *ngIf="service">
+
+    <!-- ══ صورة الخدمة ══ -->
+    <div class="image-section">
+
+      <div class="service-img-wrap">
+        <img *ngIf="service.imageUrl"
+             [src]="service.imageUrl"
+             class="product-img"
+             [alt]="service.title" />
+
+        <!-- placeholder لو مفيش صورة -->
+        <div *ngIf="!service.imageUrl" class="service-img-placeholder">
+          <span class="placeholder-icon">🔧</span>
+        </div>
+      </div>
+
+      <!-- Badge التصنيف — نفس image-rating-badge -->
+      <div class="image-rating-badge d-flex justify-content-center">
+        <span class="badge-star">⚙</span>
+        <span class="badge-avg">{{ service.category }}</span>
+        <span class="badge-sep">·</span>
+        <span class="badge-count">
+          {{ service.isAvailable ? 'Available' : 'Unavailable' }}
+        </span>
+      </div>
+
+    </div>
+
+    <!-- ══ معلومات الخدمة ══ -->
+    <div class="info-section">
+
+      <!-- Breadcrumb -->
+      <div class="product-breadcrumb">
+        Services / {{ service.category }}
+      </div>
+
+      <!-- العنوان -->
+      <h1>{{ service.title }}</h1>
+
+      <!-- الوصف -->
+      <p class="description">{{ service.description }}</p>
+
+      <!-- السعر — نفس product -->
+      <div class="price">
+        <span class="price-value">{{ service.price }}</span>
+        <span class="price-currency">JD</span>
+      </div>
+
+      <!-- مقدّم الخدمة — يشبه options -->
+      <div class="options">
+        <h4>Service Provider</h4>
+        <div class="provider-tag">
+          <span class="provider-avatar">
+            {{ service.providerName.charAt(0).toUpperCase() }}
+          </span>
+          <span class="provider-name">{{ service.providerName }}</span>
+        </div>
+      </div>
+
+      <!-- ملاحظات — يشبه quantity -->
+      <div class="quantity">
+        <label>Notes (optional)</label>
+        <div class="notes-control">
+          <textarea [(ngModel)]="notes"
+                    rows="3"
+                    maxlength="500"
+                    placeholder="Any details you want to share with the provider...">
+          </textarea>
+          <span class="char-count">{{ notes.length }}/500</span>
+        </div>
+      </div>
+
+      <!-- رسائل الخطأ — نفس .error -->
+      <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+      <!-- رسالة نجاح — نفس الشكل -->
+      <div class="success-msg" *ngIf="successMessage">
+        ✓ {{ successMessage }}
+      </div>
+
+      <!-- زر الإضافة للسلة — نفس add-to-cart تماماً -->
+      <button class="add-to-cart"
+              [disabled]="adding || !service.isAvailable"
+              (click)="addToCart()">
+        <span *ngIf="adding"
+              class="spinner-border spinner-border-sm"></span>
+        <span class="cart-icon">🛒</span>
+        Add to cart
+      </button>
+
+    </div>
+  </div><!-- /product-container -->
+</div>

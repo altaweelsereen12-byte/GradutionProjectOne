@@ -1,15 +1,14 @@
 <div *ngIf="isLoadingSearch" class="loader-overlay">
   <nz-spin nzSize="large"></nz-spin>
 </div>
+
+<!-- Hero -->
 <div class="hero">
   <div class="container">
     <div class="row justify-content-between">
       <div class="col-lg-5">
         <div class="intro-excerpt">
-          <h1>
-            <img src="assets/images/cc1.png" class="img-fluid" />
-          </h1>
-         
+          <h1><img src="assets/images/cc1.png" class="img-fluid" /></h1>
         </div>
       </div>
       <div class="col-lg-7">
@@ -21,9 +20,10 @@
   </div>
 </div>
 
-
 <div class="untree_co-section before-footer-section">
-  <div class="containerProduct" *ngIf="cartItems && cartItems.length>0">
+
+  <!-- ══ السلة فيها عناصر ══ -->
+  <div class="containerProduct" *ngIf="cartItems && cartItems.length > 0">
     <div class="row mb-5">
       <form class="col-md-12">
         <div class="site-blocks-table">
@@ -31,7 +31,7 @@
             <thead>
               <tr>
                 <th class="product-thumbnail">Image</th>
-                <th class="product-name">Product</th>
+                <th class="product-name">Item</th>
                 <th class="product-price">Price</th>
                 <th class="product-quantity">Quantity</th>
                 <th class="product-total">Total</th>
@@ -40,59 +40,133 @@
             </thead>
             <tbody>
               <tr *ngFor="let item of cartItems">
-                <td class="product-thumbnail">
-                  <div class="carousel slide"
-                       [id]="'carousel' + item.productVariant.product.id"
-                       data-bs-ride="carousel">
 
-                    <div class="carousel-inner">
-                      <div class="carousel-item"
-                           *ngFor="let img of item.productVariant.product.productImages; let first = first"
-                           [class.active]="first">
-                        <img [src]="getImageUrl(img.imageUrl)"
-                             class="d-block w-100 product-img" />
+                <!-- ══ صورة ══ -->
+                <td class="product-thumbnail">
+
+                  <!-- منتج — carousel -->
+                  <ng-container *ngIf="!isService(item)">
+                    <div class="carousel slide"
+                         [id]="'carousel' + item.productVariant.product.id"
+                         data-bs-ride="carousel">
+                      <div class="carousel-inner">
+                        <div class="carousel-item"
+                             *ngFor="let img of item.productVariant.product.productImages;
+                                     let first = first"
+                             [class.active]="first">
+                          <img [src]="getImageUrl(img.imageUrl)"
+                               class="d-block w-100 product-img" />
+                        </div>
+                      </div>
+                      <button class="carousel-control-prev" type="button"
+                              [attr.data-bs-target]="'#carousel' + item.productVariant.product.id"
+                              data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                      </button>
+                      <button class="carousel-control-next" type="button"
+                              [attr.data-bs-target]="'#carousel' + item.productVariant.product.id"
+                              data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                      </button>
+                    </div>
+                  </ng-container>
+
+                  <!-- خدمة — صورة عادية أو placeholder -->
+                  <ng-container *ngIf="isService(item)">
+                    <div class="service-thumb">
+                      <img *ngIf="item.serviceItem?.imageUrl"
+                           [src]="item.serviceItem.imageUrl"
+                           class="d-block w-100 product-img"
+                           [alt]="item.serviceItem?.title" />
+                      <div *ngIf="!item.serviceItem?.imageUrl"
+                           class="service-thumb-placeholder">
+                        🔧
                       </div>
                     </div>
+                  </ng-container>
 
-                    <button class="carousel-control-prev"
-                            type="button"
-                            [attr.data-bs-target]="'#carousel' +  item.productVariant.product.id"
-                            data-bs-slide="prev">
-                      <span class="carousel-control-prev-icon"></span>
-                    </button>
-
-                    <button class="carousel-control-next"
-                            type="button"
-                            [attr.data-bs-target]="'#carousel' + item.productVariant.product.id"
-                            data-bs-slide="next">
-                      <span class="carousel-control-next-icon"></span>
-                    </button>
-                  </div>
-
-                  <!--<img [src]="item.productVariant.product.productImages[0]?.imageUrl" >-->
                 </td>
+
+                <!-- ══ اسم العنصر ══ -->
                 <td class="product-name">
-                  <h2 class="h5 text-black">{{ item.productVariant.product.name }}</h2>
-                  <div class="mt-1">
-                    <span *ngFor="let vo of item.productVariant.variantOptions" class="badge bg-secondary me-1">
-                      {{ vo.optionValue.option?.name }}: {{ vo.optionValue.value }}
+
+                  <!-- منتج -->
+                  <ng-container *ngIf="!isService(item)">
+                    <h2 class="h5 text-black">
+                      {{ item.productVariant.product.name }}
+                    </h2>
+                    <div class="mt-1">
+                      <span *ngFor="let vo of item.productVariant.variantOptions"
+                            class="badge bg-secondary me-1">
+                        {{ vo.optionValue.option?.name }}: {{ vo.optionValue.value }}
+                      </span>
+                    </div>
+                  </ng-container>
+
+                  <!-- خدمة -->
+                  <ng-container *ngIf="isService(item)">
+                    <h2 class="h5 text-black">{{ item.serviceItem?.title }}</h2>
+                    <span class="badge bg-secondary me-1">
+                      {{ item.serviceItem?.category }}
                     </span>
-                  </div>
+                    <p class="text-muted small mt-1 mb-0">
+                      by {{ item.serviceItem?.providerName }}
+                    </p>
+                    <p *ngIf="item.notes" class="text-muted small mb-0">
+                      📝 {{ item.notes }}
+                    </p>
+                  </ng-container>
+
                 </td>
-                <td>{{ item.unitPrice  }}</td>
+
+                <!-- ══ السعر ══ -->
+                <td>{{ item.unitPrice }}</td>
+
+                <!-- ══ الكمية ══ -->
                 <td>
-                  <div class="input-group mb-3 d-flex align-items-center quantity-container" style="max-width: 120px;">
-                    <div class="input-group-prepend">
-                      <button type="button" class="btn btn-outline-black decrease" (click)="decreaseQuantity(item)">−</button>
+                  <!-- منتج — يمكن تعديل الكمية -->
+                  <ng-container *ngIf="!isService(item)">
+                    <div class="input-group mb-3 d-flex align-items-center quantity-container"
+                         style="max-width: 120px;">
+                      <div class="input-group-prepend">
+                        <button type="button"
+                                class="btn btn-outline-black decrease"
+                                (click)="decreaseQuantity(item)">
+                          −
+                        </button>
+                      </div>
+                      <input type="text"
+                             class="form-control text-center quantity-amount"
+                             [value]="item.quantity"
+                             readonly />
+                      <div class="input-group-append">
+                        <button type="button"
+                                class="btn btn-outline-black increase"
+                                [disabled]="item?.productVariant?.quantity == item.quantity"
+                                (click)="increaseQuantity(item)">
+                          +
+                        </button>
+                      </div>
                     </div>
-                    <input type="text" class="form-control text-center quantity-amount" [value]="item.quantity" readonly>
-                    <div class="input-group-append">
-                      <button type="button" class="btn btn-outline-black increase" [disabled]="item?.productVariant?.quantity==item.quantity" (click)="increaseQuantity(item)">+</button>
-                    </div>
-                  </div>
+                  </ng-container>
+
+                  <!-- خدمة — الكمية دايماً 1 -->
+                  <ng-container *ngIf="isService(item)">
+                    <span class="badge bg-light text-dark border px-3 py-2">1</span>
+                  </ng-container>
                 </td>
-                <td>{{ (item.unitPrice * item.quantity)  }}</td>
-                <td><button class="btn btn-danger text-danger" (click)="removeItem(item)">X</button></td>
+
+                <!-- ══ الإجمالي ══ -->
+                <td>{{ item.unitPrice * item.quantity }}</td>
+
+                <!-- ══ حذف ══ -->
+                <td>
+                  <button class="btn btn-danger text-danger"
+                          (click)="removeItem(item)">
+                    X
+                  </button>
+                </td>
+
               </tr>
             </tbody>
           </table>
@@ -100,18 +174,25 @@
       </form>
     </div>
 
-    <!-- Bottom Buttons and Coupon -->
+    <!-- أزرار أسفل السلة -->
     <div class="row">
       <div class="col-md-6">
         <div class="row mb-5">
           <div class="col-md-6 mb-3 mb-md-0">
-            <button class="btn btn-primary btn-sm btn-block" type="button" (click)="updateAllCartItems()">Update Cart</button>
+            <button class="btn btn-primary btn-sm btn-block"
+                    type="button"
+                    (click)="updateAllCartItems()">
+              Update Cart
+            </button>
           </div>
           <div class="col-md-6">
-            <button class="btn btn-warning btn-sm btn-block" type="button" routerLink="/shop">Continue Shopping</button>
+            <button class="btn btn-warning btn-sm btn-block"
+                    type="button"
+                    routerLink="/shop">
+              Continue Shopping
+            </button>
           </div>
         </div>
-
       </div>
 
       <!-- Cart Totals -->
@@ -124,17 +205,27 @@
               </div>
             </div>
             <div class="row mb-3">
-              <div class="col-md-6"><span class="text-black">Subtotal</span></div>
-              <div class="col-md-6 text-right"><strong class="text-black">{{ subtotal  }}</strong></div>
+              <div class="col-md-6">
+                <span class="text-black">Subtotal</span>
+              </div>
+              <div class="col-md-6 text-right">
+                <strong class="text-black">{{ subtotal }}</strong>
+              </div>
             </div>
             <div class="row mb-5">
-              <div class="col-md-6"><span class="text-black">Total</span></div>
-              <div class="col-md-6 text-right"><strong class="text-black">{{ subtotal }}</strong></div>
+              <div class="col-md-6">
+                <span class="text-black">Total</span>
+              </div>
+              <div class="col-md-6 text-right">
+                <strong class="text-black">{{ subtotal }}</strong>
+              </div>
             </div>
             <div class="row">
-              
               <div class="col-md-12">
-                <button class="btn btn-primary btn-lg py-3 btn-block" routerLink="/checkout">Proceed To Checkout</button>
+                <button class="btn btn-primary btn-lg py-3 btn-block"
+                        routerLink="/checkout">
+                  Proceed To Checkout
+                </button>
               </div>
             </div>
           </div>
@@ -143,20 +234,21 @@
     </div>
   </div>
 
-
+  <!-- ══ السلة فارغة ══ -->
   <div class="containerProduct" *ngIf="!cartItems || cartItems.length === 0">
-    <div class="empty-cart d-flex flex-column align-items-center justify-content-center text-center">
-      <img src="assets/images/emc1.png" class="empty-cart-img mb-3" alt="Empty Cart" />
-
+    <div class="empty-cart d-flex flex-column align-items-center
+                justify-content-center text-center">
+      <img src="assets/images/emc1.png"
+           class="empty-cart-img mb-3"
+           alt="Empty Cart" />
       <h4 class="empty-cart-title mb-2">Your Cart is Empty</h4>
       <p class="empty-cart-text text-muted mb-3">
         Looks like you haven't added anything to your cart yet.
       </p>
-
       <button class="btn btn-primary btn-lg" routerLink="/shop">
         + Add Items
       </button>
     </div>
   </div>
-  </div>
 
+</div>

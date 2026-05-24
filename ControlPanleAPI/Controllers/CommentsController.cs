@@ -51,36 +51,42 @@ public class CommentsController : ControllerBase
     [HttpGet("product/{productId}")]
     public async Task<IActionResult> GetByProduct(int productId)
     {
-        var userId =int.Parse( User.FindFirstValue(ClaimTypes.NameIdentifier));
+    
+        if (User.Identity.IsAuthenticated)
+        {
+            var userId = int.Parse(User?.FindFirstValue(ClaimTypes.NameIdentifier) ?? null);
 
-        var comments = await _commentRepository.Query()
-            .Where(c => c.ProductId == productId && !c.IsDeleted)
-            .OrderByDescending(c => c.CreatedAt)
-            .Select(c => new CommentDto(
-                c.Id,
-                c.ProductId,
-                c.UserId,
-                c.User.Username,
-                c.Content,
-                c.CreatedAt,
-                c.Reactions.Count(r => r.IsLike),
-                c.Reactions.Count(r => !r.IsLike),
-                userId == null ? null
-                    : c.Reactions
-                        .Where(r => r.UserId == userId)
-                        .Select(r => (bool?)r.IsLike)
-                        .FirstOrDefault(),
-                c.Replies
-                    .Where(r => !r.IsDeleted)
-                    .OrderBy(r => r.CreatedAt)
-                    .Select(r => new ReplyDto(
-                        r.Id, r.CommentId, r.UserId,
-                        r.User.Username.ToString(), r.Content, r.CreatedAt))
-                    .ToList()
-            ))
-            .ToListAsync();
+            var comments = await _commentRepository.Query()
+                .Where(c => c.ProductId == productId && !c.IsDeleted)
+                .OrderByDescending(c => c.CreatedAt)
+                .Select(c => new CommentDto(
+                    c.Id,
+                    c.ProductId,
+                    c.UserId,
+                    c.User.Username,
+                    c.Content,
+                    c.CreatedAt,
+                    c.Reactions.Count(r => r.IsLike),
+                    c.Reactions.Count(r => !r.IsLike),
+                    userId == null ? null
+                        : c.Reactions
+                            .Where(r => r.UserId == userId)
+                            .Select(r => (bool?)r.IsLike)
+                            .FirstOrDefault(),
+                    c.Replies
+                        .Where(r => !r.IsDeleted)
+                        .OrderBy(r => r.CreatedAt)
+                        .Select(r => new ReplyDto(
+                            r.Id, r.CommentId, r.UserId,
+                            r.User.Username.ToString(), r.Content, r.CreatedAt))
+                        .ToList()
+                ))
+                .ToListAsync();
+            return Ok(comments);
 
-        return Ok(comments);
+        }
+        else
+            return Ok(new List<CommentDto>());
     }
 
     // ─────────────────────────────────────────

@@ -77,17 +77,18 @@ namespace GraduationProjectDomain.Dtos
     // DTO فرعي للـ Order Items
     public class OrderItemDto
     {
+        public int Id { get; set; }
         public string ProductName { get; set; } = null!;
-        public int Quantity { get; set; }
         public decimal UnitPrice { get; set; }
+        public int Quantity { get; set; }
         public decimal SubTotal { get; set; }
         public string? CancelReason { get; set; }
-        public DateTime? CancelledAt { get; set; }
-        public string? CancelledBy { get; set; }
-
-        public ProductVariantDto? ProductVariant { get; set; }
+        public bool IsService { get; set; } = false; // ✅ جديد
+        public string? Notes { get; set; }          // ✅ جديد
+        public ProductVariantUserDto? ProductVariant { get; set; }
+        public CartServiceItemDto? ServiceItem { get; set; }          // ✅ جديد
     }
-    public class ProductVariantDto
+    public class ProductVariantUserDto
     {
         public int Id { get; set; }
         public ProductDto? Product { get; set; }

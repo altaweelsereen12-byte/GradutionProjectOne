@@ -10,11 +10,12 @@ import { NzSpinModule } from 'ng-zorro-antd/spin';
 import { OrderModel, OrderItemModel, PagedOrdersModel } from '../../model/order-model';
 import Swal from 'sweetalert2';
 import { FavoritesService } from '../../services/favorite.service';
+import { ServiceOffering, CreateServiceDto, ServicesService } from '../../services/Services';
 
 @Component({
   selector: 'app-user-profile',
   imports: [RouterModule, FormsModule, NzSpinModule, HttpClientModule, CommonModule, NgxSliderModule],
-  providers: [FavoritesService],
+  providers: [FavoritesService, ServicesService],
   templateUrl: './user-profile.html',
   styleUrl: './user-profile.scss',
   standalone: true
@@ -23,10 +24,11 @@ export class UserProfile {
   private http = inject(HttpClient);
   toastr = inject(ToastrService);
   route = inject(ActivatedRoute);
+  servicesService = inject(ServicesService);
   loggedInService = inject(LogedinService);
   favService = inject(FavoritesService);
   isLoadingSearch: boolean = false;
-  activeTab: 'profile' | 'orders' | 'favorites' = 'profile';
+  activeTab: 'profile' | 'orders' | 'favorites' |'services' = 'profile';
   showModal = false;
   isFavLoading = false;
   Math = Math; // ⚠️ أضف هذا السطر
@@ -44,12 +46,62 @@ export class UserProfile {
   selectedOrderForInvoice: any = null;
   selectedOrderForOrder: any ;
 
+  myServices: ServiceOffering[] = [];
+  isServicesLoading = false;
 
+  // فورم إضافة خدمة
+  showAddServiceModal = false;
+  serviceForm: CreateServiceDto = new CreateServiceDto()
+  categories = ['صيانة', 'تنظيف', 'توصيل', 'تدريس', 'تصميم', 'أخرى'];
+  serviceLoading = false;
+  serviceSuccess = '';
+  serviceError = '';
 
   ngOnInit(): void {
     this.loadProfile();
     this.loadOrders();
     this.loadFavorites();
+  }
+
+  loadMyServices() {
+    this.isServicesLoading = true;
+    this.servicesService.getMyServices().subscribe({
+      next: (data) => { this.myServices = data; this.isServicesLoading = false; },
+      error: () => { this.isServicesLoading = false; }
+    });
+  }
+
+  openAddServiceModal() {
+    this.serviceForm = { title: '', description: '', category: '', price: 0, imageUrl: '' };
+    this.serviceSuccess = '';
+    this.serviceError = '';
+    this.showAddServiceModal = true;
+  }
+
+  closeAddServiceModal() {
+    this.showAddServiceModal = false;
+  }
+  submitService() {
+    this.serviceLoading = true;
+    this.servicesService.create(this.serviceForm).subscribe({
+      next: () => {
+        this.serviceSuccess = 'Service added successfully!';
+        this.serviceLoading = false;
+        this.showAddServiceModal = false;
+        this.loadMyServices();
+      },
+      error: (err) => {
+        this.serviceError = err.error?.message || 'Something went wrong';
+        this.serviceLoading = false;
+      }
+    });
+  }
+
+  deleteService(id: number) {
+    if (!confirm('Delete this service?')) return;
+    this.servicesService.delete(id).subscribe({
+      next: () => this.loadMyServices()
+    });
   }
   getStatusText(status: number): string {
     switch (status) {

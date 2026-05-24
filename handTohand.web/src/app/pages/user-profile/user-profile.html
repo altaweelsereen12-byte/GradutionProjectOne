@@ -55,6 +55,11 @@
           {{ (favService.favorites$ | async)?.length }}
         </span>
       </div>
+      <div class="sidebar-item"
+           [class.active]="activeTab === 'services'"
+           (click)="activeTab = 'services'; loadMyServices()">
+        🔧 My Services
+      </div>
     </aside>
 
 
@@ -182,8 +187,6 @@
 
 
       <!-- في الـ sidebar أضف بعد Orders -->
- 
-
       <!-- في الـ content section أضف بعد ORDERS -->
       <div *ngIf="activeTab === 'favorites'" class="card-elegant">
 
@@ -259,6 +262,162 @@
           </div>
         </div>
       </div>
+
+
+      <div *ngIf="activeTab === 'services'" class="card-elegant">
+
+        <div class="card-header-elegant">
+          <h5>My Services</h5>
+          <button class="btn btn-primary btn-sm" (click)="openAddServiceModal()">
+            + Add Service
+          </button>
+        </div>
+
+        <div class="card-body-elegant">
+
+          <!-- Loader -->
+          <div *ngIf="isServicesLoading" class="text-center py-5">
+            <nz-spin nzSize="large"></nz-spin>
+          </div>
+
+          <!-- Empty -->
+          <div *ngIf="!isServicesLoading && myServices.length === 0"
+               class="fav-empty">
+            <span style="font-size:48px">🔧</span>
+            <p>You haven't added any services yet</p>
+            <button class="btn btn-outline-dark btn-sm"
+                    (click)="openAddServiceModal()">
+              Add Your First Service
+            </button>
+          </div>
+
+          <!-- Grid — نفس شكل favorites -->
+          <div *ngIf="!isServicesLoading && myServices.length > 0"
+               class="row g-3">
+
+            <div class="col-6 col-md-4"
+                 *ngFor="let s of myServices">
+
+              <div class="fav-profile-card">
+
+                <!-- زر الحذف — نفس favorites -->
+                <button class="fav-profile-remove"
+                        (click)="deleteService(s.id)"
+                        title="Delete">
+                  <svg viewBox="0 0 24 24" width="12" height="12">
+                    <line x1="18" y1="6" x2="6" y2="18"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <line x1="6" y1="6" x2="18" y2="18"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </button>
+
+                <a [routerLink]="['/services', s.id]" class="fav-profile-link">
+
+                  <div class="fav-profile-img-wrap">
+                    <img *ngIf="s.imageUrl"
+                         [src]="s.imageUrl"
+                         [alt]="s.title"
+                         class="fav-profile-img" />
+                    <span *ngIf="!s.imageUrl"
+                          style="font-size:36px; display:flex;
+                           align-items:center; justify-content:center;
+                           height:100%">🔧</span>
+                  </div>
+
+                  <div class="fav-profile-info">
+                    <p class="fav-profile-name">{{ s.title }}</p>
+                    <small class="fav-profile-sub text-muted">{{ s.category }}</small>
+                    <strong class="fav-profile-price">{{ s.price }} JD</strong>
+                  </div>
+
+                </a>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════
+       MODAL إضافة خدمة — نفس نمط modal الـ profile
+  ══════════════════════════════════════════════════ -->
+      <div class="modal fade show d-block" *ngIf="showAddServiceModal">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content modal-elegant">
+
+            <div class="modal-header">
+              <h5>Add New Service</h5>
+              <button type="button" class="btn-close"
+                      (click)="closeAddServiceModal()"></button>
+            </div>
+
+            <div class="modal-body">
+
+              <div class="mb-3">
+                <label>Title *</label>
+                <input class="form-control" name="serviceForm.title"
+                       [(ngModel)]="serviceForm.title"
+                       placeholder="e.g. Electrical Repair" />
+              </div>
+
+              <div class="mb-3">
+                <label>Description *</label>
+                <textarea class="form-control"
+                          [(ngModel)]="serviceForm.description"
+                          rows="3" name="serviceForm.description"
+                          placeholder="Describe what you offer..."></textarea>
+              </div>
+
+              <div class="mb-3">
+                <label>Category *</label>
+                <select class="form-select" [(ngModel)]="serviceForm.category" name="serviceForm.category">
+                  <option value="">Select category</option>
+                  <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label>Price (JD) *</label>
+                <input class="form-control"
+                       type="number" name="serviceForm.price"
+                       [(ngModel)]="serviceForm.price"
+                       min="0" />
+              </div>
+
+              <div class="mb-3">
+                <label>Image URL (optional)</label>
+                <input class="form-control" name="serviceForm.imageUrl"
+                       [(ngModel)]="serviceForm.imageUrl"
+                       placeholder="https://..." />
+              </div>
+
+              <div class="alert alert-danger" *ngIf="serviceError">{{ serviceError }}</div>
+              <div class="alert alert-success" *ngIf="serviceSuccess">{{ serviceSuccess }}</div>
+
+            </div>
+
+            <div class="modal-footer">
+              <button class="btn btn-light"
+                      type="button"
+                      (click)="closeAddServiceModal()">
+                Cancel
+              </button>
+              <button class="btn btn-primary"
+                      [disabled]="serviceLoading || !serviceForm.title ||
+                            !serviceForm.description || !serviceForm.category"
+                      (click)="submitService()">
+                <span *ngIf="serviceLoading"
+                      class="spinner-border spinner-border-sm me-2"></span>
+                Save
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
     </section>
   </div>
 

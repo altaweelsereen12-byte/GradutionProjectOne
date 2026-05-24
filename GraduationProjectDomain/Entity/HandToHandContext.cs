@@ -33,6 +33,8 @@ namespace GraduationProjectDomain.Entity
         public virtual DbSet<CommentReaction> CommentReactions { get; set; }
         public virtual DbSet<ProductRating> ProductRatings { get; set; }
         public virtual DbSet<UserFavorite> UserFavorites { get; set; }
+        public virtual DbSet<ServiceOffering> ServiceOfferings { get; set; }
+        public virtual DbSet<ServiceRequest> ServiceRequests { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         { 
             modelBuilder.Entity<MainProduct>() .HasQueryFilter(p => !p.IsDeleted);
