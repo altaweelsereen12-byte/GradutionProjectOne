@@ -1,4 +1,139 @@
 
+$product: #aab79e;
+$product-dark: darken($product, 10%);
+$product-light: lighten($product, 18%);
+$product-bg: lighten($product, 30%);
+
+$text-dark: #2f2f2f;
+$text-muted: #6c6c6c;
+$bg-light: #f8f9f7;
+$white: #ffffff;
+$border-color: #e4e9e1;
+$danger: #a32d2d;
+$danger-bg: #fcebeb;
+$success: #3b5430;
+.hero {
+  background: linear-gradient(135deg, $product 0%, $product-dark 100%);
+  padding: 64px 0 72px;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .intro-excerpt {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    padding-top: 16px;
+
+    h1 img {
+      max-height: 110px;
+      filter: brightness(0) invert(1);
+      opacity: 0.92;
+      margin: 0;
+    }
+
+    p {
+      color: rgba($white, 0.72);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      margin-top: 14px;
+      line-height: 1.65;
+    }
+  }
+
+  .hero__img-wrap {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    img {
+      max-height: 300px;
+      filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.22));
+      animation: floatY 4s ease-in-out infinite;
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: 40px 0 48px;
+
+    .hero__img-wrap {
+      display: none;
+    }
+
+    .intro-excerpt h1 img {
+      max-height: 72px;
+    }
+  }
+}
+
+@keyframes floatY {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+// ══════════════════════════════════════════════
+//  Page wrapper
+// ══════════════════════════════════════════════
+.containerProduct {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 30px;
+  background: $bg-light;
+  border-radius: 20px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.06);
+}
+
+// ══════════════════════════════════════════════
+//  Cart header
+// ══════════════════════════════════════════════
+.cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: $text-dark;
+    margin: 0;
+
+    i {
+      font-size: 20px;
+      vertical-align: -2px;
+      margin-right: 8px;
+      color: $product-dark;
+    }
+  }
+
+  .badge-count {
+    background: $product-bg;
+    color: $success;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 99px;
+    border: 0.5px solid $border-color;
+  }
+}
+
 .loader-overlay {
   position: fixed; /* يغطي الشاشة كاملة */
   top: 0;
@@ -16,4 +151,47 @@
 nz-spin {
   display: inline-block;
   margin-right: 16px;
+}
+/* ── Leaflet tile fix (must be here too if angular.json not updated) ── */
+@import 'leaflet/dist/leaflet.css';
+
+/* ── Map container ──────────────────────────────────────── */
+#delivery-map {
+  height: 340px !important;
+  width: 100% !important;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+  z-index: 1;
+  display: block;
+  /* Force Leaflet tiles to compose correctly */
+  .leaflet-tile-container img,
+  .leaflet-tile {
+    max-width: none !important;
+    max-height: none !important;
+  }
+}
+
+/* ── Location badge ─────────────────────────────────────── */
+.location-badge {
+  background-color: #f0fff4;
+  border: 1px solid #b2dfdb;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  padding: 0.5rem 0.75rem;
+}
+
+/* ── Search bar ─────────────────────────────────────────── */
+.input-group .btn {
+  white-space: nowrap;
+}
+
+/* ── Loader overlay ─────────────────────────────────────── */
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.75);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }

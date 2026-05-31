@@ -200,7 +200,7 @@ img {
 }
 
 .btn-hero--primary {
-  background: #f59e0b;
+  background: #c9a84c;
   color: var(--green-800);
 }
 
@@ -242,14 +242,14 @@ img {
 
 /* Hero image (logged-in state) */
 .hero__img-wrap {
-  flex: 0 0 380px;
+  flex: 0 0 480px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .hero__img {
-  max-height: 340px;
+  max-height: 540px;
   object-fit: contain;
   filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3));
   animation: floatY 4s ease-in-out infinite;
@@ -713,7 +713,7 @@ img {
 }
 
 .fs-card__stars {
-  color: #f59e0b;
+  color: #c9a84c;
   font-size: 14px;
 }
 
@@ -865,7 +865,7 @@ img {
 
 .btn-ghost:hover {
   background: var(--green-700);
-  color: #f59e0b;
+  color: #c9a84c;
 }
 
 /* ══════════════════════════════════════════════

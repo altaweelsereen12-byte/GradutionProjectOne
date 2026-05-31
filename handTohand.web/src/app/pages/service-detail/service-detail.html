@@ -1,118 +1,245 @@
 <!-- service-detail.component.html -->
+
 <div *ngIf="isLoadingSearch" class="loader-overlay">
   <nz-spin nzSize="large"></nz-spin>
 </div>
 
-<!-- Hero — نفس productDetails -->
-<div class="hero">
-  <div class="container">
-    <div class="row justify-content-between">
-      <div class="col-lg-5">
-        <div class="intro-excerpt">
-          <h1><img src="assets/images/pd.png" class="img-fluid" /></h1>
-        </div>
-      </div>
-      <div class="col-lg-7">
-        <div class="hero-img-wrap">
-          <img src="assets/images/pd2.png" class="img-fluid" width="400" height="450" />
-        </div>
-      </div>
-    </div>
+<!-- ══ Hero ══ -->
+<div class="svc-hero" *ngIf="service">
+  <div class="hero-left">
+    <div class="hero-breadcrumb">Services / {{ service.category }}</div>
+    <h1 class="hero-title">{{ service.title }}</h1>
   </div>
+  <span class="hero-badge" [class.unavailable]="!service.isAvailable">
+    {{ service.isAvailable ? '✓ Available' : '✗ Unavailable' }}
+  </span>
 </div>
 
-<div class="untree_co-section product-section before-footer-section">
-  <div class="product-container" *ngIf="service">
+<!-- ══ Body grid ══ -->
+<div class="svc-body" *ngIf="service">
 
-    <!-- ══ صورة الخدمة ══ -->
-    <div class="image-section">
+  <!-- ── Left panel ── -->
+  <aside class="svc-left">
 
-      <div class="service-img-wrap">
-        <img *ngIf="service.imageUrl"
-             [src]="service.imageUrl"
-             class="product-img"
-             [alt]="service.title" />
-
-        <!-- placeholder لو مفيش صورة -->
-        <div *ngIf="!service.imageUrl" class="service-img-placeholder">
-          <span class="placeholder-icon">🔧</span>
-        </div>
+    <div class="svc-img-wrap">
+      <img *ngIf="service.imageUrl"
+           [src]="service.imageUrl"
+           [alt]="service.title"
+           class="svc-img" />
+      <div *ngIf="!service.imageUrl" class="svc-img-placeholder">
+        <span class="placeholder-icon">🔧</span>
+        <span class="placeholder-label">Service Image</span>
       </div>
-
-      <!-- Badge التصنيف — نفس image-rating-badge -->
-      <div class="image-rating-badge d-flex justify-content-center">
-        <span class="badge-star">⚙</span>
-        <span class="badge-avg">{{ service.category }}</span>
-        <span class="badge-sep">·</span>
-        <span class="badge-count">
-          {{ service.isAvailable ? 'Available' : 'Unavailable' }}
-        </span>
-      </div>
-
     </div>
 
-    <!-- ══ معلومات الخدمة ══ -->
-    <div class="info-section">
+    <div class="rating-pill" *ngIf="ratingStats.totalRatings > 0">
+      <span class="stars">★★★★★</span>
+      <span class="avg">{{ ratingStats.averageStars | number:'1.1-1' }}</span>
+      <span class="sep">·</span>
+      <span class="cnt">{{ ratingStats.totalRatings }} reviews</span>
+    </div>
 
-      <!-- Breadcrumb -->
-      <div class="product-breadcrumb">
-        Services / {{ service.category }}
+    <div class="svc-meta">
+
+      <div class="svc-price">
+        <span class="val">{{ service.price }}</span>
+        <span class="cur">JD</span>
       </div>
 
-      <!-- العنوان -->
-      <h1>{{ service.title }}</h1>
-
-      <!-- الوصف -->
-      <p class="description">{{ service.description }}</p>
-
-      <!-- السعر — نفس product -->
-      <div class="price">
-        <span class="price-value">{{ service.price }}</span>
-        <span class="price-currency">JD</span>
-      </div>
-
-      <!-- مقدّم الخدمة — يشبه options -->
-      <div class="options">
-        <h4>Service Provider</h4>
-        <div class="provider-tag">
-          <span class="provider-avatar">
-            {{ service.providerName.charAt(0).toUpperCase() }}
-          </span>
-          <span class="provider-name">{{ service.providerName }}</span>
+      <div class="provider-row">
+        <div class="prov-avatar">{{ service.providerName.charAt(0).toUpperCase() }}</div>
+        <div class="prov-info">
+          <span class="prov-label">Provider</span>
+          <span class="prov-name">{{ service.providerName }}</span>
         </div>
       </div>
 
-      <!-- ملاحظات — يشبه quantity -->
-      <div class="quantity">
-        <label>Notes (optional)</label>
-        <div class="notes-control">
-          <textarea [(ngModel)]="notes"
-                    rows="3"
-                    maxlength="500"
-                    placeholder="Any details you want to share with the provider...">
-          </textarea>
-          <span class="char-count">{{ notes.length }}/500</span>
-        </div>
+      <label class="field-label">Notes (optional)</label>
+      <div class="notes-wrap">
+        <textarea [(ngModel)]="notes"
+                  rows="3"
+                  maxlength="500"
+                  placeholder="Any details to share with the provider...">
+        </textarea>
+        <span class="char-count">{{ notes.length }}/500</span>
       </div>
 
-      <!-- رسائل الخطأ — نفس .error -->
-      <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
+      <div class="error-msg" *ngIf="errorMessage">{{ errorMessage }}</div>
+      <div class="success-msg" *ngIf="successMessage">✓ {{ successMessage }}</div>
 
-      <!-- رسالة نجاح — نفس الشكل -->
-      <div class="success-msg" *ngIf="successMessage">
-        ✓ {{ successMessage }}
-      </div>
-
-      <!-- زر الإضافة للسلة — نفس add-to-cart تماماً -->
-      <button class="add-to-cart"
+      <button class="btn-cart"
               [disabled]="adding || !service.isAvailable"
               (click)="addToCart()">
-        <span *ngIf="adding"
-              class="spinner-border spinner-border-sm"></span>
+        <span *ngIf="adding" class="spinner-border spinner-border-sm"></span>
         <span class="cart-icon">🛒</span>
         Add to cart
       </button>
 
     </div>
-  </div><!-- /product-container -->
+  </aside>
+
+  <!-- ── Right panel ── -->
+  <div class="svc-right">
+
+    <!-- Rating block -->
+    <div class="rating-section">
+      <div class="score-block">
+        <div class="score-big">{{ ratingStats.averageStars | number:'1.1-1' }}</div>
+        <div class="score-stars-row">
+          <app-start-rating [current]="ratingStats.averageStars"
+                            [readonly]="true"
+                            [showLabel]="false">
+          </app-start-rating>
+        </div>
+        <div class="score-sub">{{ ratingStats.totalRatings }} reviews</div>
+      </div>
+
+      <div class="rating-divider"></div>
+
+      <div class="rate-cta">
+        @if (isLoggedIn()) {
+        <p class="rate-cta-label">Rate this service</p>
+        <app-start-rating [current]="ratingStats.userStars"
+                          (rated)="onRated($event)">
+        </app-start-rating>
+        <span class="your-rating" *ngIf="ratingStats.userStars > 0">
+          Your rating: {{ ratingStats.userStars }}/5 ★
+        </span>
+        } @else {
+        <p class="guest-rate">Login to rate this service</p>
+        }
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="svc-desc-block">
+      <div class="desc-label">About this service</div>
+      <p class="desc-text">{{ service.description }}</p>
+    </div>
+
+    <!-- Comments header -->
+    <div class="comments-head">
+      <span class="comments-title">Comments</span>
+      <span class="count-badge">{{ comments.length }}</span>
+    </div>
+
+    <!-- New comment -->
+    @if (isLoggedIn()) {
+    <div class="new-comment">
+      <div class="c-avatar">{{ currentUser.charAt(0).toUpperCase() }}</div>
+      <div class="comment-compose">
+        <textarea [(ngModel)]="newComment"
+                  rows="2"
+                  maxlength="1000"
+                  placeholder="Share your experience with this service...">
+          </textarea>
+        <div class="compose-footer">
+          <span class="cc">{{ newComment.length }}/1000</span>
+          <button class="btn-post"
+                  (click)="submitComment()"
+                  [disabled]="!newComment.trim()">
+            <span class="post-icon">✦</span>
+            Post comment
+          </button>
+        </div>
+      </div>
+    </div>
+    } @else {
+    <div class="guest-box">
+      <span class="guest-icon">💬</span>
+      <p>Login to comment or rate this service</p>
+    </div>
+    }
+
+    <!-- Loading skeleton -->
+    @if (commentsLoading) {
+    <div class="loading-row">
+      <div class="skeleton-comment"></div>
+      <div class="skeleton-comment"></div>
+    </div>
+    }
+
+    <!-- Comments list -->
+    <div class="comments-list">
+
+      @for (comment of comments; track comment.id) {
+      <div class="comment-item">
+        <div class="c-avatar">{{ comment.userName.charAt(0).toUpperCase() }}</div>
+        <div class="c-body">
+
+          <div class="c-meta">
+            <span class="c-name">{{ comment.userName }}</span>
+            <span class="c-date">{{ comment.createdAt | date:'dd MMM yyyy' }}</span>
+            @if (isOwner(comment.userId)) {
+            <button class="btn-del" (click)="deleteComment(comment.id)">Delete</button>
+            }
+          </div>
+
+          <p class="c-text">{{ comment.content }}</p>
+
+          <div class="c-actions">
+            <button class="react-pill like"
+                    [class.on]="comment.userReaction === true"
+                    (click)="react(comment.id, true)">
+              👍 {{ comment.likesCount }}
+            </button>
+            <button class="react-pill dislike"
+                    [class.on]="comment.userReaction === false"
+                    (click)="react(comment.id, false)">
+              👎 {{ comment.dislikesCount }}
+            </button>
+            <button class="btn-replies" (click)="toggleReplies(comment)">
+              {{ comment.replies.length }}
+              {{ comment.replies.length === 1 ? 'Reply' : 'Replies' }}
+              {{ comment.showReplies ? '▲' : '▼' }}
+            </button>
+          </div>
+
+          @if (comment.showReplies) {
+          <div class="replies-block">
+
+            @for (reply of comment.replies; track reply.id) {
+            <div class="reply-row">
+              <div class="c-avatar sm">{{ reply.userName.charAt(0).toUpperCase() }}</div>
+              <div class="reply-body">
+                <div class="reply-meta">
+                  <span class="c-name">{{ reply.userName }}</span>
+                  <span class="c-date">{{ reply.createdAt | date:'dd MMM yyyy' }}</span>
+                </div>
+                <p class="reply-text">{{ reply.content }}</p>
+              </div>
+            </div>
+            }
+
+            @if (isLoggedIn()) {
+            <div class="reply-compose">
+              <div class="c-avatar sm">{{ currentUser.charAt(0).toUpperCase() }}</div>
+              <input type="text"
+                     [(ngModel)]="replyText[comment.id]"
+                     placeholder="Write your reply..."
+                     maxlength="500"
+                     (keyup.enter)="submitReply(comment.id)" />
+              <button class="btn-send" (click)="submitReply(comment.id)">Send</button>
+            </div>
+            }
+
+          </div>
+          }
+
+        </div>
+      </div>
+      }
+
+      @if (!commentsLoading && comments.length === 0) {
+      <div class="empty-state">
+        <span class="empty-icon">✦</span>
+        <p>No comments yet</p>
+        <span>Be the first to share your experience</span>
+      </div>
+      }
+
+    </div>
+
+  </div>
+
 </div>

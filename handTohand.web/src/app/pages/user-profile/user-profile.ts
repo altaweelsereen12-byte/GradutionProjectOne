@@ -52,7 +52,7 @@ export class UserProfile {
   // فورم إضافة خدمة
   showAddServiceModal = false;
   serviceForm: CreateServiceDto = new CreateServiceDto()
-  categories = ['صيانة', 'تنظيف', 'توصيل', 'تدريس', 'تصميم', 'أخرى'];
+  categories = ["Maintenance", "Cleaning", "Delivery", "Teaching", "Design", "Other"];
   serviceLoading = false;
   serviceSuccess = '';
   serviceError = '';
@@ -116,7 +116,7 @@ export class UserProfile {
   openItemsModal(orderId: number,order:any) {
     this.isLoadingSearch = true;
     this.selectedOrderForOrder = order;
-    this.http.get<OrderItemModel[]>(`https://localhost:44343/api/orders/${orderId}/items`)
+    this.http.get<OrderItemModel[]>(`https://localhost:44343/api/orders/orderItems/${orderId}`)
       .subscribe(items => {
         this.isLoadingSearch = false;
 
@@ -132,7 +132,7 @@ export class UserProfile {
     this.selectedOrderForInvoice = order;
     this.isLoadingSearch = true;
 
-    this.http.get<OrderItemModel[]>(`https://localhost:44343/api/orders/${order.id}/items`)
+    this.http.get<OrderItemModel[]>(`https://localhost:44343/api/orders/orderItems/${order.id}`)
       .subscribe(items => {
         this.isLoadingSearch = false;
 

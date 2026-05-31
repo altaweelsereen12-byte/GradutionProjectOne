@@ -1,307 +1,261 @@
+<!-- ══════════ Loader ══════════ -->
 <div *ngIf="isLoadingSearch" class="loader-overlay">
   <nz-spin nzSize="large"></nz-spin>
 </div>
+
+<!-- ══════════ Hero ══════════ -->
 <div class="hero">
   <div class="container">
-    <div class="row justify-content-between">
-      <div class="col-lg-5">
+    <div class="row align-items-center justify-content-between">
+      <div class="col-lg-5 col-md-6">
         <div class="intro-excerpt">
           <h1>
-            <img src="assets/images/shop.png" class="img-fluid" />
+            <img src="assets/images/shop.png" class="img-fluid" alt="Shop" />
           </h1>
-          
+          <p>Discover our curated collection of products — filtered just for you.</p>
         </div>
       </div>
-      <div class="col-lg-7">
-        <div class="hero-img-wrap">
-          <img src="assets/images/shop1.png" class="img-fluid" />
+      <div class="col-lg-6 col-md-6 d-none d-md-flex">
+        <div class="hero__img-wrap">
+          <img src="assets/images/shop1.png" class="hero__img" alt="Shop illustration" />
         </div>
       </div>
     </div>
   </div>
 </div>
+
+<!-- ══════════ Main Section ══════════ -->
 <div class="untree_co-section product-section before-footer-section">
   <div class="container">
 
-    <!-- Toggle Button (Mobile) -->
+    <!-- Mobile filter toggle -->
     <div class="filter-toggle text-end mb-3 d-lg-none">
-      <button class="btn btn-outline-dark btn-sm"
-              (click)="toggleFilter()">
+      <button class="btn btn-outline-dark btn-sm" (click)="toggleFilter()">
+        <i class="ti ti-adjustments-horizontal" aria-hidden="true"></i>
         Filters
       </button>
     </div>
 
     <div class="row g-4">
 
-      <!-- FILTER -->
+      <!-- ════════ FILTER SIDEBAR ════════ -->
       <div class="col-lg-3">
         <div class="filter-panel" [class.open]="isFilterOpen">
 
           <div class="filter-header">
-            <h4>Filters</h4>
+            <h4>
+              <i class="ti ti-filter" aria-hidden="true"></i>
+              Filters
+            </h4>
             <button class="close-btn d-lg-none"
-                    (click)="toggleFilter()">
-              ✕
+                    (click)="toggleFilter()"
+                    aria-label="Close filters">
+              <i class="ti ti-x"></i>
             </button>
           </div>
 
-          <!-- SEARCH -->
+          <!-- Search -->
           <div class="filter-group">
-            <label>Search</label>
-            <input type="text" class="form-control"
-                   [(ngModel)]="filters.query">
+            <label for="searchInput">Search</label>
+            <div class="input-icon-wrap">
+              <i class="ti ti-search input-icon" aria-hidden="true"></i>
+              <input id="searchInput"
+                     type="text"
+                     class="form-control has-icon"
+                     placeholder="Search products…"
+                     [(ngModel)]="filters.query" />
+            </div>
           </div>
 
-          <!-- PRICE -->
+          <!-- Price Range -->
           <div class="filter-group">
             <label>Price Range</label>
             <ngx-slider [(value)]="filters.minPrice"
                         [(highValue)]="filters.maxPrice"
                         [options]="priceOptions">
             </ngx-slider>
+            <div class="price-values">
+              <span>JOD {{ filters.minPrice }}</span>
+              <span>JOD {{ filters.maxPrice }}</span>
+            </div>
           </div>
+
+          <!-- Sub Products -->
           <div class="filter-group">
-            <label>Sub Products </label>
-            <select [(ngModel)]="filters.subProduct" class="form-select" name="subProduct">
-              <option value="-1">
-                select ..
-              </option>
-              <option *ngFor="let sp of subProducts" [value]="sp.id" [selected]="filters.subProduct==sp.id">
-                {{sp.mainProduct.name}} /  {{ sp.name }}
+            <label for="subProductSelect">Category</label>
+            <select id="subProductSelect"
+                    [(ngModel)]="filters.subProduct"
+                    class="form-select"
+                    name="subProduct">
+              <option value="-1">All categories</option>
+              <option *ngFor="let sp of subProducts"
+                      [value]="sp.id"
+                      [selected]="filters.subProduct == sp.id">
+                {{ sp.mainProduct.name }} / {{ sp.name }}
               </option>
             </select>
-
           </div>
 
-
-
+          <!-- Options accordion -->
           <div class="filter-group">
             <label>Options</label>
 
             <div class="option-item" *ngFor="let opt of allOptions">
-
-              <!-- OPTION HEADER -->
-              <div class="option-header"
-                   (click)="toggleOptionGroup(opt.id)">
+              <div class="option-header" (click)="toggleOptionGroup(opt.id)">
                 <strong>{{ opt.name }}</strong>
-
-                <span class="arrow"
-                      [class.open]="openedOptionId === opt.id">
-                  ▾
+                <span class="arrow" [class.open]="openedOptionId === opt.id">
+                  <i class="ti ti-chevron-down" aria-hidden="true"></i>
                 </span>
               </div>
-
-              <!-- OPTION VALUES -->
-              <div class="option-values"
-                   [class.open]="openedOptionId === opt.id">
-
-                <div class="option-value"
-                     *ngFor="let val of opt.values">
-
+              <div class="option-values" [class.open]="openedOptionId === opt.id">
+                <label class="option-value"
+                       *ngFor="let val of opt.values">
                   <input type="checkbox"
                          [checked]="isSelected(val.id)"
-                         (change)="toggleOption(val.id, $event)">
-
-                  {{ val.value }}
-
-                </div>
-
+                         (change)="toggleOption(val.id, $event)" />
+                  <span class="m-lg-1 mr-1">{{ val.value }}</span>
+                </label>
               </div>
-
             </div>
           </div>
 
-
-
-
-          <button class="apply-btn"
-                  (click)="applyFilter()">
+          <!-- Apply -->
+          <button class="apply-btn" (click)="applyFilter()">
+            <i class="ti ti-check" aria-hidden="true"></i>
             Apply Filters
           </button>
+
+          <!-- Reset -->
+         
 
         </div>
       </div>
 
-      <!-- PRODUCTS -->
+      <!-- ════════ PRODUCTS GRID ════════ -->
       <div class="col-lg-9">
-        <div class="row">
 
-          <!-- استبدل الكارد الحالي بهذا — نفس التصميم + القلب -->
-          <div class="col-6 col-md-4 col-lg-3 mb-4"
+        <!-- Result count + sort bar -->
+        <div class="results-bar" *ngIf="resultProduct?.items?.length > 0">
+          <span class="results-count">
+            {{ resultProduct.totalCount || resultProduct.items.length }} products found
+          </span>
+        </div>
+
+        <div class="row g-3">
+
+          <!-- Product card -->
+          <div class="col-6 col-md-4 col-lg-4 col-xl-3"
                *ngFor="let product of resultProduct.items; let i = index">
 
             <div class="product-item-wrapper">
 
-              <!-- زر القلب -->
+              <!-- Favorite heart -->
               <button class="fav-heart-btn"
                       [class.is-fav]="favService.isFavorite(product.id)"
                       (click)="toggleFavorite($event, product)"
-                      [attr.aria-label]="favService.isFavorite(product.id) ? 'Remove from favorites' : 'Add to favorites'">
-                <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
+                      [attr.aria-label]="favService.isFavorite(product.id)
+                                          ? 'Remove from favorites'
+                                          : 'Add to favorites'">
+                <svg viewBox="0 0 24 24" width="17" height="17"
+                     xmlns="http://www.w3.org/2000/svg">
                   <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5
-                 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09
-                 C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5
-                 c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                           2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09
+                           C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5
+                           c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                 </svg>
               </button>
 
-              <!-- نفس الـ a tag الحالي بدون تغيير -->
-              <a class="product-item" routerLink="/productDetails/{{product.id}}">
-                <div class="carousel slide" [id]="'carousel' + i" data-bs-ride="carousel">
+              <!-- Product link -->
+              <a class="product-item"
+                 [routerLink]="['/productDetails', product.id]">
+
+                <!-- Image carousel -->
+                <div class="carousel slide"
+                     [id]="'carousel' + i"
+                     data-bs-ride="carousel">
                   <div class="carousel-inner">
                     <div class="carousel-item"
                          *ngFor="let img of product.images; let first = first"
                          [class.active]="first">
-                      <img [src]="getImageUrl(img.imageUrl)" class="d-block w-100 product-img" />
+                      <img [src]="getImageUrl(img.imageUrl)"
+                           class="d-block w-100 product-img"
+                           [alt]="product.name" />
                     </div>
                   </div>
-                  <button class="carousel-control-prev" type="button"
-                          [attr.data-bs-target]="'#carousel' + i" data-bs-slide="prev">
+                  <button class="carousel-control-prev"
+                          type="button"
+                          [attr.data-bs-target]="'#carousel' + i"
+                          data-bs-slide="prev"
+                          aria-label="Previous image">
                     <span class="carousel-control-prev-icon"></span>
                   </button>
-                  <button class="carousel-control-next" type="button"
-                          [attr.data-bs-target]="'#carousel' + i" data-bs-slide="next">
+                  <button class="carousel-control-next"
+                          type="button"
+                          [attr.data-bs-target]="'#carousel' + i"
+                          data-bs-slide="next"
+                          aria-label="Next image">
                     <span class="carousel-control-next-icon"></span>
                   </button>
                 </div>
 
-                <h3 class="product-title mt-3">{{ product.name }}</h3>
-                <p>
-                  <small class="product-title mt-1 text-dark">
-                    {{ product.subProductResult?.mainProduct?.name }} / {{ product.subProductResult?.name }}
-                  </small>
-                </p>
-                <strong class="product-price">${{ product.basePrice }}</strong>
-                <span class="icon-cross">
-                  <img src="assets/images/cross.svg" class="img-fluid" />
-                </span>
+                <!-- Product info -->
+                <div class="product-info">
+                  <p class="product-category">
+                    {{ product.subProductResult?.mainProduct?.name }}
+                    <span class="cat-sep">/</span>
+                    {{ product.subProductResult?.name }}
+                  </p>
+                  <h3 class="product-title">{{ product.name }}</h3>
+                  <div class="product-footer">
+                    <strong class="product-price">JOD {{ product.basePrice }}</strong>
+                    <span class="add-icon" aria-hidden="true">
+                      <i class="fa fa-plus"></i>
+                    </span>
+                  </div>
+                </div>
+
               </a>
-
             </div>
           </div>
-          <div class="pagination-wrapper d-flex justify-content-center align-items-center gap-2" *ngIf="resultProduct&& resultProduct.items&&resultProduct.items.length==0">
-            <div class="row  d-flex justify-content-center">
-              <div class="col-12  d-flex justify-content-center">
-                <img src="assets/images/empty.png" class="empty-cart-img mb-3">
 
-              </div>
-
-              <div class="col-12  d-flex justify-content-center">
-
-                <p class="empty-cart-text text-muted  d-flex justify-content-center mb-3">
-                  No products found.
-                </p>
-              </div>
+          <!-- ── Empty state ── -->
+          <div class="col-12"
+               *ngIf="resultProduct?.items?.length === 0">
+            <div class="empty-state">
+              <img src="assets/images/empty.png"
+                   class="empty-cart-img"
+                   alt="No products found" />
+              <p class="empty-cart-title">No products found</p>
+              <p class="empty-cart-text">Try adjusting your filters or search term.</p>
+            
             </div>
-
-          </div>
-          <!-- PAGINATION -->
-          <div class="pagination-wrapper d-flex justify-content-center align-items-center gap-2" *ngIf="resultProduct&& resultProduct.items&&resultProduct.items.length>0">
-            <button class="page-btn"
-                    [disabled]="filters.page === 1"
-                    (click)="changePage(filters.page - 1)">
-              ‹ Prev
-            </button>
-
-            <span class="page-indicator">
-              Page <strong>{{ filters.page }}</strong>
-            </span>
-
-            <button class="page-btn"
-                    (click)="changePage(filters.page + 1)">
-              Next ›
-            </button>
           </div>
 
         </div>
 
+        <!-- ── Pagination ── -->
+        <div class="pagination-wrapper"
+             *ngIf="resultProduct?.items?.length > 0">
+          <button class="page-btn"
+                  [disabled]="filters.page === 1"
+                  (click)="changePage(filters.page - 1)">
+            <i class="ti ti-chevron-left" aria-hidden="true"></i>
+            Prev
+          </button>
+
+          <span class="page-indicator">
+            Page <strong>{{ filters.page }}</strong>
+          </span>
+
+          <button class="page-btn"
+          
+                  (click)="changePage(filters.page + 1)">
+            Next
+            <i class="ti ti-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+
       </div>
-  </div>
-</div>
-</div>
-
-
-<!--<div class="untree_co-section product-section before-footer-section">
-  <div class="container">
-    <div class="row">
-      <div class="col-md-4">
-        <div class="shop-wrapper container">-->
-<!-- Filter Toggle -->
-<!--<div class="filter-toggle text-end mb-3">
-  <button class="btn btn-outline-dark btn-sm"
-          (click)="toggleFilter()">
-    Filters
-  </button>
-</div>
-
-<div class="row">-->
-<!-- Side Filter -->
-<!--<div class="col-lg-3 filter-panel"
-     [class.open]="isFilterOpen">
-
-  <div class="filter-header">
-    <h5>Filters</h5>
-  </div>-->
-<!-- SEARCH -->
-<!--<div class="filter-group">
-  <label>Search</label>
-  <input type="text" class="form-control"
-         [(ngModel)]="filter.query">
-</div>-->
-<!-- PRICE -->
-<!--<div class="filter-group">
-  <label>Price Range</label>
-  <ngx-slider [(value)]="filter.minPrice"
-              [(highValue)]="filter.maxPrice"
-              [options]="priceOptions">
-  </ngx-slider>
-</div>-->
-<!-- OPTIONS -->
-<!--<div class="filter-group">
-    <label>Options</label>
-    <div *ngFor="let opt of options">
-      <input type="checkbox"> {{ opt.name }}
     </div>
   </div>
-
-  <button class="apply-btn" (click)="applyFilter()">
-    Apply Filters
-  </button>
-
-</div>-->
-<!-- Products -->
-<!--<div class="col-lg-9">-->
-<!-- 🔴 حطي هون كود المنتجات الحالي بدون أي تغيير -->
-<!--<div class="untree_co-section product-section before-footer-section">-->
-<!-- الكود تبعك كما هو -->
-<!--</div>
-      </div>
-
-    </div>
-  </div>
-
-</div>-->
-<!-- Start Column 1 -->
-<!--</div>
-  </div>
-  <div class="pagination-wrapper d-flex justify-content-center align-items-center gap-2">
-
-    <button class="page-btn"
-            [disabled]="filter.page === 1"
-            (click)="changePage(filter.page - 1)">
-      ‹ Prev
-    </button>
-
-    <span class="page-indicator">
-      Page <strong>{{ filter.page }}</strong>
-    </span>
-
-    <button class="page-btn"
-            (click)="changePage(filter.page + 1)">
-      Next ›
-    </button>
-
-  </div>
-
-
-</div>-->
+</div>

@@ -1,75 +1,591 @@
-<footer class="footer-section">
-  <div class="container relative">
+<!-- ══════════════════════════════════════════════
+     SHARUMI — Footer Component
+     ══════════════════════════════════════════════ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-    <div class="sofa-img">
-      <img src="assets/images/contact.png" alt="Image" class="img-fluid">
+<style>
+  /* ── Tokens ───────────────────────────────── */
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --forest: #3b5d50;
+    --forest-dk: #2e4a3e;
+    --gold: #c9a84c;
+    --gold-lt: #e8d28a;
+    --cream: #f8f5f0;
+    --ink: #1c1c1c;
+    --muted: #8a8a8a;
+    --border: #e5e0d8;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+    --ease: cubic-bezier(.4,0,.2,1);
+  }
+
+  /* ── Footer shell ─────────────────────────── */
+  .sharumi-footer {
+    background: var(--ink);
+    color: rgba(255,255,255,.65);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.7;
+    position: relative;
+    overflow: hidden;
+  }
+
+    /* subtle texture */
+    .sharumi-footer::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 10% 20%, rgba(59,93,80,.25) 0%, transparent 45%), radial-gradient(circle at 85% 75%, rgba(201,168,76,.08) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+  /* ── Newsletter band ──────────────────────── */
+  .footer-newsletter {
+    background: var(--forest);
+    padding: 56px 0;
+    position: relative;
+  }
+
+    .footer-newsletter::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+  .newsletter-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .newsletter-copy h2 {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .newsletter-copy p {
+    font-size: 14px;
+    color: rgba(255,255,255,.55);
+  }
+
+  .newsletter-form {
+    display: flex;
+    gap: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.15);
+    background: rgba(255,255,255,.06);
+    min-width: 380px;
+  }
+
+    .newsletter-form input {
+      flex: 1;
+      background: none;
+      border: none;
+      outline: none;
+      padding: 0 20px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: #fff;
+      height: 50px;
+    }
+
+      .newsletter-form input::placeholder {
+        color: rgba(255,255,255,.35);
+      }
+
+    .newsletter-form button {
+      background: var(--gold);
+      border: none;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .04em;
+      padding: 0 28px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+      .newsletter-form button:hover {
+        background: var(--gold-lt);
+      }
+
+  /* ── Main footer body ─────────────────────── */
+  .footer-body {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 72px 40px 48px;
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr 1.4fr;
+    gap: 48px;
+  }
+
+  /* Brand column */
+  .footer-brand .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    margin-bottom: 20px;
+  }
+
+    .footer-brand .brand-logo img {
+      display: block;
+    }
+
+  .footer-brand p {
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: rgba(255,255,255,.45);
+    margin-bottom: 28px;
+    max-width: 280px;
+  }
+
+  /* Badges row */
+  .trust-badges {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .badge-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 11.5px;
+    color: rgba(255,255,255,.55);
+    letter-spacing: .03em;
+  }
+
+    .badge-chip i {
+      color: var(--gold);
+      font-size: 11px;
+    }
+
+  /* Social icons */
+  .social-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .social-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    color: rgba(255,255,255,.55);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all .2s var(--ease);
+  }
+
+    .social-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+  /* Link columns */
+  .footer-col h4 {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 12px;
+  }
+
+    .footer-col h4::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 24px;
+      height: 1.5px;
+      background: var(--gold);
+    }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+    .footer-col ul li a {
+      font-size: 13.5px;
+      color: rgba(255,255,255,.45);
+      text-decoration: none;
+      transition: color .2s, padding-left .2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+      .footer-col ul li a:hover {
+        color: rgba(255,255,255,.9);
+        padding-left: 4px;
+      }
+
+      .footer-col ul li a i {
+        font-size: 10px;
+        color: var(--gold);
+        opacity: 0;
+        transition: opacity .2s;
+      }
+
+      .footer-col ul li a:hover i {
+        opacity: 1;
+      }
+
+  /* Contact column */
+  .footer-contact h4 {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 12px;
+  }
+
+    .footer-contact h4::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 24px;
+      height: 1.5px;
+      background: var(--gold);
+    }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .contact-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    background: rgba(201,168,76,.1);
+    border: 1px solid rgba(201,168,76,.2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 13px;
+  }
+
+  .contact-text {
+    font-size: 13px;
+    color: rgba(255,255,255,.45);
+    line-height: 1.6;
+  }
+
+    .contact-text strong {
+      display: block;
+      color: rgba(255,255,255,.7);
+      font-size: 12px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+  /* ── Divider ──────────────────────────────── */
+  .footer-divider {
+    max-width: 1280px;
+    margin: 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.08) 20%, rgba(255,255,255,.08) 80%, transparent);
+  }
+
+  /* ── Bottom bar ───────────────────────────── */
+  .footer-bottom {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .footer-copyright {
+    font-size: 12.5px;
+    color: rgba(255,255,255,.3);
+  }
+
+    .footer-copyright span {
+      color: var(--gold);
+    }
+
+  .footer-legal {
+    list-style: none;
+    display: flex;
+    gap: 24px;
+  }
+
+    .footer-legal li a {
+      font-size: 12.5px;
+      color: rgba(255,255,255,.3);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+      .footer-legal li a:hover {
+        color: rgba(255,255,255,.7);
+      }
+
+  .footer-payment {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .pay-chip {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 5px;
+    padding: 3px 9px;
+    font-size: 11px;
+    color: rgba(255,255,255,.4);
+    letter-spacing: .04em;
+    font-weight: 500;
+  }
+
+  /* ── Responsive ───────────────────────────── */
+  @media (max-width: 1100px) {
+    .footer-body {
+      grid-template-columns: 1.5fr 1fr 1fr;
+    }
+
+    .footer-contact {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .newsletter-inner {
+      flex-direction: column;
+    }
+
+    .newsletter-form {
+      min-width: unset;
+      width: 100%;
+    }
+
+    .footer-body {
+      grid-template-columns: 1fr 1fr;
+      padding: 48px 24px 32px;
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+
+    .footer-contact {
+      grid-column: 1 / -1;
+    }
+
+    .newsletter-inner {
+      padding: 0 24px;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 20px 24px;
+      gap: 12px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .footer-body {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<!-- ══ FOOTER ════════════════════════════════ -->
+<footer class="sharumi-footer" aria-label="Site footer">
+
+  <!-- ── Newsletter band ── -->
+  <section class="footer-newsletter" aria-label="Newsletter signup">
+    <div class="newsletter-inner">
+      <div class="newsletter-copy">
+        <h2>Stay in the loop</h2>
+        <p>Exclusive drops, sustainability tips & community stories.</p>
+      </div>
+      <form class="newsletter-form" aria-label="Newsletter subscription form">
+        <input type="text" placeholder="Your name" aria-label="Name" />
+        <input type="email" placeholder="your@email.com" aria-label="Email address" />
+        <button type="submit" aria-label="Subscribe">
+          <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+          Subscribe
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── Main body ── -->
+  <div class="footer-body">
+
+    <!-- Brand column -->
+    <div class="footer-brand">
+      <a class="brand-logo" href="#" aria-label="Sharumi home">
+        <img src="../assets/images/logo1.png" width="52" height="52" alt="" />
+        <img src="../assets/images/namelogo.png" width="100" height="42" alt="Sharumi" />
+      </a>
+      <p>
+        A free, secure platform for listing, exchanging, donating,
+        and receiving clothing, furniture, and household goods.
+        Promoting reuse, supporting families, reducing waste.
+      </p>
+
+      <div class="trust-badges" aria-label="Trust indicators">
+        <div class="badge-chip"><i class="fa-solid fa-shield-halved"></i> Secure</div>
+        <div class="badge-chip"><i class="fa-solid fa-leaf"></i> Eco-Friendly</div>
+        <div class="badge-chip"><i class="fa-solid fa-hand-holding-heart"></i> Community</div>
+      </div>
+
+      <div class="social-row" role="list" aria-label="Social media links">
+        <a class="social-btn" href="#" role="listitem" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a class="social-btn" href="#" role="listitem" aria-label="Twitter / X">
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+        <a class="social-btn" href="#" role="listitem" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a class="social-btn" href="#" role="listitem" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+      </div>
     </div>
 
-    <div class="row">
-      <div class="col-lg-8">
-        <div class="subscription-form">
-          <h3 class="d-flex align-items-center"><span class="me-1"><img src="assets/images/envelope-outline.svg" alt="Image" class="img-fluid"></span><span>Subscribe to Newsletter</span></h3>
+    <!-- Shop column -->
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul role="list">
+        <li><a href="#"><i class="fa-solid fa-chevron-right"></i>All Products</a></li>
+        <li><a href="#"><i class="fa-solid fa-chevron-right"></i>Clothing</a></li>
+        <li><a href="#"><i class="fa-solid fa-chevron-right"></i>Furniture</a></li>
+        <li><a href="#"><i class="fa-solid fa-chevron-right"></i>Household</a></li>
+        <li><a href="#"><i class="fa-solid fa-chevron-right"></i>Free Items</a></li>
+        <li><a href="#"><i class="fa-solid fa-chevron-right"></i>New Arrivals</a></li>
+      </ul>
+    </div>
 
-          <form action="#" class="row g-3">
-            <div class="col-auto">
-              <input type="text" class="form-control" placeholder="Enter your name">
-            </div>
-            <div class="col-auto">
-              <input type="email" class="form-control" placeholder="Enter your email">
-            </div>
-            <div class="col-auto">
-              <button class="btn btn-primary">
-                <span class="fa fa-paper-plane"></span>
-              </button>
-            </div>
-          </form>
+    <!-- Help column -->
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul role="list">
+        <li><a href="#"><i class="fa-solid fa-chevron-right"></i>How It Works</a></li>
+        <li><a href="#"><i class="fa-solid fa-chevron-right"></i>FAQ</a></li>
+        <li><a href="#"><i class="fa-solid fa-chevron-right"></i>Shipping Policy</a></li>
+        <li><a href="#"><i class="fa-solid fa-chevron-right"></i>Returns</a></li>
+        <li><a href="#"><i class="fa-solid fa-chevron-right"></i>Contact Us</a></li>
+        <li><a href="#"><i class="fa-solid fa-chevron-right"></i>Privacy Policy</a></li>
+      </ul>
+    </div>
 
+    <!-- Contact column -->
+    <div class="footer-contact">
+      <h4>Get In Touch</h4>
+
+      <div class="contact-item">
+        <div class="contact-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></div>
+        <div class="contact-text">
+          <strong>Address</strong>
+          Zarqa, Jordan
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon" aria-hidden="true"><i class="fa-regular fa-envelope"></i></div>
+        <div class="contact-text">
+          <strong>Email</strong>
+          <a href="mailto:hello@sharumi.com" style="color:inherit;text-decoration:none;">hello.sharumi.com</a>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></div>
+        <div class="contact-text">
+          <strong>Phone</strong>
+          +962 7 9000 0000
         </div>
       </div>
     </div>
 
-    <div class="row g-5 mb-5">
-      <div class="col-lg-4">
-        <div class="mb-4 footer-logo-wrap">
-          <a href="#" class="footer-logo">
-            <img src="../assets/images/logo1.png" width="100" height="100" />
-            <img src="../assets/images/namelogo.png" width="120" height="60" />
-          </a>
-        </div>
-        <p class="mb-4">
-          Sharumi is a web-based platform designed to provide a free, secure, and user-friendly environment that enables users to list, exchange, donate, and
-          receive items such as clothing, furniture, household goods, and other reusable products, either at nominal prices or free of charge.
-          The project aims to promote the concept of reuse, support low-income families, and reduce environmental waste caused by the disposal of usable items.
-        </p>
+  </div><!-- /footer-body -->
+  <!-- Divider -->
+  <div class="footer-divider" role="separator"></div>
 
-        <ul class="list-unstyled custom-social">
-          <li><a href="#"><span class="fa fa-brands fa-facebook-f"></span></a></li>
-          <li><a href="#"><span class="fa fa-brands fa-twitter"></span></a></li>
-          <li><a href="#"><span class="fa fa-brands fa-instagram"></span></a></li>
-          <li><a href="#"><span class="fa fa-brands fa-linkedin"></span></a></li>
-        </ul>
-      </div>
-     
+  <!-- ── Bottom bar ── -->
+  <div class="footer-bottom">
+    <p class="footer-copyright">
+      &copy; <span id="yr"></span> <span>Sharumi</span> Team. All rights reserved.
+    </p>
 
-      <div class="border-top copyright">
-        <div class="row pt-4">
-          <div class="col-lg-6">
-            <p class="mb-2 text-center text-lg-start">
-              Copyright &copy;
-              <script>document.write(new Date().getFullYear());</script>. All Rights Reserved &mdash; Sharumi Team
-            </p>
-            
-          </div>
+    <ul class="footer-legal" role="list">
+      <li><a href="#">Terms of Service</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Cookie Policy</a></li>
+    </ul>
 
-          <div class="col-lg-6 text-center text-lg-end">
-            <ul class="list-unstyled d-inline-flex ms-auto">
-              <li class="me-4"><a href="#"></a>Contact us</li>
-              <li><a href="#"></a>Privacy &amp; Policy</li>
-            </ul>
-          </div>
-
-        </div>
-      </div>
+    <div class="footer-payment" aria-label="Accepted payment methods">
+      <div class="pay-chip">VISA</div>
+      <div class="pay-chip">MC</div>
+      <div class="pay-chip">PayPal</div>
+      <div class="pay-chip">Apple Pay</div>
     </div>
   </div>
+
 </footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>

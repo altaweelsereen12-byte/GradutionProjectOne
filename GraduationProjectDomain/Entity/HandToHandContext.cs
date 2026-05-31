@@ -35,6 +35,10 @@ namespace GraduationProjectDomain.Entity
         public virtual DbSet<UserFavorite> UserFavorites { get; set; }
         public virtual DbSet<ServiceOffering> ServiceOfferings { get; set; }
         public virtual DbSet<ServiceRequest> ServiceRequests { get; set; }
+        public DbSet<ServiceComment> ServiceComments { get; set; }
+        public DbSet<ServiceCommentReaction> ServiceCommentReactions { get; set; }
+        public DbSet<ServiceRating> ServiceRatings { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         { 
             modelBuilder.Entity<MainProduct>() .HasQueryFilter(p => !p.IsDeleted);

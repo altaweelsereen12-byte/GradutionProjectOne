@@ -1,261 +1,583 @@
+// ══════════════════════════════════════════════════════════════════
 // service-detail.component.scss
-// يرث كل tokens من productDetails
+// Design: Dark forest header · warm off-white body · sage accents
+// ══════════════════════════════════════════════════════════════════
 
-// ── Design Tokens — نفس productDetails ──────────
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Playfair+Display:wght@500;600&display=swap');
+
+// ── Tokens ─────────────────────────────────────────────────────────
+$forest: #2d3a2e;
+$forest-deep: #1a2419;
 $sage: #aab79e;
 $sage-dark: #8fa082;
 $sage-light: #d4e0cb;
 $sage-pale: #f2f6f0;
-$ink: #1c1e1a;
-$ink-mid: #3d4039;
-$muted: #6e7269;
-$muted-light: #9ea89a;
-$border: #e4ebe0;
+$warm-bg: #f5f3ef;
+$surface: #fdfcfb;
 $white: #ffffff;
-$surface: #fafbf9;
+$ink: #1a1a18;
+$ink-mid: #3d3d3a;
+$muted: #888882;
+$muted-light: #bbbbbb;
+$border: #e8e4de;
+$border-light: #f0ece6;
 $amber: #e6a817;
-$amber-pale: #fef7e7;
+$amber-pale: #fef8ec;
+$amber-border: #f5dea0;
 $red-soft: #dc2626;
 $red-pale: #fef2f2;
-$green-soft: #16a34a;
+$red-border: #f5c0c0;
+$green-soft: #2d6a3f;
 $green-pale: #f0fdf4;
+$green-border: #a7d9b5;
 
-// ── Loader ─────────────────────────────────────
+// ── Typography helpers ──────────────────────────────────────────────
+%font-sans {
+  font-family: 'DM Sans', sans-serif;
+}
+
+%font-serif {
+  font-family: 'Playfair Display', serif;
+}
+
+%label-caps {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: $muted-light;
+}
+
+// ── Loader ─────────────────────────────────────────────────────────
 .loader-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba($white, 0.8);
   display: grid;
   place-items: center;
   z-index: 9999;
   backdrop-filter: blur(4px);
 }
 
-// ── Product Container — مشترك مع productDetails ─
-// (مورّث من الـ global styles أو أعد تعريفه هنا)
-.product-container {
-  max-width: 1080px;
-  margin: 50px auto 0;
-  padding: 36px 40px;
-  background: $white;
-  border-radius: 24px;
-  display: grid;
-  grid-template-columns: 420px 1fr;
-  gap: 52px;
-  box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 32px rgba(0,0,0,.07);
-
-  @media (max-width: 1000px) {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    padding: 24px;
-    margin: 24px 16px 0;
-  }
-}
-
-// ── Image Section ──────────────────────────────
-.image-section {
+// ══════════════════════════════════════════════════════════════════
+// HERO
+// ══════════════════════════════════════════════════════════════════
+.svc-hero {
+  @extend %font-sans;
+  background: linear-gradient(135deg, $forest 0%, $forest-deep 100%);
+  padding: 30px 44px 34px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
   position: relative;
-}
-
-// wrapper للصورة أو الـ placeholder
-.service-img-wrap {
-  border-radius: 18px;
   overflow: hidden;
-  background: $surface;
-  height: 380px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  // Decorative circles
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
 
-  @media (max-width: 600px) {
-    height: 250px;
+  &::before {
+    right: -50px;
+    top: -70px;
+    width: 220px;
+    height: 220px;
+    background: rgba($sage, 0.07);
+  }
+
+  &::after {
+    right: 80px;
+    bottom: -80px;
+    width: 160px;
+    height: 160px;
+    background: rgba($sage, 0.04);
+  }
+
+  @media (max-width: 700px) {
+    padding: 22px 20px 26px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
   }
 }
 
-// نفس product-img
-.product-img {
-  width: 100%;
-  height: 380px;
-  object-fit: cover;
-  border-radius: 18px;
-
-  @media (max-width: 600px) {
-    height: 250px;
-  }
+.hero-breadcrumb {
+  @extend %label-caps;
+  color: rgba($white, 0.4);
+  margin-bottom: 7px;
 }
 
-// placeholder لو مفيش صورة
-.service-img-placeholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: $sage-pale;
-
-  .placeholder-icon {
-    font-size: 72px;
-    opacity: .5;
-  }
+.hero-title {
+  @extend %font-serif;
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 600;
+  color: $white;
+  line-height: 1.2;
+  margin: 0;
 }
 
-// Badge التصنيف — نفس image-rating-badge
-.image-rating-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: 12px;
-  background: $amber-pale;
-  border: 1px solid rgba($amber, .25);
+.hero-badge {
+  @extend %font-sans;
+  flex-shrink: 0;
+  background: rgba($sage, 0.15);
+  border: 1px solid rgba($sage, 0.3);
+  color: $sage-light;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 6px 16px;
   border-radius: 999px;
-  padding: 5px 14px;
-  font-size: 13px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  z-index: 1;
 
-  .badge-star {
-    color: $amber;
-    font-size: 15px;
-  }
-
-  .badge-avg {
-    font-weight: 700;
-    color: $ink-mid;
-  }
-
-  .badge-sep {
-    color: $muted-light;
-  }
-
-  .badge-count {
-    color: $muted;
+  &.unavailable {
+    background: rgba($red-soft, 0.15);
+    border-color: rgba($red-soft, 0.3);
+    color: #fca5a5;
   }
 }
 
-// ── Info Section ───────────────────────────────
-.info-section {
+// ══════════════════════════════════════════════════════════════════
+// BODY GRID
+// ══════════════════════════════════════════════════════════════════
+.svc-body {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  min-height: 560px;
+  background: $warm-bg;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════
+// LEFT PANEL
+// ══════════════════════════════════════════════════════════════════
+.svc-left {
+  background: $white;
+  border-right: 1px solid $border;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  padding-top: 4px;
 
-  .product-breadcrumb {
-    font-size: 12px;
-    color: $muted-light;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-
-  h1 {
-    font-size: 26px;
-    font-weight: 700;
-    color: $ink;
-    line-height: 1.25;
-    margin-bottom: 12px;
-  }
-
-  .description {
-    font-size: 14px;
-    color: $muted;
-    line-height: 1.7;
-    margin-bottom: 24px;
-  }
-
-  .price {
-    display: flex;
-    align-items: baseline;
-    gap: 5px;
-    margin-bottom: 28px;
-
-    .price-value {
-      font-size: 28px;
-      font-weight: 800;
-      color: $sage-dark;
-    }
-
-    .price-currency {
-      font-size: 14px;
-      color: $muted;
-    }
+  @media (max-width: 900px) {
+    border-right: none;
+    border-bottom: 1px solid $border;
   }
 }
 
-// ── Provider Tag — داخل .options ───────────────
-.options {
-  margin-bottom: 20px;
+.svc-img-wrap {
+  background: #f2f0ec;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
 
-  h4 {
-    font-size: 12px;
-    font-weight: 600;
-    color: $muted;
-    text-transform: uppercase;
-    letter-spacing: .06em;
-    margin-bottom: 10px;
+.svc-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.svc-img-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: $sage;
+
+  .placeholder-icon {
+    font-size: 40px;
+  }
+
+  .placeholder-label {
+    @extend %label-caps;
+    color: $sage;
   }
 }
 
-.provider-tag {
+// Rating pill under image
+.rating-pill {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 16px;
+  gap: 6px;
+  margin: 14px 18px 0;
+  background: $amber-pale;
+  border: 1px solid $amber-border;
   border-radius: 999px;
-  border: 1.5px solid $border;
-  background: $surface;
+  padding: 5px 13px;
+  width: fit-content;
+
+  .stars {
+    color: $amber;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .avg {
+    font-size: 12px;
+    font-weight: 600;
+    color: $ink;
+  }
+
+  .sep {
+    color: $muted-light;
+    font-size: 12px;
+  }
+
+  .cnt {
+    font-size: 12px;
+    color: $muted;
+  }
 }
 
-.provider-avatar {
-  width: 30px;
-  height: 30px;
+.svc-meta {
+  padding: 16px 18px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+// Price
+.svc-price {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-bottom: 16px;
+
+  .val {
+    @extend %font-serif;
+    font-size: 34px;
+    font-weight: 500;
+    color: $forest;
+    line-height: 1;
+  }
+
+  .cur {
+    font-size: 14px;
+    color: $muted;
+  }
+}
+
+// Provider row
+.provider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: $warm-bg;
+  border-radius: 12px;
+  padding: 11px 14px;
+  margin-bottom: 18px;
+}
+
+.prov-avatar {
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: $sage;
   color: $white;
   display: grid;
   place-items: center;
-  font-size: 13px;
-  font-weight: 700;
-  flex-shrink: 0;
-  text-transform: uppercase;
-}
-
-.provider-name {
-  font-size: 14px;
   font-weight: 600;
-  color: $ink-mid;
+  font-size: 15px;
+  flex-shrink: 0;
 }
 
-// ── Notes — يشبه .quantity ─────────────────────
-.quantity {
-  margin: 18px 0;
-
-  label {
-    display: block;
-    font-size: 12px;
-    font-weight: 600;
-    color: $muted;
-    text-transform: uppercase;
-    letter-spacing: .06em;
-    margin-bottom: 8px;
-  }
-}
-
-.notes-control {
+.prov-info {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 1px;
+}
+
+.prov-label {
+  @extend %label-caps;
+}
+
+.prov-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: $ink;
+}
+
+// Notes field
+.field-label {
+  @extend %label-caps;
+  display: block;
+  margin-bottom: 7px;
+}
+
+.notes-wrap {
+  position: relative;
+  margin-bottom: 6px;
 
   textarea {
     width: 100%;
-    padding: 10px 14px;
+    background: $warm-bg;
+    border: 1.5px solid transparent;
     border-radius: 10px;
-    border: 1.5px solid $border;
-    font-size: 14px;
-    font-family: inherit;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
     color: $ink;
     resize: none;
     outline: none;
-    line-height: 1.6;
+    line-height: 1.55;
+    transition: border-color 0.2s, background 0.2s;
+
+    &:focus {
+      border-color: $sage;
+      background: $white;
+    }
+
+    &::placeholder {
+      color: $muted-light;
+    }
+  }
+
+  .char-count {
+    position: absolute;
+    bottom: 8px;
+    right: 10px;
+    font-size: 10px;
+    color: $muted-light;
+    pointer-events: none;
+  }
+}
+
+// Feedback messages
+.error-msg {
+  font-size: 12px;
+  color: $red-soft;
+  background: $red-pale;
+  border: 1px solid $red-border;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 8px 0 4px;
+}
+
+.success-msg {
+  font-size: 12px;
+  color: $green-soft;
+  background: $green-pale;
+  border: 1px solid $green-border;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 8px 0 4px;
+}
+
+// Cart button
+.btn-cart {
+  margin-top: 14px;
+  width: 100%;
+  padding: 13px 18px;
+  background: $forest;
+  color: $white;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s, transform 0.15s;
+
+  .cart-icon {
+    font-size: 16px;
+  }
+
+  &:hover:not(:disabled) {
+    background: $forest-deep;
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════
+// RIGHT PANEL
+// ══════════════════════════════════════════════════════════════════
+.svc-right {
+  background: $white;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+// ── Rating section ──────────────────────────────────────────────
+.rating-section {
+  display: flex;
+  align-items: center;
+  padding: 24px 28px;
+  border-bottom: 1px solid $border-light;
+  gap: 0;
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 20px;
+  }
+}
+
+.score-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-right: 28px;
+  border-right: 1px solid $border-light;
+  min-width: 110px;
+
+  @media (max-width: 600px) {
+    border-right: none;
+    border-bottom: 1px solid $border-light;
+    padding-right: 0;
+    padding-bottom: 18px;
+    width: 100%;
+  }
+}
+
+.score-big {
+  @extend %font-serif;
+  font-size: 52px;
+  font-weight: 500;
+  color: $forest;
+  line-height: 1;
+}
+
+.score-stars-row {
+  margin: 2px 0;
+}
+
+.score-sub {
+  font-size: 11px;
+  color: $muted-light;
+}
+
+.rating-divider {
+  // handled by score-block border-right — kept for semantic clarity
+  display: none;
+}
+
+.rate-cta {
+  flex: 1;
+  padding-left: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  @media (max-width: 600px) {
+    padding-left: 0;
+    padding-top: 0;
+    align-items: center;
+  }
+}
+
+.rate-cta-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: $ink;
+  margin: 0;
+}
+
+.your-rating {
+  font-size: 12px;
+  color: $amber;
+  font-weight: 500;
+}
+
+.guest-rate {
+  font-size: 13px;
+  color: $muted-light;
+  font-style: italic;
+  margin: 0;
+}
+
+// ── Description ─────────────────────────────────────────────────
+.svc-desc-block {
+  padding: 18px 28px;
+  border-bottom: 1px solid $border-light;
+}
+
+.desc-label {
+  @extend %label-caps;
+  margin-bottom: 6px;
+}
+
+.desc-text {
+  font-size: 13px;
+  color: $muted;
+  line-height: 1.75;
+}
+
+// ── Comments header ──────────────────────────────────────────────
+.comments-head {
+  padding: 18px 28px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid $border-light;
+}
+
+.comments-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: $ink;
+}
+
+.count-badge {
+  background: $warm-bg;
+  color: $muted;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid $border;
+}
+
+// ── New comment box ──────────────────────────────────────────────
+.new-comment {
+  padding: 16px 28px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border-bottom: 1px solid $border-light;
+  background: $surface;
+
+  @media (max-width: 600px) {
+    padding: 14px 16px;
+  }
+}
+
+.comment-compose {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  textarea {
+    width: 100%;
+    border: 1.5px solid $border;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    color: $ink;
+    resize: none;
+    outline: none;
     background: $white;
-    transition: border-color .2s;
+    line-height: 1.55;
+    transition: border-color 0.2s;
 
     &:focus {
       border-color: $sage;
@@ -265,66 +587,364 @@ $green-pale: #f0fdf4;
       color: $muted-light;
     }
   }
+}
 
-  .char-count {
-    font-size: 12px;
+.compose-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .cc {
+    font-size: 11px;
     color: $muted-light;
-    text-align: right;
   }
 }
 
-// ── Error — نفس productDetails ─────────────────
-.error {
-  color: $red-soft;
-  font-size: 13px;
-  margin-bottom: 10px;
-  padding: 8px 12px;
-  background: $red-pale;
-  border-radius: 8px;
-}
-
-// ── Success ────────────────────────────────────
-.success-msg {
-  color: $green-soft;
-  font-size: 13px;
-  margin-bottom: 10px;
-  padding: 8px 12px;
-  background: $green-pale;
-  border-radius: 8px;
-  font-weight: 500;
-}
-
-// ── Add to Cart — نفس productDetails تماماً ────
-.add-to-cart {
-  margin-top: 10px;
-  padding: 15px 28px;
-  border-radius: 14px;
-  border: none;
+.btn-post {
   background: $sage;
   color: $white;
-  font-size: 15px;
-  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  transition: all .25s ease;
-  align-self: flex-start;
+  gap: 6px;
+  transition: background 0.15s, transform 0.1s;
 
-  .cart-icon {
-    font-size: 17px;
+  .post-icon {
+    font-size: 11px;
   }
 
-  &:hover {
+  &:hover:not(:disabled) {
     background: $sage-dark;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 28px rgba($sage, .45);
+    transform: translateY(-1px);
   }
 
   &:disabled {
-    background: #d4d4d4;
+    opacity: 0.45;
     cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
+  }
+}
+
+// ── Guest prompt ─────────────────────────────────────────────────
+.guest-box {
+  margin: 16px 28px;
+  padding: 14px 18px;
+  background: $warm-bg;
+  border: 1px dashed $border;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: $muted;
+  font-size: 13px;
+
+  .guest-icon {
+    font-size: 18px;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+// ── Loading skeleton ─────────────────────────────────────────────
+.loading-row {
+  padding: 18px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.skeleton-comment {
+  height: 84px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #f0eee9 25%, #e8e5e0 50%, #f0eee9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+// ── Comments list ─────────────────────────────────────────────────
+.comments-list {
+  padding: 6px 28px 32px;
+  display: flex;
+  flex-direction: column;
+
+  @media (max-width: 600px) {
+    padding: 6px 16px 24px;
+  }
+}
+
+// ── Comment card ──────────────────────────────────────────────────
+.comment-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 16px 0;
+  border-bottom: 1px solid $border-light;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+// ── Avatars ───────────────────────────────────────────────────────
+.c-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: $sage;
+  color: $white;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  font-size: 14px;
+  flex-shrink: 0;
+  text-transform: uppercase;
+
+  &.sm {
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+  }
+}
+
+.c-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.c-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.c-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: $ink;
+}
+
+.c-date {
+  font-size: 11px;
+  color: $muted-light;
+}
+
+.c-text {
+  font-size: 13px;
+  color: $ink-mid;
+  line-height: 1.68;
+  margin: 0;
+}
+
+// ── Comment footer ────────────────────────────────────────────────
+.c-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+// Like / dislike pills
+.react-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border: 1px solid $border;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 12px;
+  color: $muted;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.15s;
+
+  &:hover {
+    background: $warm-bg;
+  }
+
+  &.like.on {
+    border-color: $green-border;
+    background: $green-pale;
+    color: $green-soft;
+  }
+
+  &.dislike.on {
+    border-color: $red-border;
+    background: $red-pale;
+    color: $red-soft;
+  }
+}
+
+// Replies toggle
+.btn-replies {
+  margin-left: auto;
+  background: none;
+  border: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: $sage-dark;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 7px;
+  font-family: 'DM Sans', sans-serif;
+  transition: background 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  &:hover {
+    background: $sage-pale;
+  }
+}
+
+// Delete button
+.btn-del {
+  background: none;
+  border: 1px solid $red-border;
+  color: $red-soft;
+  border-radius: 5px;
+  padding: 2px 9px;
+  font-size: 10px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover {
+    background: $red-pale;
+  }
+}
+
+// ── Replies block ─────────────────────────────────────────────────
+.replies-block {
+  margin-top: 6px;
+  background: #faf9f7;
+  border: 1px solid $border-light;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reply-row {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+}
+
+.reply-body {
+  flex: 1;
+}
+
+.reply-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 3px;
+}
+
+.reply-text {
+  font-size: 12px;
+  color: $ink-mid;
+  line-height: 1.62;
+  margin: 0;
+}
+
+// Reply compose row
+.reply-compose {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid $border-light;
+
+  input {
+    flex: 1;
+    border: 1.5px solid $border;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    background: $white;
+    color: $ink;
+    transition: border-color 0.2s;
+
+    &:focus {
+      border-color: $sage;
+    }
+
+    &::placeholder {
+      color: $muted-light;
+    }
+  }
+}
+
+.btn-send {
+  background: $sage-pale;
+  border: 1px solid $sage-light;
+  color: $forest;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+
+  &:hover {
+    background: $sage-light;
+  }
+}
+
+// ── Empty state ────────────────────────────────────────────────────
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 52px 20px;
+  text-align: center;
+  gap: 6px;
+
+  .empty-icon {
+    font-size: 28px;
+    color: $sage-light;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  p {
+    font-size: 15px;
+    font-weight: 500;
+    color: $ink-mid;
+    margin: 0;
+  }
+
+  span {
+    font-size: 13px;
+    color: $muted-light;
   }
 }

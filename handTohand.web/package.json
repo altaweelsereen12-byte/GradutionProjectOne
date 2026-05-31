@@ -37,6 +37,7 @@
     "bootstrap": "5.3.7",
     "chart.js": "^4.4.0",
     "jwt-decode": "^3.1.2",
+    "leaflet": "^1.9.4",
     "ng-apexcharts": "1.16.0",
     "ng-zorro-antd": "^20.0.0",
     "ngx-scrollbar": "18.0.0",
@@ -45,7 +46,6 @@
     "swiper": "^10.3.1",
     "tslib": "2.8.1",
     "zone.js": "~0.15.1"
-
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "20.0.4",

@@ -1,22 +1,25 @@
 <div *ngIf="isLoadingSearch" class="loader-overlay">
   <nz-spin nzSize="large"></nz-spin>
 </div>
+
+
 <div class="hero">
   <div class="container">
-    <div class="row justify-content-between">
-      <div class="col-lg-5">
+    <div class="row align-items-center justify-content-between">
+
+      <div class="col-lg-5 col-md-6">
         <div class="intro-excerpt">
-          <h1>
-            <img src="assets/images/ch1.png" class="img-fluid" />
-          </h1>
+          <h1><img src="assets/images/ch1.png" class="img-fluid" /></h1>
           <p class="mb-4">Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique.</p>
         </div>
       </div>
-      <div class="col-lg-7">
-        <div class="hero-img-wrap">
+
+      <div class="col-lg-6 col-md-6 d-none d-md-flex">
+        <div class="hero__img-wrap">
           <img src="assets/images/ch.png" class="img-fluid" width="450" height="450" />
         </div>
       </div>
+
     </div>
   </div>
 </div>
@@ -24,10 +27,12 @@
 <div class="untree_co-section product-section before-footer-section">
   <div class="container">
     <div class="row">
-      <!-- Billing Details -->
+
+      <!-- ══════════════ Billing Details ══════════════ -->
       <div class="col-md-6 mb-5 mb-md-0">
         <h2 class="h3 mb-3 text-black">Billing Details</h2>
         <div class="p-3 p-lg-5 border bg-white">
+
           <div class="form-group">
             <label class="text-black">Country <span class="text-danger">*</span></label>
             <select class="form-control" [(ngModel)]="checkoutModel.country" name="country" disabled>
@@ -46,18 +51,15 @@
             </div>
           </div>
 
-          <div class="form-group row">
-            <div class="col-md-12">
-              <label class="text-black">Address <span class="text-danger">*</span></label>
-              <input type="text" class="form-control" [(ngModel)]="checkoutModel.address" name="address" placeholder="Street address">
-            </div>
+          <div class="form-group">
+            <label class="text-black">Address <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" [(ngModel)]="checkoutModel.address"
+                   name="address" placeholder="Street address">
           </div>
-
-
 
           <div class="form-group row">
             <div class="col-md-6">
-              <label class="text-black">State / Country <span class="text-danger">*</span></label>
+              <label class="text-black">State / County <span class="text-danger">*</span></label>
               <input type="text" class="form-control" [(ngModel)]="checkoutModel.state" name="state">
             </div>
             <div class="col-md-6">
@@ -66,7 +68,7 @@
             </div>
           </div>
 
-          <div class="form-group row mb-5">
+          <div class="form-group row mb-4">
             <div class="col-md-6">
               <label class="text-black">Email Address <span class="text-danger">*</span></label>
               <input type="email" class="form-control" [(ngModel)]="checkoutModel.email" name="email" disabled>
@@ -77,14 +79,75 @@
             </div>
           </div>
 
+          <!-- ══════ OpenStreetMap / Leaflet picker ══════ -->
           <div class="form-group">
-            <label class="text-black">Order Notes</label>
-            <textarea class="form-control" [(ngModel)]="checkoutModel.orderNotes" name="orderNotes" rows="5" placeholder="Write your notes here..."></textarea>
+            <label class="text-black fw-bold">
+              📍 Delivery Location <span class="text-danger">*</span>
+            </label>
+            <p class="text-muted small mb-2">
+              Click on the map, drag the pin, or search below to set your exact delivery point.
+            </p>
+
+            <!-- Search box -->
+            <div class="input-group mb-2">
+              <input type="text"
+                     class="form-control"
+                     placeholder="Search address (e.g. Amman, Mecca St)…"
+                     [(ngModel)]="mapSearchQuery"
+                     name="mapSearchQuery"
+                     (keyup.enter)="searchOnMap()" />
+              <button class="btn btn-outline-secondary" type="button"
+                      (click)="searchOnMap()" [disabled]="isSearchingAddress">
+                <span *ngIf="isSearchingAddress"
+                      class="spinner-border spinner-border-sm me-1"></span>
+                <span *ngIf="!isSearchingAddress">🔍</span> Search
+              </button>
+              <button class="btn btn-outline-primary" type="button"
+                      (click)="useMyLocation()" title="Use my current location">
+                🎯 My Location
+              </button>
+            </div>
+
+            <!-- Leaflet map -->
+            <div id="delivery-map"></div>
+
+            <!-- Selected location display -->
+            <div *ngIf="checkoutModel.locationAddress" class="location-badge mt-2">
+              <span class="text-success fw-bold">✔ Selected:</span>
+              {{ checkoutModel.locationAddress }}
+              <br />
+              <small class="text-muted">
+                Lat: {{ checkoutModel.latitude | number:'1.5-5' }},
+                Lng: {{ checkoutModel.longitude | number:'1.5-5' }}
+              </small>
+            </div>
+            <div *ngIf="!checkoutModel.locationAddress" class="mt-2">
+              <small class="text-warning">
+                ⚠ Please click the map or drag the pin to confirm your delivery location.
+              </small>
+            </div>
           </div>
+          <!-- ══════ End map picker ══════ -->
+
+          <div class="form-group mt-3">
+            <label class="text-black">Delivery Instructions</label>
+            <input type="text" class="form-control"
+                   [(ngModel)]="checkoutModel.deliveryInstructions"
+                   name="deliveryInstructions"
+                   placeholder="e.g. Ring the bell, leave at door, call on arrival…">
+          </div>
+
+          <div class="form-group mt-3">
+            <label class="text-black">Order Notes</label>
+            <textarea class="form-control" [(ngModel)]="checkoutModel.orderNotes"
+                      name="orderNotes" rows="4"
+                      placeholder="Write your notes here…"></textarea>
+          </div>
+
         </div>
       </div>
-
-      <!-- Your Order -->
+      <!-- End Billing Details -->
+      <!-- ══════════════ Your Order ══════════════ -->
       <div class="col-md-6">
         <div class="row mb-5">
           <div class="col-md-12">
@@ -100,39 +163,55 @@
                 <tbody>
                   <tr *ngFor="let item of cartItems">
                     <td>
-                      {{ item.productVariant.product.name }} <strong class="mx-2">x</strong> {{ item.quantity }}
-                      <div class="text-sm-start">
-                        <div class="mt-1">
-                          <span *ngFor="let vo of item.productVariant.variantOptions" class="badge bg-secondary me-1">
-                            {{ vo.optionValue.option?.name }}: {{ vo.optionValue.value }}
-                          </span>
-                        </div>
+                      {{ item.productVariant.product.name }}
+                      <strong class="mx-2">x</strong>
+                      {{ item.quantity }}
+                      <div class="mt-1">
+                        <span *ngFor="let vo of item.productVariant.variantOptions"
+                              class="badge bg-secondary me-1">
+                          {{ vo.optionValue.option?.name }}: {{ vo.optionValue.value }}
+                        </span>
                       </div>
                     </td>
-                    <td>{{ (item.unitPrice * item.quantity)  }}</td>
+                    <td>{{ item.unitPrice * item.quantity }}</td>
                   </tr>
                   <tr>
-                    <td class="text-black font-weight-bold"><strong>Cart Subtotal</strong></td>
-                    <td class="text-black">{{ subtotal  }}</td>
+                    <td class="text-black"><strong>Cart Subtotal</strong></td>
+                    <td class="text-black">{{ subtotal }}</td>
                   </tr>
                   <tr>
-                    <td class="text-black font-weight-bold"><strong>Order Total</strong></td>
-                    <td class="text-black font-weight-bold">{{ subtotal }}</td>
+                    <td class="text-black"><strong>Order Total</strong></td>
+                    <td class="text-black fw-bold">{{ subtotal }}</td>
                   </tr>
                   <tr>
-                    <td class="text-black font-weight-bold"><strong>Payment Method</strong></td>
-                    <td class="text-black font-weight-bold">cach on delivary</td>
+                    <td class="text-black"><strong>Payment Method</strong></td>
+                    <td class="text-black">Cash on Delivery</td>
+                  </tr>
+                  <tr *ngIf="checkoutModel.locationAddress">
+                    <td class="text-black"><strong>Delivery Location</strong></td>
+                    <td class="text-black" style="font-size:0.82rem;">
+                      {{ checkoutModel.locationAddress }}
+                    </td>
                   </tr>
                 </tbody>
               </table>
 
               <div class="form-group">
-                <button class="btn btn-primary btn-lg py-3 btn-block" type="button" (click)="placeOrder()">Place Order</button>
+                <button class="btn btn-primary btn-lg py-3 btn-block w-100"
+                        type="button"
+                        (click)="placeOrder()"
+                        [disabled]="isLoadingSearch">
+                  <span *ngIf="isLoadingSearch"
+                        class="spinner-border spinner-border-sm me-2"></span>
+                  Place Order
+                </button>
               </div>
             </div>
           </div>
         </div>
       </div>
+      <!-- End Your Order -->
+
     </div>
   </div>
 </div>

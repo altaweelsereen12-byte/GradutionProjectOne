@@ -18,6 +18,12 @@ namespace GraduationProjectDomain.Dtos
         public string ShoppingAddress { get; set; } = null!;
         public string OrderNote { get; set; }
 
+        // 🆕 Location
+        public double? Latitude { get; set; }
+        public double? Longitude { get; set; }
+        public string? LocationAddress { get; set; }
+        public string? DeliveryInstructions { get; set; }
+
         public List<CreateOrderItemDto> Items { get; set; } = new();
     }
     public class CreateOrderItemDto
@@ -70,6 +76,10 @@ namespace GraduationProjectDomain.Dtos
 
         public DateTime? UpdatedAt { get; set; }
 
+        public double? Latitude { get; set; }
+        public double? Longitude { get; set; }
+        public string? LocationAddress { get; set; }
+        public string? DeliveryInstructions { get; set; }
         // اختياري: يمكن إرفاق الـ Order Items عند الحاجة
         public List<OrderItemDto>? OrderItems { get; set; } = new();
     }

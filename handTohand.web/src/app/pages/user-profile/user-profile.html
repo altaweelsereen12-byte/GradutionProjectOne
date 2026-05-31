@@ -1,660 +1,577 @@
+<!-- ══════════ Loader ══════════ -->
 <div *ngIf="isLoadingSearch" class="loader-overlay">
   <nz-spin nzSize="large"></nz-spin>
 </div>
-<div class="hero">
-  <div class="container">
-    <div class="row justify-content-between">
-      <div class="col-lg-5">
-        <div class="intro-excerpt">
-          <h1>
-            <img src="assets/images/pf1.png" class="img-fluid" />
-          </h1>
-         
-        </div>
+
+<!-- ══════════ Hero ══════════ -->
+<div class="profile-hero">
+  <div class="hero-inner">
+    <div class="hero-avatar">
+      {{ (user?.firstName || 'U').charAt(0).toUpperCase() }}
+    </div>
+    <div class="hero-text">
+      <h2>{{ user?.firstName }} {{ user?.lastName }}</h2>
+      <p>{{ user?.email }}</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">{{ totalCount }}</span>
+        <span class="stat-label">Orders</span>
       </div>
-      <div class="col-lg-7">
-        <div class="hero-img-wrap">
-          <img src="assets/images/pf.png" class="img-fluid" width="500" height="500" />
-        </div>
+      <div class="stat">
+        <span class="stat-num">{{ (favService.favorites$ | async)?.length || 0 }}</span>
+        <span class="stat-label">Favorites</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">{{ myServices.length }}</span>
+        <span class="stat-label">Services</span>
       </div>
     </div>
   </div>
 </div>
 
-<div class="untree_co-section product-section before-footer-section">
-  <!-- profile.component.html -->
-  <div class="profile-container">
+<!-- ══════════ Main Layout ══════════ -->
+<div class="profile-layout">
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-      <h4 class="sidebar-title">My Account</h4>
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span>My Account</span>
+      <small>Manage your profile</small>
+    </div>
 
-      <div class="sidebar-item"
-           [class.active]="activeTab === 'profile'"
-           (click)="activeTab = 'profile'">
-        Profile Details
+    <div class="nav-item" [class.active]="activeTab === 'profile'" (click)="activeTab = 'profile'">
+      <span class="nav-icon">👤</span> Profile
+    </div>
+
+    <div class="nav-item" [class.active]="activeTab === 'orders'" (click)="activeTab = 'orders'">
+      <span class="nav-icon">📦</span> Orders
+      <span class="nav-badge" *ngIf="totalCount">{{ totalCount }}</span>
+    </div>
+
+    <div class="nav-item" [class.active]="activeTab === 'favorites'" (click)="activeTab = 'favorites'">
+      <span class="nav-icon">❤️</span> Favorites
+      <span class="nav-badge" *ngIf="(favService.favorites$ | async)?.length">
+        {{ (favService.favorites$ | async)?.length }}
+      </span>
+    </div>
+
+    <div class="nav-item" [class.active]="activeTab === 'services'" (click)="activeTab = 'services'; loadMyServices()">
+      <span class="nav-icon">🔧</span> My Services
+    </div>
+  </aside>
+
+  <!-- ── Content ── -->
+  <section class="content-panel">
+
+    <!-- ════════════ PROFILE TAB ════════════ -->
+    <div *ngIf="activeTab === 'profile'" class="panel-card">
+      <div class="panel-head">
+        <h5>Profile Information</h5>
+        <button class="btn-sage" (click)="openEditModal()">✏️ Edit Profile</button>
       </div>
-
-      <div class="sidebar-item"
-           [class.active]="activeTab === 'orders'"
-           (click)="activeTab = 'orders'">
-        Orders
-      </div>
-      <div class="sidebar-item"
-           [class.active]="activeTab === 'favorites'"
-           (click)="activeTab = 'favorites'">
-        <svg viewBox="0 0 24 24" width="14" height="14" style="margin-left:6px; vertical-align:middle">
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5
-            2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09
-            C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5
-            c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
-                fill="#e53e3e" stroke="#e53e3e" stroke-width="1" />
-        </svg>
-        Favorites
-        <span class="fav-count-badge" *ngIf="(favService.favorites$ | async)?.length">
-          {{ (favService.favorites$ | async)?.length }}
-        </span>
-      </div>
-      <div class="sidebar-item"
-           [class.active]="activeTab === 'services'"
-           (click)="activeTab = 'services'; loadMyServices()">
-        🔧 My Services
-      </div>
-    </aside>
-
-
-
-    <!-- CONTENT -->
-    <section class="content">
-
-      <!-- PROFILE -->
-      <div *ngIf="activeTab === 'profile'" class="card-elegant">
-        <div class="card-header-elegant">
-          <h5>Profile Information</h5>
-          <button class="btn btn-primary btn-sm" (click)="openEditModal()">
-            Edit
-          </button>
-        </div>
-
-        <div class="card-body-elegant">
-
-          <div class="info-row">
-            <span>Full Name</span>
-            <p>{{ user?.firstName }} {{user?.lastName}}</p>
+      <div class="panel-body">
+        <div class="info-grid">
+          <div class="info-cell">
+            <div class="info-label">Full Name</div>
+            <p class="info-value">{{ user?.firstName }} {{ user?.lastName }}</p>
           </div>
-          <div class="info-row">
-            <span>Name</span>
-            <p>{{ user?.username }}</p>
+          <div class="info-cell">
+            <div class="info-label">Username</div>
+            <p class="info-value">{{ user?.username }}</p>
           </div>
-
-          <div class="info-row">
-            <span>Email</span>
-            <p>{{ user?.email }}</p>
+          <div class="info-cell">
+            <div class="info-label">Email Address</div>
+            <p class="info-value">{{ user?.email }}</p>
           </div>
-
-          <div class="info-row">
-            <span>Phone</span>
-            <p>{{ user?.mobileNumber }}</p>
+          <div class="info-cell">
+            <div class="info-label">Phone Number</div>
+            <p class="info-value">{{ user?.mobileNumber || '—' }}</p>
           </div>
-
-          <div class="info-row">
-            <span>Address</span>
-            <p>{{ user?.address }}</p>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- ORDERS -->
-      <div *ngIf="activeTab === 'orders'" class="card-elegant">
-        <div class="card-header-elegant">
-          <h5>Order History</h5>
-        </div>
-
-        <div class="card-body-elegant">
-
-          <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-              <thead class="table-light">
-                <tr>
-                  <th>#</th>
-                  <th>Order No</th>
-                  <th>User</th>
-                  <th>Total</th>
-                  <th>Status</th>
-                  <th>Date</th>
-
-                  <th class="text-center">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let order of orders; let i = index">
-                  <td>{{ i + 1 }}</td>
-                  <td>{{ order.orderNumber }}</td>
-                  <td>{{ order.userName }}</td>
-                  <td>{{ order.totalAmount | currency }}</td>
-                  <td>
-                    <span class="badge"
-                          [ngClass]="{
-                        'bg-warning': order.status === 1,
-                        'bg-dark': order.status === 2,
-                        'bg-info': order.status === 3,
-                        'bg-primary': order.status === 4,
-                        'bg-danger': order.status === 5
-                      }">
-                      {{ getStatusText(order.status) }}
-                    </span>
-                  </td>
-                  <td>{{ order.createdAt | date:'short' }}</td>
-
-                  <td class="text-center">
-                    <button class="btn btn-link m-2" (click)="openItemsModal(order.id,order)">
-                      <i class="fa fa-eye"></i>
-                    </button>
-                    <button class="btn btn-link m-2" (click)="openInvoiceModal(order)" *ngIf="order.status != 5">
-                      <i class="fa fa-receipt"></i>
-                    </button>
-
-
-
-                    <button class="btn btn-danger m-2" (click)="changeStatus(order.id, 5)" *ngIf="order.status!=4 && order.status!=5">
-                      Cancel
-                    </button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <!-- Pagination -->
-          <nav class="mt-3">
-            <ul class="pagination justify-content-center">
-              <li class="page-item" [class.disabled]="page === 1">
-                <a class="page-link" (click)="onPageChange(page - 1)">Previous</a>
-              </li>
-              <li class="page-item" *ngFor="let p of [].constructor(Math.ceil(totalCount / pageSize)); let i = index"
-                  [class.active]="page === i + 1">
-                <a class="page-link" (click)="onPageChange(i + 1)">{{ i + 1 }}</a>
-              </li>
-              <li class="page-item" [class.disabled]="page === Math.ceil(totalCount / pageSize)">
-                <a class="page-link" (click)="onPageChange(page + 1)">Next</a>
-              </li>
-            </ul>
-          </nav>
-        </div>
-      </div>
-
-
-
-      <!-- في الـ sidebar أضف بعد Orders -->
-      <!-- في الـ content section أضف بعد ORDERS -->
-      <div *ngIf="activeTab === 'favorites'" class="card-elegant">
-
-        <div class="card-header-elegant">
-          <h5>My Favorites</h5>
-          <span class="badge"
-                style="background:#e53e3e; color:#fff; border-radius:20px; padding:4px 10px; font-size:12px">
-            {{ (favService.favorites$ | async)?.length || 0 }} items
-          </span>
-        </div>
-
-        <div class="card-body-elegant">
-
-          <!-- Loader -->
-          <div *ngIf="isFavLoading" class="text-center py-5">
-            <nz-spin nzSize="large"></nz-spin>
-          </div>
-
-          <!-- Empty state -->
-          <div *ngIf="!isFavLoading && (favService.favorites$ | async)?.length === 0"
-               class="fav-empty">
-            <svg viewBox="0 0 24 24" width="64" height="64">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5
-                 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09
-                 C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5
-                 c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
-                    fill="none" stroke="#ddd" stroke-width="1.5" />
-            </svg>
-            <p>No favorites yet</p>
-            <a routerLink="/shop" class="btn btn-outline-dark btn-sm">Browse Products</a>
-          </div>
-
-          <!-- Grid -->
-          <div *ngIf="!isFavLoading && (favService.favorites$ | async)?.length! > 0"
-               class="row g-3">
-
-            <div class="col-6 col-md-4"
-                 *ngFor="let product of (favService.favorites$ | async)">
-
-              <div class="fav-profile-card">
-
-                <!-- Remove -->
-                <button class="fav-profile-remove"
-                        (click)="removeFavorite(product.productId)"
-                        title="Remove">
-                  <svg viewBox="0 0 24 24" width="12" height="12">
-                    <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                    <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                  </svg>
-                </button>
-
-                <a routerLink="/productDetails/{{ product.productId }}" class="fav-profile-link">
-
-                  <div class="fav-profile-img-wrap">
-                    <img [src]="getImageUrl(product.images[0]?.imageUrl)"
-                         [alt]="product.name"
-                         class="fav-profile-img" />
-                  </div>
-
-                  <div class="fav-profile-info">
-                    <p class="fav-profile-name">{{ product.name }}</p>
-                    <small class="fav-profile-sub text-muted">
-                      {{ product.subProductResult?.mainProduct?.name }} / {{ product.subProductResult?.name }}
-                    </small>
-                    <strong class="fav-profile-price">${{ product.basePrice }}</strong>
-                  </div>
-
-                </a>
-
-              </div>
-            </div>
-
+          <div class="info-cell" style="grid-column: 1 / -1">
+            <div class="info-label">Address</div>
+            <p class="info-value">{{ user?.address || '—' }}</p>
           </div>
         </div>
-      </div>
-
-
-      <div *ngIf="activeTab === 'services'" class="card-elegant">
-
-        <div class="card-header-elegant">
-          <h5>My Services</h5>
-          <button class="btn btn-primary btn-sm" (click)="openAddServiceModal()">
-            + Add Service
-          </button>
-        </div>
-
-        <div class="card-body-elegant">
-
-          <!-- Loader -->
-          <div *ngIf="isServicesLoading" class="text-center py-5">
-            <nz-spin nzSize="large"></nz-spin>
-          </div>
-
-          <!-- Empty -->
-          <div *ngIf="!isServicesLoading && myServices.length === 0"
-               class="fav-empty">
-            <span style="font-size:48px">🔧</span>
-            <p>You haven't added any services yet</p>
-            <button class="btn btn-outline-dark btn-sm"
-                    (click)="openAddServiceModal()">
-              Add Your First Service
-            </button>
-          </div>
-
-          <!-- Grid — نفس شكل favorites -->
-          <div *ngIf="!isServicesLoading && myServices.length > 0"
-               class="row g-3">
-
-            <div class="col-6 col-md-4"
-                 *ngFor="let s of myServices">
-
-              <div class="fav-profile-card">
-
-                <!-- زر الحذف — نفس favorites -->
-                <button class="fav-profile-remove"
-                        (click)="deleteService(s.id)"
-                        title="Delete">
-                  <svg viewBox="0 0 24 24" width="12" height="12">
-                    <line x1="18" y1="6" x2="6" y2="18"
-                          stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                    <line x1="6" y1="6" x2="18" y2="18"
-                          stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                  </svg>
-                </button>
-
-                <a [routerLink]="['/services', s.id]" class="fav-profile-link">
-
-                  <div class="fav-profile-img-wrap">
-                    <img *ngIf="s.imageUrl"
-                         [src]="s.imageUrl"
-                         [alt]="s.title"
-                         class="fav-profile-img" />
-                    <span *ngIf="!s.imageUrl"
-                          style="font-size:36px; display:flex;
-                           align-items:center; justify-content:center;
-                           height:100%">🔧</span>
-                  </div>
-
-                  <div class="fav-profile-info">
-                    <p class="fav-profile-name">{{ s.title }}</p>
-                    <small class="fav-profile-sub text-muted">{{ s.category }}</small>
-                    <strong class="fav-profile-price">{{ s.price }} JD</strong>
-                  </div>
-
-                </a>
-
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-
-      <!-- ══════════════════════════════════════════════════
-       MODAL إضافة خدمة — نفس نمط modal الـ profile
-  ══════════════════════════════════════════════════ -->
-      <div class="modal fade show d-block" *ngIf="showAddServiceModal">
-        <div class="modal-dialog modal-dialog-centered">
-          <div class="modal-content modal-elegant">
-
-            <div class="modal-header">
-              <h5>Add New Service</h5>
-              <button type="button" class="btn-close"
-                      (click)="closeAddServiceModal()"></button>
-            </div>
-
-            <div class="modal-body">
-
-              <div class="mb-3">
-                <label>Title *</label>
-                <input class="form-control" name="serviceForm.title"
-                       [(ngModel)]="serviceForm.title"
-                       placeholder="e.g. Electrical Repair" />
-              </div>
-
-              <div class="mb-3">
-                <label>Description *</label>
-                <textarea class="form-control"
-                          [(ngModel)]="serviceForm.description"
-                          rows="3" name="serviceForm.description"
-                          placeholder="Describe what you offer..."></textarea>
-              </div>
-
-              <div class="mb-3">
-                <label>Category *</label>
-                <select class="form-select" [(ngModel)]="serviceForm.category" name="serviceForm.category">
-                  <option value="">Select category</option>
-                  <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
-                </select>
-              </div>
-
-              <div class="mb-3">
-                <label>Price (JD) *</label>
-                <input class="form-control"
-                       type="number" name="serviceForm.price"
-                       [(ngModel)]="serviceForm.price"
-                       min="0" />
-              </div>
-
-              <div class="mb-3">
-                <label>Image URL (optional)</label>
-                <input class="form-control" name="serviceForm.imageUrl"
-                       [(ngModel)]="serviceForm.imageUrl"
-                       placeholder="https://..." />
-              </div>
-
-              <div class="alert alert-danger" *ngIf="serviceError">{{ serviceError }}</div>
-              <div class="alert alert-success" *ngIf="serviceSuccess">{{ serviceSuccess }}</div>
-
-            </div>
-
-            <div class="modal-footer">
-              <button class="btn btn-light"
-                      type="button"
-                      (click)="closeAddServiceModal()">
-                Cancel
-              </button>
-              <button class="btn btn-primary"
-                      [disabled]="serviceLoading || !serviceForm.title ||
-                            !serviceForm.description || !serviceForm.category"
-                      (click)="submitService()">
-                <span *ngIf="serviceLoading"
-                      class="spinner-border spinner-border-sm me-2"></span>
-                Save
-              </button>
-            </div>
-
-          </div>
-        </div>
-      </div>
-
-    </section>
-  </div>
-
-  <!-- MODAL -->
-  <div class="modal fade show d-block" *ngIf="showModal">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content modal-elegant">
-
-        <form (ngSubmit)="saveProfile()" #editForm="ngForm">
-
-          <div class="modal-header">
-            <h5>Edit Profile</h5>
-            <button type="button" class="btn-close" (click)="closeModal()"></button>
-          </div>
-
-          <div class="modal-body">
-            <div class="mb-3">
-              <label>Name</label>
-              <input class="form-control"
-                     name="username"
-                     [(ngModel)]="editUser.username"
-                     required disabled/>
-            </div>
-
-            <div class="mb-3">
-              <label>Email</label>
-              <input class="form-control"
-                     name="email"
-                     [(ngModel)]="editUser.email"
-                     required />
-            </div>
-
-            <div class="mb-3">
-              <label>Phone</label>
-              <input class="form-control"
-                     name="mobileNumber"
-                     type="tel"
-                     pattern="[0-9]{0,15}"     
-              inputmode="numeric"       
-              maxlength="15"
-              placeholder="Enter mobile number"
-              [(ngModel)]="editUser.mobileNumber"reqired />
-
-            </div>
-            <div class="mb-3">
-              <label>Address</label>
-              <input class="form-control"
-                     name="address"
-                     [(ngModel)]="editUser.address" />
-            </div>
-          </div>
-
-          <div class="modal-footer">
-            <button class="btn btn-light" type="button" (click)="closeModal()">
-              Cancel
-            </button>
-            <button class="btn btn-primary" type="submit" [disabled]="editForm.invalid">
-              Save
-            </button>
-          </div>
-
-        </form>
-
       </div>
     </div>
-  </div>
 
-  <div class="modal-backdrop fade show" *ngIf="showModal"></div>
+    <!-- ════════════ ORDERS TAB ════════════ -->
+    <div *ngIf="activeTab === 'orders'" class="panel-card">
+      <div class="panel-head">
+        <h5>Order History</h5>
+        <span style="font-size:13px; color:var(--muted)">{{ totalCount }} orders</span>
+      </div>
+      <div class="panel-body" style="padding:0">
 
-
-
-
-
-  <!-- Modal for Order Items -->
-  <div class="modal fade show" tabindex="-1" [style.display]="showItemsModal ? 'block' : 'none'">
-    <div class="modal-dialog modal-lg modal-dialog-scrollable">
-      <div class="modal-content shadow-sm">
-        <div class="modal-header bg-white text-dark">
-          <h5 class="modal-title">Order Items</h5>
-          <button type="button" class="btn-close btn-close-white" (click)="closeItemsModal()"></button>
-        </div>
-        <div class="modal-body">
-          <div class="row">
-            <div class="card-body-elegant">
-
-              <div class="info-row">
-                <span>Country</span>
-                <p>Jordan</p>
-              </div>
-              <div class="info-row">
-                <span>state</span>
-                <p>{{ selectedOrderForOrder?.state }}</p>
-              </div>
-
-              <div class="info-row">
-                <span>Postal</span>
-                <p>{{ selectedOrderForOrder?.postal }}</p>
-              </div>
-
-              <div class="info-row">
-                <span>Currency</span>
-                <p>JD</p>
-              </div>
-
-              <div class="info-row">
-                <span>Address</span>
-                <p>{{ selectedOrderForOrder?.shoppingAddress }}</p>
-              </div>
-              <div class="info-row">
-                <span>Order Note</span>
-                <p>{{ selectedOrderForOrder?.orderNote }}</p>
-              </div>
-
-       
-              <div class="info-row">
-                <span>cancelled At</span>
-                <p>{{selectedOrderForOrder?.cancelledAt | date:'short'}}</p>
-              </div>
-
-              <div class="info-row">
-                <span>cancelled By</span>
-                <p>{{selectedOrderForOrder?.cancelledBy }}</p>
-              </div>
-
-              <div class="info-row">
-                <span>cancel Reason</span>
-                <p>{{ selectedOrderForOrder?.cancelReason }}</p>
-              </div>
-           
-            </div>
-          </div>
-          <table class="table table-sm table-striped align-middle mb-0">
-            <thead class="table-light">
+        <div class="orders-table-wrap">
+          <table class="orders-table">
+            <thead>
               <tr>
-                <th>Product</th>
-                <th>Option</th>
-                <th>Qty</th>
-                <th>Unit Price</th>
-                <th>SubTotal</th>
+                <th>#</th>
+                <th>Order No.</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th style="text-align:center">Actions</th>
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let item of selectedOrderItems">
-                <td>{{ item.productName }}</td>
-                <td>
-                  <ul *ngIf="item.productVariant?.variantOptions?.length > 0">
-                    <li *ngFor="let vo of item.productVariant.variantOptions">
-                      {{ vo.optionValue.value }}
-                    </li>
-                  </ul>
-                  <span *ngIf="!item.productVariant?.variantOptions?.length">-</span>
+              <tr *ngFor="let order of orders; let i = index">
+                <td style="color:var(--muted); font-size:12px">{{ (page-1)*pageSize + i + 1 }}</td>
+                <td style="font-family:'DM Sans',sans-serif; font-size:12px; color:var(--muted)">
+                  #{{ order.orderNumber | slice:0:8 }}…
                 </td>
-                <td>{{ item.quantity }}</td>
-                <td>{{ item.unitPrice | currency }}</td>
-                <td>{{ item.subTotal | currency }}</td>
+                <td style="font-weight:700; color:var(--ink)">{{ order.totalAmount | currency:'JOD ' }}</td>
+                <td>
+                  <span class="status-badge"
+                        [ngClass]="{
+                      'pending':    order.status === 1,
+                      'processing': order.status === 2,
+                      'shipped':    order.status === 3,
+                      'delivered':  order.status === 4,
+                      'cancelled':  order.status === 5
+                    }">
+                    {{ getStatusText(order.status) }}
+                  </span>
+                </td>
+                <td style="font-size:12.5px; color:var(--muted)">
+                  {{ order.createdAt | date:'MMM d, y' }}
+                </td>
+                <td style="text-align:center; white-space:nowrap">
+                  <!-- View Details -->
+                  <button class="action-btn" title="View details"
+                          (click)="openItemsModal(order.id, order)">
+                    👁
+                  </button>
+                  <!-- Invoice -->
+                  <button class="action-btn" title="Invoice"
+                          *ngIf="order.status !== 5"
+                          (click)="openInvoiceModal(order)">
+                    🧾
+                  </button>
+                  <!-- Cancel -->
+                  <button class="action-btn danger" title="Cancel order"
+                          *ngIf="order.status !== 4 && order.status !== 5"
+                          (click)="changeStatus(order.id, 5)"
+                          style="color:#dc3545">
+                    ✕
+                  </button>
+                </td>
               </tr>
             </tbody>
           </table>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" (click)="closeItemsModal()">Close</button>
+
+        <!-- Pagination -->
+        <div class="custom-pagination" style="padding:20px 28px">
+          <button class="pg-btn" (click)="onPageChange(page - 1)" [disabled]="page === 1">‹ Prev</button>
+          <button class="pg-btn"
+                  *ngFor="let p of [].constructor(Math.ceil(totalCount / pageSize)); let i = index"
+                  [class.active]="page === i + 1"
+                  (click)="onPageChange(i + 1)">
+            {{ i + 1 }}
+          </button>
+          <button class="pg-btn" (click)="onPageChange(page + 1)"
+                  [disabled]="page === Math.ceil(totalCount / pageSize)">
+            Next ›
+          </button>
         </div>
       </div>
     </div>
-  </div>
-  <div class="modal-backdrop fade show" *ngIf="showItemsModal"></div>
 
-  <!-- Modal for Invoice -->
-  <div class="modal fade show" tabindex="-1" [style.display]="showInvoiceModal ? 'block' : 'none'">
-    <div class="modal-dialog modal-xl modal-dialog-scrollable">
-      <div class="modal-content shadow-sm">
-        <div class="modal-header bg-white text-dark d-flex justify-content-between align-items-center">
-          <h5 class="modal-title">فاتورة الطلب #{{ selectedOrderForInvoice?.orderNumber }}</h5>
-          <button type="button" class="btn-close btn-close-white" (click)="closeInvoiceModal()"></button>
+    <!-- ════════════ FAVORITES TAB ════════════ -->
+    <div *ngIf="activeTab === 'favorites'" class="panel-card">
+      <div class="panel-head">
+        <h5>My Favorites</h5>
+        <span style="background:#fee2e2; color:#991b1b; border-radius:20px; padding:4px 12px; font-size:12px; font-weight:600">
+          {{ (favService.favorites$ | async)?.length || 0 }} items
+        </span>
+      </div>
+      <div class="panel-body">
+        <div *ngIf="isFavLoading" class="fav-empty"><nz-spin nzSize="large"></nz-spin></div>
+
+        <div *ngIf="!isFavLoading && (favService.favorites$ | async)?.length === 0" class="fav-empty">
+          <span class="empty-icon">🤍</span>
+          <p>No favorites yet</p>
+          <a routerLink="/shop" class="btn-outline-sage" style="text-decoration:none">Browse Products</a>
         </div>
-        <div class="modal-body">
-          <div *ngIf="selectedOrderForInvoice" class="invoice-container">
-            <!-- Watermark -->
-            <div class="invoice-watermark">
-              <img src="assets/images/p7.png" alt="Logo" />
-            </div>
 
-            <div class="invoice-header d-flex justify-content-between align-items-center">
-              <img src="assets/images/logo1.png" alt="Logo" class="invoice-logo" />
-              <div class="invoice-info text-end">
-                <div>رقم الطلب: {{ selectedOrderForInvoice?.orderNumber }}</div>
-                <div>التاريخ: {{ selectedOrderForInvoice?.createdAt | date:'short' }}</div>
-                <div>العميل: {{ selectedOrderForInvoice?.userName }}</div>
+        <div *ngIf="!isFavLoading && (favService.favorites$ | async)?.length! > 0" class="fav-grid">
+          <div class="fav-card" *ngFor="let product of (favService.favorites$ | async)">
+            <button class="fav-remove" (click)="removeFavorite(product.productId)">✕</button>
+            <a [routerLink]="['/productDetails', product.productId]" style="text-decoration:none">
+              <img [src]="getImageUrl(product.images[0]?.imageUrl)" [alt]="product.name" class="fav-img" />
+              <div class="fav-info">
+                <p class="fav-name">{{ product.name }}</p>
+                <small class="fav-sub">{{ product.subProductResult?.name }}</small>
+                <strong class="fav-price">${{ product.basePrice }}</strong>
               </div>
-            </div>
-
-            <div class="invoice-body">
-              <table class="table table-bordered">
-                <thead class="table-light">
-                  <tr>
-                    <th>#</th>
-                    <th>المنتج</th>
-                    <th>الخيارات</th>
-                    <th>الكمية</th>
-                    <th>سعر الوحدة</th>
-                    <th>الإجمالي</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr *ngFor="let item of selectedOrderItems; let i = index">
-                    <td>{{ i + 1 }}</td>
-                    <td>{{ item.productName }}</td>
-                    <td>
-                      <ul *ngIf="item.productVariant?.variantOptions?.length > 0">
-                        <li *ngFor="let vo of item.productVariant.variantOptions">
-                          {{ vo.optionValue.value }}
-                        </li>
-                      </ul>
-                      <span *ngIf="!item.productVariant?.variantOptions?.length">-</span>
-                    </td>
-                    <td>{{ item.quantity }}</td>
-                    <td>{{ item.unitPrice | currency }}</td>
-                    <td>{{ item.subTotal | currency }}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="invoice-footer text-end">
-              <div>الإجمالي: {{ selectedOrderForInvoice.totalAmount | currency }}</div>
-              <div *ngIf="selectedOrderForInvoice.discount">الخصم: {{ selectedOrderForInvoice.discount | currency }}</div>
-              <div *ngIf="selectedOrderForInvoice.tax">الضريبة: {{ selectedOrderForInvoice.tax | currency }}</div>
-              <div class="grand-total">المجموع النهائي: {{ selectedOrderForInvoice.totalAmount + (selectedOrderForInvoice.tax || 0) - (selectedOrderForInvoice.discount || 0) | currency }}</div>
-            </div>
+            </a>
           </div>
         </div>
-        <div class="modal-footer">
-          <button class="btn btn-secondary" (click)="closeInvoiceModal()">إغلاق</button>
+      </div>
+    </div>
+
+    <!-- ════════════ SERVICES TAB ════════════ -->
+    <div *ngIf="activeTab === 'services'" class="panel-card">
+      <div class="panel-head">
+        <h5>My Services</h5>
+        <button class="btn-sage" (click)="openAddServiceModal()">+ Add Service</button>
+      </div>
+      <div class="panel-body">
+        <div *ngIf="isServicesLoading" class="fav-empty"><nz-spin nzSize="large"></nz-spin></div>
+
+        <div *ngIf="!isServicesLoading && myServices.length === 0" class="fav-empty">
+          <span class="empty-icon">🔧</span>
+          <p>No services added yet</p>
+          <button class="btn-outline-sage" (click)="openAddServiceModal()">Add Your First Service</button>
+        </div>
+
+        <div *ngIf="!isServicesLoading && myServices.length > 0" class="service-grid">
+          <div class="service-card" *ngFor="let s of myServices">
+            <button class="svc-delete" (click)="deleteService(s.id); $event.stopPropagation()">✕</button>
+            <a [routerLink]="['/services', s.id]" style="text-decoration:none">
+              <img *ngIf="s.imageUrl" [src]="s.imageUrl" [alt]="s.title" class="svc-img" />
+              <div *ngIf="!s.imageUrl" class="svc-placeholder">🔧</div>
+              <div class="svc-info">
+                <p class="svc-name">{{ s.title }}</p>
+                <small class="svc-cat">{{ s.category }}</small>
+                <strong class="svc-price">{{ s.price }} JD</strong>
+              </div>
+            </a>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-  <div class="modal-backdrop fade show" *ngIf="showInvoiceModal"></div>
 
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MODAL — Edit Profile
+═══════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <div class="modal-head">
+      <h5>Edit Profile</h5>
+      <button class="close-btn" (click)="closeModal()">✕</button>
+    </div>
+    <form (ngSubmit)="saveProfile()" #editForm="ngForm">
+      <div class="modal-content-body">
+        <div class="field-group">
+          <label>Username</label>
+          <input class="form-control" name="username" [(ngModel)]="editUser.username" disabled />
+        </div>
+        <div class="field-group">
+          <label>Email Address</label>
+          <input class="form-control" name="email" [(ngModel)]="editUser.email" required />
+        </div>
+        <div class="field-group">
+          <label>Phone Number</label>
+          <input class="form-control" name="mobileNumber" type="tel"
+                 pattern="[0-9]{0,15}" inputmode="numeric" maxlength="15"
+                 placeholder="Enter mobile number"
+                 [(ngModel)]="editUser.mobileNumber" />
+        </div>
+        <div class="field-group">
+          <label>Address</label>
+          <input class="form-control" name="address" [(ngModel)]="editUser.address"
+                 placeholder="Your address" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-ghost" type="button" (click)="closeModal()">Cancel</button>
+        <button class="btn-sage" type="submit" [disabled]="editForm.invalid">Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MODAL — Order Details + Items
+═══════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" *ngIf="showItemsModal" (click)="closeItemsModal()">
+  <div class="modal-box modal-lg" (click)="$event.stopPropagation()">
+
+    <div class="modal-head">
+      <h5>Order Details</h5>
+      <button class="close-btn" (click)="closeItemsModal()">✕</button>
+    </div>
+
+    <div class="modal-content-body">
+
+      <!-- Status banner -->
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px">
+        <span class="status-badge"
+              [ngClass]="{
+            'pending':    selectedOrderForOrder?.status === 1,
+            'processing': selectedOrderForOrder?.status === 2,
+            'shipped':    selectedOrderForOrder?.status === 3,
+            'delivered':  selectedOrderForOrder?.status === 4,
+            'cancelled':  selectedOrderForOrder?.status === 5
+          }">
+          {{ getStatusText(selectedOrderForOrder?.status) }}
+        </span>
+        <span style="font-size:12px; color:var(--muted)">
+          📅 {{ selectedOrderForOrder?.createdAt | date:'MMMM d, y' }}
+        </span>
+      </div>
+
+      <!-- Order info chips -->
+      <div class="order-detail-grid">
+        <div class="detail-chip">
+          <div class="chip-label">Country</div>
+          <p class="chip-value">🇯🇴 Jordan</p>
+        </div>
+        <div class="detail-chip">
+          <div class="chip-label">State / Region</div>
+          <p class="chip-value">{{ selectedOrderForOrder?.state || '—' }}</p>
+        </div>
+        <div class="detail-chip">
+          <div class="chip-label">Postal Code</div>
+          <p class="chip-value">{{ selectedOrderForOrder?.postal || '—' }}</p>
+        </div>
+        <div class="detail-chip">
+          <div class="chip-label">Currency</div>
+          <p class="chip-value">🪙 Jordanian Dinar (JD)</p>
+        </div>
+        <div class="detail-chip full-width">
+          <div class="chip-label">Shipping Address</div>
+          <p class="chip-value">📍 {{ selectedOrderForOrder?.shoppingAddress || '—' }}</p>
+        </div>
+
+        <!-- Location pin if available -->
+        <div class="detail-chip full-width"
+             *ngIf="selectedOrderForOrder?.locationAddress">
+          <div class="chip-label">📌 Pinned Delivery Location</div>
+          <p class="chip-value">{{ selectedOrderForOrder?.locationAddress }}</p>
+          <a class="map-preview-link"
+             [href]="'https://www.openstreetmap.org/?mlat=' + selectedOrderForOrder.latitude + '&mlon=' + selectedOrderForOrder.longitude + '&zoom=16'"
+             target="_blank">
+            🗺 View on map →
+          </a>
+        </div>
+
+        <div class="detail-chip full-width"
+             *ngIf="selectedOrderForOrder?.deliveryInstructions">
+          <div class="chip-label">🗒 Delivery Instructions</div>
+          <p class="chip-value">{{ selectedOrderForOrder?.deliveryInstructions }}</p>
+        </div>
+
+        <div class="detail-chip full-width" *ngIf="selectedOrderForOrder?.orderNote">
+          <div class="chip-label">Order Note</div>
+          <p class="chip-value">{{ selectedOrderForOrder?.orderNote }}</p>
+        </div>
+
+        <!-- Cancellation info -->
+        <ng-container *ngIf="selectedOrderForOrder?.status === 5">
+          <div class="detail-chip cancelled-chip">
+            <div class="chip-label">Cancelled At</div>
+            <p class="chip-value">{{ selectedOrderForOrder?.cancelledAt | date:'short' }}</p>
+          </div>
+          <div class="detail-chip cancelled-chip">
+            <div class="chip-label">Cancelled By</div>
+            <p class="chip-value">{{ selectedOrderForOrder?.cancelledBy || '—' }}</p>
+          </div>
+          <div class="detail-chip cancelled-chip full-width">
+            <div class="chip-label">Cancellation Reason</div>
+            <p class="chip-value">{{ selectedOrderForOrder?.cancelReason || '—' }}</p>
+          </div>
+        </ng-container>
+      </div>
+
+      <!-- Items table -->
+      <div style="font-family:'Playfair Display',serif; font-size:16px; font-weight:600; color:var(--ink); margin-bottom:14px">
+        Items Ordered
+      </div>
+      <div style="overflow-x:auto; border-radius:10px; border:1px solid var(--border)">
+        <table class="items-table">
+          <thead>
+            <tr>
+              <th style="text-align:left">Product</th>
+              <th>Options</th>
+              <th>Qty</th>
+              <th>Unit Price</th>
+              <th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of selectedOrderItems">
+              <td style="font-weight:600">{{ item.productName }}</td>
+              <td style="text-align:center">
+                <span *ngFor="let vo of item.productVariant?.variantOptions"
+                      style="display:inline-block; background:var(--sage-light); color:var(--sage);
+                             border-radius:4px; padding:2px 7px; font-size:11px; margin:1px">
+                  {{ vo.optionValue.value }}
+                </span>
+                <span *ngIf="!item.productVariant?.variantOptions?.length"
+                      style="color:var(--muted)">—</span>
+              </td>
+              <td style="text-align:center; font-weight:600">{{ item.quantity }}</td>
+              <td style="text-align:center">{{ item.unitPrice | currency:'JOD ' }}</td>
+              <td style="text-align:center; font-weight:700; color:var(--sage)">
+                {{ item.subTotal | currency:'JOD ' }}
+              </td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4" style="text-align:right">Total</td>
+              <td style="text-align:center">
+                {{ selectedOrderForOrder?.totalAmount | currency:'JOD ' }}
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn-ghost" (click)="closeItemsModal()">Close</button>
+      <button class="btn-sage" *ngIf="selectedOrderForOrder?.status !== 5"
+              (click)="openInvoiceModal(selectedOrderForOrder); closeItemsModal()">
+        🧾 View Invoice
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MODAL — Invoice
+═══════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" *ngIf="showInvoiceModal" (click)="closeInvoiceModal()">
+  <div class="modal-box modal-xl" (click)="$event.stopPropagation()">
+
+    <div class="modal-head">
+      <h5>Invoice #{{ selectedOrderForInvoice?.orderNumber | slice:0:8 }}…</h5>
+      <div style="display:flex; gap:10px; align-items:center">
+        <button class="close-btn" (click)="closeInvoiceModal()">✕</button>
+      </div>
+    </div>
+
+    <div class="modal-content-body">
+      <div *ngIf="selectedOrderForInvoice" class="invoice-wrap">
+        <div class="invoice-wm">
+          <img src="assets/images/p7.png" alt="" />
+        </div>
+
+        <div class="invoice-top">
+          <img src="assets/images/logo1.png" alt="Logo" class="invoice-logo" />
+          <div class="invoice-meta">
+            <div><strong>Order No:</strong> {{ selectedOrderForInvoice?.orderNumber }}</div>
+            <div><strong>Date:</strong> {{ selectedOrderForInvoice?.createdAt | date:'MMMM d, y' }}</div>
+            <div><strong>Customer:</strong> {{ selectedOrderForInvoice?.userName }}</div>
+          </div>
+        </div>
+
+        <div class="invoice-divider"></div>
+
+        <table class="invoice-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th style="text-align:left">Product</th>
+              <th>Options</th>
+              <th>Qty</th>
+              <th>Unit Price</th>
+              <th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of selectedOrderItems; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td style="text-align:left; font-weight:600">{{ item.productName }}</td>
+              <td>
+                <span *ngFor="let vo of item.productVariant?.variantOptions"
+                      style="display:inline-block; background:var(--sage-light);
+                             color:var(--sage); border-radius:3px; padding:1px 6px; font-size:11px; margin:1px">
+                  {{ vo.optionValue.value }}
+                </span>
+                <span *ngIf="!item.productVariant?.variantOptions?.length">—</span>
+              </td>
+              <td>{{ item.quantity }}</td>
+              <td>{{ item.unitPrice | currency:'JOD ' }}</td>
+              <td style="font-weight:700; color:var(--sage)">{{ item.subTotal | currency:'JOD ' }}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="invoice-totals">
+          <div>Subtotal: {{ selectedOrderForInvoice.totalAmount | currency:'JOD ' }}</div>
+          <div *ngIf="selectedOrderForInvoice.discount">
+            Discount: −{{ selectedOrderForInvoice.discount | currency:'JOD ' }}
+          </div>
+          <div *ngIf="selectedOrderForInvoice.tax">
+            Tax: {{ selectedOrderForInvoice.tax | currency:'JOD ' }}
+          </div>
+          <div class="grand">
+            Grand Total:
+            {{
+ selectedOrderForInvoice.totalAmount
+               + (selectedOrderForInvoice.tax || 0)
+               - (selectedOrderForInvoice.discount || 0) | currency:'JOD '
+            }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn-ghost" (click)="closeInvoiceModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MODAL — Add Service
+═══════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" *ngIf="showAddServiceModal" (click)="closeAddServiceModal()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <div class="modal-head">
+      <h5>Add New Service</h5>
+      <button class="close-btn" (click)="closeAddServiceModal()">✕</button>
+    </div>
+    <div class="modal-content-body">
+      <div class="field-group">
+        <label>Title *</label>
+        <input class="form-control" [(ngModel)]="serviceForm.title" name="serviceTitle"
+               placeholder="e.g. Electrical Repair" />
+      </div>
+      <div class="field-group">
+        <label>Description *</label>
+        <textarea class="form-control" [(ngModel)]="serviceForm.description"
+                  name="serviceDesc" rows="3"
+                  placeholder="Describe what you offer…"></textarea>
+      </div>
+      <div class="field-group">
+        <label>Category *</label>
+        <select class="form-select form-control" [(ngModel)]="serviceForm.category" name="serviceCat">
+          <option value="">Select category</option>
+          <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>Price (JD) *</label>
+        <input class="form-control" type="number" [(ngModel)]="serviceForm.price"
+               name="servicePrice" min="0" />
+      </div>
+      <div class="field-group">
+        <label>Image URL <span style="color:var(--muted)">(optional)</span></label>
+        <input class="form-control" [(ngModel)]="serviceForm.imageUrl"
+               name="serviceImg" placeholder="https://…" />
+      </div>
+      <div class="alert alert-danger" *ngIf="serviceError">{{ serviceError }}</div>
+      <div class="alert alert-success" *ngIf="serviceSuccess">{{ serviceSuccess }}</div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" type="button" (click)="closeAddServiceModal()">Cancel</button>
+      <button class="btn-sage"
+              [disabled]="serviceLoading || !serviceForm.title || !serviceForm.description || !serviceForm.category"
+              (click)="submitService()">
+        <span *ngIf="serviceLoading" class="spinner-border spinner-border-sm me-2"></span>
+        Save Service
+      </button>
+    </div>
+  </div>
 </div>

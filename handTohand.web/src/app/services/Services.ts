@@ -31,6 +31,35 @@ export class AddToCartDto {
   notes?: string;
 }
 
+// src/app/model/service-comment.model.ts
+
+export interface ServiceReplyDto {
+  id: number;
+  userId: string;
+  userName: string;
+  content: string;
+  createdAt: string;
+}
+
+export interface ServiceCommentDto {
+  id: number;
+  userId: string;
+  userName: string;
+  content: string;
+  createdAt: string;
+  likesCount: number;
+  dislikesCount: number;
+  userReaction: boolean | null;  // true=liked, false=disliked, null=none
+  replies: ServiceReplyDto[];
+  // UI state (not from server)
+  showReplies?: boolean;
+}
+
+export interface ServiceRatingStatsDto {
+  averageStars: number;
+  totalRatings: number;
+  userStars: number;
+}
 @Injectable({ providedIn: 'root' })
 export class ServicesService {
 
