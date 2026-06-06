@@ -15,12 +15,14 @@ namespace GraduationProjectService.Services.OrderService
     {
         private readonly IRepository<Order> _orderRepository;
         private readonly IRepository<ProductVariant> _ProductVariantRepository;
+        private readonly IRepository<ServiceOffering> _serviceOfferingRepository;
         private readonly IRepository<CartItem> _CartItemRepository;
         private readonly IRepository<Cart> _CartRepository;
         private readonly IUnitOfWork _unitOfWork;
 
         public OrderService(IRepository<Order> orderRepository,
             IRepository<ProductVariant> ProductVariantRepository,
+            IRepository<ServiceOffering> serviceOfferingRepository,
             IRepository<CartItem> cartItemRepository,
             IRepository<Cart> cartRepository,
             IUnitOfWork unitOfWork)
@@ -30,6 +32,7 @@ namespace GraduationProjectService.Services.OrderService
             _CartItemRepository = cartItemRepository;
             _CartRepository = cartRepository;
             _unitOfWork = unitOfWork;
+            _serviceOfferingRepository = serviceOfferingRepository;
         }
 
 
@@ -37,20 +40,69 @@ namespace GraduationProjectService.Services.OrderService
         public async Task<CreateOrderResponseDto> CreateOrderAsync(CreateOrderRequestDto request)
         {
             if (request.Items == null || !request.Items.Any())
-                throw new Exception("Order must contain at least one item");
+                return new CreateOrderResponseDto
+                {
+                    Success = false,
+                    Message = "Order must contain at least one item",
+                };
 
-            // 1️⃣ جلب كل الـ Variants المطلوبة
-            var variantIds = request.Items.Select(i => i.ProductVariantId).ToList();
+            // ── 1️⃣ جلب Variants ──────────────────────────────────────────────
+            var variantIds = request.Items
+                .Where(i => i.ProductVariantId.HasValue)
+                .Select(i => i.ProductVariantId!.Value)
+                .ToList();
 
-            var variants = await _ProductVariantRepository.Query()
-                .Include(v => v.Product)
-                .Where(v => variantIds.Contains(v.Id))
-                .ToListAsync();
+            List<ProductVariant> variants = new();
 
-            if (variants.Count != variantIds.Count)
-                throw new Exception("One or more product variants not found");
+            if (variantIds.Any())
+            {
+                variants = await _ProductVariantRepository.Query()
+                    .Include(v => v.Product)
+                    .Where(v => variantIds.Contains(v.Id))
+                    .ToListAsync();
 
-            // 2️⃣ إنشاء Order
+                if (variants.Count != variantIds.Count)
+                    return new CreateOrderResponseDto
+                    {
+                        Success = false,
+                        Message = "One or more product variants not found",
+                    };
+            }
+
+            // ── 2️⃣ جلب ServiceOfferings ──────────────────────────────────────
+            var serviceIds = request.Items
+                .Where(i => i.serviceItem!=null && i.serviceItem.serviceOfferingId.HasValue)
+                .Select(i => i.serviceItem.serviceOfferingId!.Value)
+                .ToList();
+
+            List<ServiceOffering> serviceOfferings = new();
+
+            if (serviceIds.Any())
+            {
+                serviceOfferings = await _serviceOfferingRepository.Query()
+                    .Where(s => serviceIds.Contains(s.Id))
+                    .ToListAsync();
+
+                if (serviceOfferings.Count != serviceIds.Count)
+                    return new CreateOrderResponseDto
+                    {
+                        Success = false,
+                        Message = "One or more service offerings not found",
+                    };
+            }
+
+            // ── 3️⃣ التحقق إن كل item عنده على الأقل واحد ────────────────────
+            foreach (var item in request.Items)
+            {
+                if (!item.ProductVariantId.HasValue && (item.serviceItem!=null &&!item.serviceItem.serviceOfferingId.HasValue))
+                    return new CreateOrderResponseDto
+                    {
+                        Success = false,
+                        Message = "Each order item must have either a ProductVariantId or a ServiceOfferingId",
+                    };
+            }
+
+            // ── 4️⃣ إنشاء Order ───────────────────────────────────────────────
             var order = new Order
             {
                 OrderNumber = Guid.NewGuid(),
@@ -59,68 +111,97 @@ namespace GraduationProjectService.Services.OrderService
                 Postal = request.Postal,
                 OrderNote = request.OrderNote,
                 ShoppingAddress = request.ShoppingAddress,
+                Latitude = request.Latitude,
+                Longitude = request.Longitude,
+                LocationAddress = request.LocationAddress,
+                DeliveryInstructions = request.DeliveryInstructions,
                 OrderDate = DateOnly.FromDateTime(DateTime.UtcNow),
-                Currency = 1,//jd,
-                Status = 1, // Pending
-                PayMethod = 1,//cach on dellivery
+                Currency = 1,   // JD
+                Status = 1,   // Pending
+                PayMethod = 1,   // Cash on delivery
                 CreatedAt = DateTime.UtcNow
             };
 
             decimal totalAmount = 0;
 
-            // 3️⃣ إنشاء OrderItems
+            // ── 5️⃣ إنشاء OrderItems ──────────────────────────────────────────
             foreach (var item in request.Items)
             {
-                var variant = variants.First(v => v.Id == item.ProductVariantId);
-
-                if (variant.Quantity < item.Quantity)
-                    return new CreateOrderResponseDto
-                    {
-                        Success = false,
-                        Message = "Order Created Successfully",
-                      
-                    };
-                var subTotal = variant.Price * item.Quantity;
-
-                var orderItem = new OrderItem
+                // ── حالة المنتج ──────────────────────────────────────────────
+                if (item.ProductVariantId.HasValue)
                 {
-                    ProductVariantId = variant.Id,
-                    ProductName = variant.Product.Name,
-                    UnitPrice = variant.Price,
-                    Quantity = item.Quantity,
-                    SubTotal = subTotal
-                };
+                    var variant = variants.First(v => v.Id == item.ProductVariantId!.Value);
 
-                order.OrderItems.Add(orderItem);
+                    if (variant.Quantity < item.Quantity)
+                        return new CreateOrderResponseDto
+                        {
+                            Success = false,
+                            Message = $"Insufficient stock for product: {variant.Product.Name}",
+                        };
 
-                totalAmount += subTotal;
+                    var subTotal = variant.Price * (item.Quantity ?? 0);
 
-                // 4️⃣ خصم الكمية من المخزون
-                variant.Quantity -= item.Quantity;
+                    order.OrderItems.Add(new OrderItem
+                    {
+                        ProductVariantId = variant.Id,
+                        ServiceOfferingId = null,
+                        ProductName = variant.Product.Name,
+                        UnitPrice = variant.Price,
+                        Quantity = item.Quantity ?? 0,
+                        SubTotal = subTotal,
+                        Notes = item.Notes
+                    });
+
+                    variant.Quantity -= item.Quantity ?? 0;
+                    totalAmount += subTotal;
+                }
+
+                // ── حالة الخدمة (أو كلاهما: تُضاف كـ item ثاني منفصل) ───────
+                if (item.serviceItem!=null&&item.serviceItem.serviceOfferingId.HasValue)
+                {
+                    var service = serviceOfferings.FirstOrDefault(s => s.Id == item.serviceItem.serviceOfferingId!.Value);
+                    var subTotal = service.Price * (item.Quantity ?? 1);
+
+                    order.OrderItems.Add(new OrderItem
+                    {
+                        ProductVariantId = null,
+                        ServiceOfferingId = service.Id,
+                        ProductName = service.Title,
+                        UnitPrice = service.Price,
+                        Quantity = item.Quantity ?? 1,
+                        SubTotal = subTotal,
+                        Notes = item.Notes
+                    });
+
+                    totalAmount += subTotal;
+                }
             }
 
             order.TotalAmount = totalAmount;
 
-            // 5️⃣ حفظ كل شيء Transaction
-
+            // ── 6️⃣ إلغاء الكارت ─────────────────────────────────────────────
             try
             {
-                var cart = _CartRepository.Query().Where(x => x.UserId == request.UserId && x.IsActive).FirstOrDefault();
-      
+                var cart = _CartRepository.Query()
+                    .Where(x => x.UserId == request.UserId && x.IsActive)
+                    .FirstOrDefault();
+
                 if (cart != null)
+                {
                     cart.IsActive = false;
-                _CartRepository.Update(cart);
+                    _CartRepository.Update(cart);
+                }
             }
             catch (Exception ex)
             {
-                throw new Exception(ex.Message) ;
+                throw new Exception(ex.Message);
             }
 
+            // ── 7️⃣ الحفظ ─────────────────────────────────────────────────────
             _orderRepository.Add(order);
-
             await _unitOfWork.SaveChangesAsync();
 
-            // 6️⃣ Response
+            // ── 8️⃣ الرد ──────────────────────────────────────────────────────
             return new CreateOrderResponseDto
             {
                 Success = true,
@@ -130,7 +211,6 @@ namespace GraduationProjectService.Services.OrderService
                 TotalAmount = order.TotalAmount
             };
         }
-
         public async Task UpdateOrderStatusAsync(
     int orderId,
     UpdateOrderStatusDto request,

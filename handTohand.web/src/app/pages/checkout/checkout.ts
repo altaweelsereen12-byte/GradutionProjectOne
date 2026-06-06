@@ -298,6 +298,7 @@ export class Checkout implements OnInit, OnDestroy {
       next: (res: any) => {
         this.isLoadingSearch = false;
         this.cartItems = res.items || [];
+        console.log(this.cartItems)
         this.calculateSubtotal();
       },
       error: () => {

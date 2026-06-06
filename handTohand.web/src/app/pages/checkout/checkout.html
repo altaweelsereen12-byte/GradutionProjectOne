@@ -163,13 +163,13 @@
                 <tbody>
                   <tr *ngFor="let item of cartItems">
                     <td>
-                      {{ item.productVariant.product.name }}
+                      {{item.isService?item.serviceItem.title: item.productVariant?.product?.name }}
                       <strong class="mx-2">x</strong>
                       {{ item.quantity }}
-                      <div class="mt-1">
+                      <div class="mt-1" *ngIf="!item.isService">
                         <span *ngFor="let vo of item.productVariant.variantOptions"
                               class="badge bg-secondary me-1">
-                          {{ vo.optionValue.option?.name }}: {{ vo.optionValue.value }}
+                          {{ vo.optionValue.option?.name }}: {{ vo.optionValue?.value }}
                         </span>
                       </div>
                     </td>

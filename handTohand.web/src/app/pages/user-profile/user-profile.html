@@ -26,6 +26,11 @@
         <span class="stat-num">{{ myServices.length }}</span>
         <span class="stat-label">Services</span>
       </div>
+      <div class="stat">
+        <span class="stat-num">{{ serviceRequests.length }}</span>
+        <span class="stat-label">Requests</span>
+      </div>
+
     </div>
   </div>
 </div>
@@ -59,6 +64,15 @@
     <div class="nav-item" [class.active]="activeTab === 'services'" (click)="activeTab = 'services'; loadMyServices()">
       <span class="nav-icon">🔧</span> My Services
     </div>
+    <div class="nav-item"
+         [class.active]="activeTab === 'service-requests'"
+         (click)="activeTab = 'service-requests'; loadServiceRequests()">
+      <span class="nav-icon">📋</span> Service Requests
+      <span class="nav-badge" *ngIf="serviceRequests.length">
+        {{ pendingRequestsCount }}
+      </span>
+    </div>
+
   </aside>
 
   <!-- ── Content ── -->
@@ -245,6 +259,168 @@
       </div>
     </div>
 
+
+    <div *ngIf="activeTab === 'service-requests'" class="panel-card">
+
+      <div class="panel-head">
+        <h5>📋 Incoming Service Requests</h5>
+        <span class="req-count-pill">
+          {{ serviceRequests.length }} total •
+          <span style="color:#b45309">{{ pendingRequestsCount }} pending</span>
+        </span>
+      </div>
+
+      <div class="panel-body" style="padding:0">
+
+        <!-- Loading -->
+        <div class="fav-empty" *ngIf="isRequestsLoading">
+          <nz-spin nzSize="large"></nz-spin>
+        </div>
+
+        <!-- Empty -->
+        <div class="fav-empty"
+             *ngIf="!isRequestsLoading && serviceRequests.length === 0">
+          <span class="empty-icon">📭</span>
+          <p>No service requests yet</p>
+          <small style="color:var(--muted); font-size:13px">
+            When customers order your services, they'll appear here.
+          </small>
+        </div>
+
+        <!-- Requests List -->
+        <div *ngIf="!isRequestsLoading && serviceRequests.length > 0">
+
+          <!-- Filter tabs -->
+          <div class="req-filter-bar">
+            <button class="req-tab"
+                    [class.active]="requestFilter === 'all'"
+                    (click)="requestFilter = 'all'">
+              All <span class="req-tab-count">{{ serviceRequests.length }}</span>
+            </button>
+            <button class="req-tab"
+                    [class.active]="requestFilter === 'pending'"
+                    (click)="requestFilter = 'pending'">
+              🕐 Pending
+              <span class="req-tab-count">{{ pendingRequestsCount }}</span>
+            </button>
+            <button class="req-tab"
+                    [class.active]="requestFilter === 'active'"
+                    (click)="requestFilter = 'active'">
+              ⚙️ Active
+              <span class="req-tab-count">{{ activeRequestsCount }}</span>
+            </button>
+            <button class="req-tab"
+                    [class.active]="requestFilter === 'done'"
+                    (click)="requestFilter = 'done'">
+              ✅ Done
+              <span class="req-tab-count">{{ doneRequestsCount }}</span>
+            </button>
+          </div>
+
+          <!-- Cards -->
+          <div class="req-list">
+            <div class="req-card"
+                 *ngFor="let r of filteredRequests"
+                 [class.req-pending]="r.orderStatus === 1"
+                 [class.req-processing]="r.orderStatus === 2"
+                 [class.req-delivered]="r.orderStatus === 4"
+                 [class.req-cancelled]="r.orderStatus === 5">
+
+              <!-- Card header -->
+              <div class="req-card-head">
+                <div class="req-service-info">
+                  <span class="req-category-tag">{{ r.serviceCategory }}</span>
+                  <h6 class="req-service-title">{{ r.serviceTitle }}</h6>
+                </div>
+                <span class="status-badge"
+                      [ngClass]="{
+                        'pending':    r.orderStatus === 1,
+                        'processing': r.orderStatus === 2,
+                        'shipped':    r.orderStatus === 3,
+                        'delivered':  r.orderStatus === 4,
+                        'cancelled':  r.orderStatus === 5
+                      }">
+                  {{ getStatusText(r.orderStatus) }}
+                </span>
+              </div>
+
+              <!-- Customer info -->
+              <div class="req-customer-row">
+                <div class="req-avatar">{{ r.customerName.charAt(0).toUpperCase() }}</div>
+                <div class="req-customer-details">
+                  <span class="req-customer-name">{{ r.customerName }}</span>
+                  <span class="req-customer-contact">
+                    <span *ngIf="r.customerEmail">✉️ {{ r.customerEmail }}</span>
+                    <span *ngIf="r.customerPhone">📞 {{ r.customerPhone }}</span>
+                  </span>
+                </div>
+                <span class="req-date">{{ r.createdAt | date:'MMM d, y' }}</span>
+              </div>
+
+              <!-- Order details row -->
+              <div class="req-details-row">
+                <div class="req-detail-chip">
+                  <span class="chip-lbl">Order #</span>
+                  <span class="chip-val">#{{ r.orderNumber | slice:0:8 }}…</span>
+                </div>
+                <div class="req-detail-chip">
+                  <span class="chip-lbl">Qty</span>
+                  <span class="chip-val">× {{ r.quantity }}</span>
+                </div>
+                <div class="req-detail-chip">
+                  <span class="chip-lbl">Price</span>
+                  <span class="chip-val" style="color:var(--accent); font-weight:700">
+                    JOD {{ r.unitPrice | number:'1.2-2' }}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Address / notes -->
+              <div class="req-address" *ngIf="r.shippingAddress">
+                📍 {{ r.shippingAddress }}
+              </div>
+              <div class="req-notes" *ngIf="r.notes">
+                🗒 <em>{{ r.notes }}</em>
+              </div>
+              <div class="req-notes" *ngIf="r.deliveryInstructions">
+                ℹ️ {{ r.deliveryInstructions }}
+              </div>
+
+              <!-- Cancel reason -->
+              <div class="req-cancel-reason" *ngIf="r.orderStatus === 5 && r.cancelReason">
+                ✕ Cancelled: {{ r.cancelReason }}
+              </div>
+
+              <!-- Actions -->
+              <div class="req-actions"
+                   *ngIf="r.orderStatus !== 4 && r.orderStatus !== 5">
+                <button class="req-action-btn processing"
+                        *ngIf="r.orderStatus === 1"
+                        (click)="changeRequestStatus(r, 2)">
+                  ⚙️ Accept & Process
+                </button>
+                <button class="req-action-btn shipped"
+                        *ngIf="r.orderStatus === 2"
+                        (click)="changeRequestStatus(r, 3)">
+                  🚀 Mark as On The Way
+                </button>
+                <button class="req-action-btn delivered"
+                        *ngIf="r.orderStatus === 3"
+                        (click)="changeRequestStatus(r, 4)">
+                  ✅ Mark as Delivered
+                </button>
+                <button class="req-action-btn cancel"
+                        (click)="openCancelRequestModal(r)">
+                  ✕ Cancel
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
   </section>
 </div>
 
@@ -571,6 +747,72 @@
               (click)="submitService()">
         <span *ngIf="serviceLoading" class="spinner-border spinner-border-sm me-2"></span>
         Save Service
+      </button>
+    </div>
+  </div>
+
+
+
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     1️⃣  أضف هذا في <aside class="sidebar"> بعد nav-item "My Services"
+════════════════════════════════════════════════════════════════ -->
+
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     2️⃣  أضف هذا في hero-stats (داخل .hero-stats) بجانب الإحصائيات
+════════════════════════════════════════════════════════════════ -->
+
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     3️⃣  أضف هذا في <section class="content-panel">
+         بعد SERVICES TAB وقبل نهاية </section>
+════════════════════════════════════════════════════════════════ -->
+<!-- ════════════ SERVICE REQUESTS TAB ════════════ -->
+
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     4️⃣  MODAL — Cancel Service Request
+         أضف هذا في نهاية الملف (بعد modal Add Service)
+════════════════════════════════════════════════════════════════ -->
+
+<div class="modal-overlay"
+     *ngIf="showCancelRequestModal"
+     (click)="closeCancelRequestModal()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <div class="modal-head">
+      <h5>Cancel Service Request</h5>
+      <button class="close-btn" (click)="closeCancelRequestModal()">✕</button>
+    </div>
+    <div class="modal-content-body">
+      <p style="color:var(--muted); font-size:14px; margin-bottom:16px">
+        Please provide a reason for cancelling
+        <strong>"{{ selectedRequest?.serviceTitle }}"</strong>.
+      </p>
+      <div class="field-group">
+        <label>Cancellation Reason *</label>
+        <textarea class="form-control"
+                  [(ngModel)]="cancelReasonInput"
+                  rows="3"
+                  placeholder="e.g. Unavailable on requested date…"></textarea>
+      </div>
+      <div class="alert alert-danger" *ngIf="requestActionError">
+        {{ requestActionError }}
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" (click)="closeCancelRequestModal()">Back</button>
+      <button class="btn-danger"
+              [disabled]="!cancelReasonInput.trim() || requestActionLoading"
+              (click)="confirmCancelRequest()">
+        <span *ngIf="requestActionLoading"
+              class="spinner-border spinner-border-sm me-2"></span>
+        Confirm Cancel
       </button>
     </div>
   </div>

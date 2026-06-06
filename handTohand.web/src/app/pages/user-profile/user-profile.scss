@@ -1213,3 +1213,318 @@ table.orders-table {
 .font-serif {
   font-family: 'Playfair Display', serif;
 }
+// ══════════════════════════════════════════════════════════════════
+//  SCSS ADDITIONS — أضف في نهاية ملف user-profile.scss
+// ══════════════════════════════════════════════════════════════════
+
+// ── req count pill (panel-head) ────────────────────────────────
+.req-count-pill {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+}
+
+// ── Filter bar ─────────────────────────────────────────────────
+.req-filter-bar {
+  display: flex;
+  gap: 6px;
+  padding: 16px 24px 0;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0;
+
+  .req-tab {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 16px;
+    border: none;
+    border-bottom: 2.5px solid transparent;
+    background: none;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.18s;
+    border-radius: 0;
+
+    &:hover {
+      color: var(--sage);
+    }
+
+    &.active {
+      color: var(--sage);
+      border-bottom-color: var(--sage);
+    }
+
+    .req-tab-count {
+      background: var(--sage-light);
+      color: var(--sage);
+      border-radius: 12px;
+      padding: 1px 7px;
+      font-size: 11px;
+    }
+  }
+}
+
+// ── Requests list ──────────────────────────────────────────────
+.req-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+// ── Request card ───────────────────────────────────────────────
+.req-card {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.18s;
+  font-family: 'DM Sans', sans-serif;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background: var(--cream);
+  }
+  // left accent по статусу
+  border-left: 4px solid transparent;
+
+  &.req-pending {
+    border-left-color: #f59e0b;
+  }
+
+  &.req-processing {
+    border-left-color: #3b82f6;
+  }
+
+  &.req-delivered {
+    border-left-color: var(--sage);
+  }
+
+  &.req-cancelled {
+    border-left-color: var(--danger);
+    opacity: .75;
+  }
+}
+
+// card header
+.req-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  gap: 12px;
+
+  .req-service-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    .req-category-tag {
+      display: inline-block;
+      background: var(--sage-light);
+      color: var(--sage);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      padding: 2px 9px;
+      border-radius: 12px;
+      width: fit-content;
+    }
+
+    .req-service-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+    }
+  }
+}
+
+// customer row
+.req-customer-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+
+  .req-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--sage);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .req-customer-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+
+    .req-customer-name {
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .req-customer-contact {
+      display: flex;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+  }
+
+  .req-date {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+
+// details chips row
+.req-details-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+
+  .req-detail-chip {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: var(--sage-light);
+    border-radius: var(--radius-xs);
+    padding: 6px 12px;
+
+    .chip-lbl {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .chip-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+  }
+}
+
+// address / notes
+.req-address,
+.req-notes {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+// cancel reason
+.req-cancel-reason {
+  font-size: 12px;
+  color: var(--danger);
+  background: #fee2e2;
+  border-radius: var(--radius-xs);
+  padding: 6px 12px;
+  margin-top: 8px;
+}
+
+// action buttons
+.req-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+
+  .req-action-btn {
+    padding: 7px 16px;
+    border-radius: var(--radius-xs);
+    border: none;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.18s;
+
+    &.processing {
+      background: #dbeafe;
+      color: #1d4ed8;
+
+      &:hover {
+        background: #1d4ed8;
+        color: #fff;
+      }
+    }
+
+    &.shipped {
+      background: #fef3c7;
+      color: #92400e;
+
+      &:hover {
+        background: #d97706;
+        color: #fff;
+      }
+    }
+
+    &.delivered {
+      background: var(--sage-light);
+      color: var(--sage);
+
+      &:hover {
+        background: var(--sage);
+        color: #fff;
+      }
+    }
+
+    &.cancel {
+      background: #fee2e2;
+      color: var(--danger);
+
+      &:hover {
+        background: var(--danger);
+        color: #fff;
+      }
+    }
+  }
+}
+
+// ── btn-danger (for cancel modal) ─────────────────────────────
+.btn-danger {
+  padding: 9px 22px;
+  background: var(--danger);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: background 0.18s;
+
+  &:hover:not(:disabled) {
+    background: darken(#e53e3e, 8%);
+  }
+
+  &:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+  }
+}

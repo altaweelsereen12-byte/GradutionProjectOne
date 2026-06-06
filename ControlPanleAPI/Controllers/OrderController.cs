@@ -61,17 +61,17 @@ namespace HandToHand.API.Controllers
                         UnitPrice = i.UnitPrice,
                         Quantity = i.Quantity,
                         SubTotal = i.SubTotal,
-                        CancelReason = i.Order.CancelReason,
+                        CancelReason = i.Order?.CancelReason,
                         IsService = true,
                         Notes = i.Notes,
                         ServiceItem = new CartServiceItemDto
                         {
                             ServiceOfferingId = i.ServiceOffering.Id,
-                            Title = i.ServiceOffering.Title,
-                            Category = i.ServiceOffering.Category,
-                            ImageUrl = i.ServiceOffering.ImageUrl,
-                            ProviderName = i.ServiceOffering.Provider.FirstName
-                                              + " " + i.ServiceOffering.Provider.LastName
+                            Title = i.ServiceOffering?.Title,
+                            Category = i.ServiceOffering?.Category,
+                            ImageUrl = i.ServiceOffering?.ImageUrl,
+                            ProviderName = i.ServiceOffering?.Provider?.FirstName
+                                              + " " + i.ServiceOffering?.Provider?.LastName
                         }
                     };
                 }

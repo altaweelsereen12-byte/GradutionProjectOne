@@ -4,6 +4,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import jwtDecode from 'jwt-decode';
 import { UserToken } from '../model/register-model';
+import { LogedinService } from './logedin.service';
 
 export class ServiceOffering {
   id: number;
@@ -54,7 +55,30 @@ export interface ServiceCommentDto {
   // UI state (not from server)
   showReplies?: boolean;
 }
+export interface ServiceRequestForProvider {
+  orderItemId: number;
+  orderId: number;
+  orderNumber: string;
+  serviceOfferingId: number;
+  serviceTitle: string;
+  serviceCategory: string;
+  unitPrice: number;
+  quantity: number;
+  notes?: string;
+  orderStatus: number;   // 1 Pending | 2 Processing | 3 Shipped | 4 Delivered | 5 Cancelled
+  createdAt: string;
+  cancelReason?: string;
+  customerName: string;
+  customerEmail?: string;
+  customerPhone?: string;
+  shippingAddress?: string;
+  deliveryInstructions?: string;
+}
 
+export interface UpdateServiceStatusDto {
+  status: number;
+  cancelReason?: string;
+}
 export interface ServiceRatingStatsDto {
   averageStars: number;
   totalRatings: number;
@@ -68,7 +92,9 @@ export class ServicesService {
   private http = inject(HttpClient);
 
 
-  private api = 'https://localhost:44343/api/services'; 
+  private api = 'https://localhost:44343/api/services';
+  private readonly BASE = 'https://localhost:44343/api/ServiceRequests';
+
   private tokenKey = 'jwtToken'; // مفتاح تخزين التوكن
   getToken(): string | null {
     return localStorage.getItem(this.tokenKey);
@@ -109,7 +135,7 @@ export class ServicesService {
       Authorization: `Bearer ${token}`
     });
 
-    return this.http.get<ServiceOffering>(`${this.api}/${id}`, { headers: headers });
+    return this.http.get<ServiceOffering>(`${this.api}/get/${id}`, { headers: headers });
   }
 
   getMyServices(): Observable<ServiceOffering[]> {
@@ -126,7 +152,7 @@ export class ServicesService {
     const token = this.getToken();
 
    
-    return this.http.post(this.api, dto , {
+    return this.http.post(`${this.api}/create`, dto , {
       headers: {
         Authorization: `Bearer ${token}`
       }
@@ -139,7 +165,7 @@ export class ServicesService {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`
     });
-    return this.http.delete(`${this.api}/${id}`, { headers: headers });
+    return this.http.delete(`${this.api}/delete/${id}`, { headers: headers });
   }
 
   addToCart(dto: AddToCartDto): Observable<any> {
@@ -149,5 +175,28 @@ export class ServicesService {
       Authorization: `Bearer ${token}`
     });
     return this.http.post(`${this.api}/add-to-cart`, dto, { headers: headers } );
+  }
+
+  private auth = inject(LogedinService);
+
+  private headers(): HttpHeaders {
+    return new HttpHeaders({ Authorization: `Bearer ${this.auth.getToken()}` });
+  }
+
+  /** جلب كل الطلبات الواردة على المزوّد الحالي */
+  getMyRequests(): Observable<ServiceRequestForProvider[]> {
+    return this.http.get<ServiceRequestForProvider[]>(
+      `${this.BASE}/my-requests`,
+      { headers: this.headers() }
+    );
+  }
+
+  /** تحديث حالة أوردر */
+  updateStatus(orderId: number, dto: UpdateServiceStatusDto): Observable<any> {
+    return this.http.put(
+      `${this.BASE}/update-status/${orderId}`,
+      dto,
+      { headers: this.headers() }
+    );
   }
 }

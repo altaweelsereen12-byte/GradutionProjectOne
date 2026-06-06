@@ -22,6 +22,7 @@ namespace GraduationProjectDomain.Entity
 
         public virtual User Provider { get; set; } = null!;
         public virtual ICollection<ServiceRequest> Requests { get; set; } = new List<ServiceRequest>();
+        public virtual ICollection<ServiceRating> ServiceRatings { get; set; } = new List<ServiceRating>();
     }
 
 

@@ -62,7 +62,11 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/service-detail/service-detail').then((c) => c.ServiceDetail)
   },
-
+  {
+    path: 'search',
+    loadComponent: () =>
+      import('./pages/search-results/search-results').then((c) => c.SearchResults)
+  },
   {
     path: '',
     component: Shop, // ← أول صفحة تفتح

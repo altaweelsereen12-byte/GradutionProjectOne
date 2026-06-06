@@ -205,6 +205,15 @@ export class NavbarComponent {
       }
     });
   }
+  searchQuery = '';
 
+  goToSearch() {
+    if (this.searchQuery.trim())
+      this.router.navigate(['/search'], { queryParams: { q: this.searchQuery } });
+  }
+
+  onSearchKeyup(e: KeyboardEvent) {
+    if (e.key === 'Enter') this.goToSearch();
+  }
 
 }

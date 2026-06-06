@@ -13,10 +13,10 @@ namespace GraduationProjectDomain.Dtos
     public class CreateOrderRequestDto
     {
         public int UserId { get; set; }
-        public string Postal { get; set; }
-        public string State { get; set; }
-        public string ShoppingAddress { get; set; } = null!;
-        public string OrderNote { get; set; }
+        public string ?Postal { get; set; }
+        public string ?State { get; set; }
+        public string ?ShoppingAddress { get; set; } = null!;
+        public string ?OrderNote { get; set; }
 
         // 🆕 Location
         public double? Latitude { get; set; }
@@ -28,16 +28,23 @@ namespace GraduationProjectDomain.Dtos
     }
     public class CreateOrderItemDto
     {
-        public int ProductVariantId { get; set; }
-        public int Quantity { get; set; }
+        public int? ProductVariantId { get; set; }
+        public int? ServiceOfferingId { get; set; }  // 🆕
+        public int? Quantity { get; set; }
+        public string? Notes { get; set; }
+        public ServiceItem? serviceItem {get;set;}// 🆕 للخدمات
     }
+public class ServiceItem
+{
+    public int ? serviceOfferingId { get; set; }
+}
     public class CreateOrderResponseDto
     {
         public int OrderId { get; set; }
         public Guid OrderNumber { get; set; }
         public decimal TotalAmount { get; set; }
         public bool Success { get; set; }
-        public string Message { get; set; }
+        public string ?Message { get; set; }
     }
     public class UpdateOrderStatusDto
     {

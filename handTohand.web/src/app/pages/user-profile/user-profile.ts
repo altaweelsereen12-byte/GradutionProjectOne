@@ -10,7 +10,7 @@ import { NzSpinModule } from 'ng-zorro-antd/spin';
 import { OrderModel, OrderItemModel, PagedOrdersModel } from '../../model/order-model';
 import Swal from 'sweetalert2';
 import { FavoritesService } from '../../services/favorite.service';
-import { ServiceOffering, CreateServiceDto, ServicesService } from '../../services/Services';
+import { ServiceOffering, CreateServiceDto, ServicesService, ServiceRequestForProvider } from '../../services/Services';
 
 @Component({
   selector: 'app-user-profile',
@@ -28,7 +28,7 @@ export class UserProfile {
   loggedInService = inject(LogedinService);
   favService = inject(FavoritesService);
   isLoadingSearch: boolean = false;
-  activeTab: 'profile' | 'orders' | 'favorites' |'services' = 'profile';
+  activeTab: 'profile' | 'orders' | 'favorites' | 'services' |'service-requests' = 'profile';
   showModal = false;
   isFavLoading = false;
   Math = Math; // ⚠️ أضف هذا السطر
@@ -308,4 +308,102 @@ export class UserProfile {
 
     return `data:image/${prefix};base64,${base64}`;
   }
+
+
+
+serviceRequests: ServiceRequestForProvider[] = [];
+isRequestsLoading = false;
+requestFilter: 'all' | 'pending' | 'active' | 'done' = 'all';
+
+// Cancel modal
+showCancelRequestModal = false;
+selectedRequest: ServiceRequestForProvider | null = null;
+cancelReasonInput = '';
+requestActionLoading = false;
+requestActionError = '';
+
+
+// ── 4. Getters (أضفها بعد المتغيرات مباشرة) ─────────────────────
+
+  get pendingRequestsCount(): number {
+  return this.serviceRequests.filter(r => r.orderStatus === 1).length;
+}
+
+  get activeRequestsCount(): number {
+  return this.serviceRequests.filter(r => r.orderStatus === 2 || r.orderStatus === 3).length;
+}
+
+  get doneRequestsCount(): number {
+  return this.serviceRequests.filter(r => r.orderStatus === 4 || r.orderStatus === 5).length;
+}
+
+  get filteredRequests(): ServiceRequestForProvider[] {
+  switch (this.requestFilter) {
+    case 'pending': return this.serviceRequests.filter(r => r.orderStatus === 1);
+    case 'active': return this.serviceRequests.filter(r => r.orderStatus === 2 || r.orderStatus === 3);
+    case 'done': return this.serviceRequests.filter(r => r.orderStatus === 4 || r.orderStatus === 5);
+    default: return this.serviceRequests;
+  }
+}
+
+
+// ── 5. Methods (أضفها داخل الكلاس) ──────────────────────────────
+
+loadServiceRequests(): void {
+  this.isRequestsLoading = true;
+  this.servicesService.getMyRequests().subscribe({
+    next: data => { this.serviceRequests = data; this.isRequestsLoading = false; },
+    error: () => { this.isRequestsLoading = false; }
+  });
+}
+
+// تغيير الحالة بدون إلغاء (Accept / Shipped / Delivered)
+changeRequestStatus(req: ServiceRequestForProvider, newStatus: number): void {
+  this.servicesService.updateStatus(req.orderId, { status: newStatus }).subscribe({
+    next: () => {
+      this.toastr.success('Status updated ✔️');
+      req.orderStatus = newStatus;   // تحديث فوري بدون re-fetch
+    },
+    error: err => this.toastr.error(err.error?.message || 'Failed to update status')
+  });
+}
+
+// فتح modal الإلغاء
+openCancelRequestModal(req: ServiceRequestForProvider): void {
+  this.selectedRequest = req;
+  this.cancelReasonInput = '';
+  this.requestActionError = '';
+  this.showCancelRequestModal = true;
+}
+
+closeCancelRequestModal(): void {
+  this.showCancelRequestModal = false;
+  this.selectedRequest = null;
+}
+
+// تأكيد الإلغاء
+confirmCancelRequest(): void {
+  if(!this.selectedRequest || !this.cancelReasonInput.trim()) return;
+
+  this.requestActionLoading = true;
+  this.requestActionError = '';
+
+  this.servicesService.updateStatus(this.selectedRequest.orderId, {
+    status: 5,
+    cancelReason: this.cancelReasonInput.trim()
+  }).subscribe({
+    next: () => {
+      this.requestActionLoading = false;
+      this.showCancelRequestModal = false;
+      this.toastr.success('Request cancelled.');
+      this.selectedRequest!.orderStatus = 5;
+      this.selectedRequest!.cancelReason = this.cancelReasonInput;
+      this.selectedRequest = null;
+    },
+    error: err => {
+      this.requestActionLoading = false;
+      this.requestActionError = err.error?.message || 'Something went wrong.';
+    }
+  });
+}
 }

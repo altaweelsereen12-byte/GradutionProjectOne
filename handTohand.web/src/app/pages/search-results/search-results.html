@@ -1,0 +1,146 @@
+<!-- ══════════ Loader ══════════ -->
+<div class="loader-overlay" *ngIf="isLoading">
+  <nz-spin nzSize="large"></nz-spin>
+</div>
+
+<!-- ══════════ Hero / Search Bar ══════════ -->
+<section class="search-hero">
+  <div class="container">
+    <h1 class="search-hero__title">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      Search Results
+    </h1>
+
+    <!-- inline search bar on this page -->
+    <div class="search-hero__bar">
+      <input type="search"
+             class="search-input"
+             placeholder="Search products & services…"
+             [(ngModel)]="query"
+             (ngModelChange)="onQueryChange($event)"
+             (keyup.enter)="search()"
+             aria-label="Search" />
+      <button class="search-btn" (click)="search()">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        Search
+      </button>
+    </div>
+
+    <!-- query label -->
+    <p class="search-hero__label" *ngIf="searched">
+      <ng-container *ngIf="result.totalCount > 0">
+        Found <strong>{{ result.totalCount }}</strong> results for
+        <em>"{{ result.query }}"</em>
+      </ng-container>
+      <ng-container *ngIf="result.totalCount === 0">
+        No results found for <em>"{{ result.query }}"</em>
+      </ng-container>
+    </p>
+  </div>
+</section>
+
+<!-- ══════════ Tabs + Results ══════════ -->
+<section class="search-results-section">
+  <div class="container">
+
+    <!-- ── Type Tabs ── -->
+    <div class="result-tabs" *ngIf="searched && result.totalCount > 0">
+      <button class="tab-btn"
+              [class.active]="activeType === 'all'"
+              (click)="setType('all')">
+        All <span class="tab-count">{{ result.totalCount }}</span>
+      </button>
+      <button class="tab-btn"
+              [class.active]="activeType === 'product'"
+              (click)="setType('product')"
+              *ngIf="productCount > 0">
+        <i class="fa-solid fa-box"></i>
+        Products <span class="tab-count">{{ productCount }}</span>
+      </button>
+      <button class="tab-btn"
+              [class.active]="activeType === 'service'"
+              (click)="setType('service')"
+              *ngIf="serviceCount > 0">
+        <i class="fa-solid fa-screwdriver-wrench"></i>
+        Services <span class="tab-count">{{ serviceCount }}</span>
+      </button>
+    </div>
+
+    <!-- ── Results Grid ── -->
+    <div class="results-grid" *ngIf="filteredItems.length > 0">
+      <a class="result-card"
+         *ngFor="let item of filteredItems"
+         [routerLink]="getDetailRoute(item)">
+
+        <!-- Type Badge -->
+        <span class="type-badge" [class.badge-service]="item.type === 'service'">
+          <i class="fa-solid" [class.fa-box]="item.type === 'product'"
+             [class.fa-screwdriver-wrench]="item.type === 'service'"></i>
+          {{ item.type | titlecase }}
+        </span>
+
+        <!-- Image -->
+        <div class="card-img-wrap">
+          <img [src]="getImageSrc(item)" [alt]="item.title" class="card-img" />
+        </div>
+
+        <!-- Info -->
+        <div class="card-body">
+          <p class="card-category">{{ item.category }}</p>
+          <h3 class="card-title">{{ item.title }}</h3>
+          <p class="card-desc" *ngIf="item.description">
+            {{ item.description | slice:0:80 }}{{ item.description!.length > 80 ? '…' : '' }}
+          </p>
+          <div class="card-footer">
+            <strong class="card-price">JOD {{ item.price | number:'1.2-2' }}</strong>
+            <span class="add-icon" aria-hidden="true">
+              <i class="fa fa-plus"></i>
+            </span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- ── Empty State ── -->
+    <div class="empty-state" *ngIf="searched && filteredItems.length === 0 && !isLoading">
+      <img src="assets/images/empty.png" alt="No results" class="empty-img" />
+      <p class="empty-title">Nothing found</p>
+      <p class="empty-sub">
+        Try a different keyword or browse our
+        <a routerLink="/shop">Shop</a> /
+        <a routerLink="/service">Services</a>
+      </p>
+    </div>
+
+    <!-- ── Initial State (before first search) ── -->
+    <div class="empty-state" *ngIf="!searched && !isLoading">
+      <i class="fa-solid fa-magnifying-glass empty-icon"></i>
+      <p class="empty-title">Start searching</p>
+      <p class="empty-sub">Type something above to find products and services.</p>
+    </div>
+
+    <!-- ── Pagination ── -->
+    <div class="pagination-wrap"
+         *ngIf="result.totalPages > 1 && filteredItems.length > 0">
+      <button class="page-btn"
+              [disabled]="page === 1"
+              (click)="changePage(page - 1)">
+        <i class="ti ti-chevron-left"></i> Prev
+      </button>
+
+      <button *ngFor="let p of pages"
+              class="page-btn num-btn"
+              [class.active]="p === page"
+              (click)="changePage(p)">
+        {{ p }}
+      </button>
+
+      <button class="page-btn"
+              [disabled]="page === result.totalPages"
+              (click)="changePage(page + 1)">
+        Next <i class="ti ti-chevron-right"></i>
+      </button>
+    </div>
+
+  </div>
+</section>

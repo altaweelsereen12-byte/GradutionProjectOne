@@ -29,7 +29,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" /><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" /></svg>
           Shop Now
         </a>
-        <a routerLink="/service" class="btn-hero btn-hero--outline">
+        <a routerLink="/service " class="btn-hero btn-hero--outline">
           Browse Services
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
         </a>
@@ -301,73 +301,49 @@
       <a routerLink="/services" class="section__see-all">See all services →</a>
     </div>
 
-    <div class="featured-services-grid">
-      <!-- Card 1 -->
-      <div class="fs-card">
-        <div class="fs-card__top fs-card__top--teal">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" /></svg>
+    <!-- Loading -->
+    <div *ngIf="isLoadingServices" class="fs-loading">
+      <nz-spin nzSimple></nz-spin>
+    </div>
+
+    <div class="featured-services-grid" *ngIf="!isLoadingServices">
+      <div class="fs-card" *ngFor="let service of featuredServices">
+        <div class="fs-card__top" [ngClass]="getCategoryClass(service.category)">
+          <!-- Image if exists, otherwise icon -->
+          <img *ngIf="service.imageUrl" [src]="service.imageUrl" [alt]="service.title" class="fs-card__img" />
+          <ng-container *ngIf="!service.imageUrl">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>
+
+          </ng-container>
         </div>
+
         <div class="fs-card__body">
-          <span class="fs-card__cat">Tech &amp; IT</span>
-          <h3 class="fs-card__title">Full website design &amp; development</h3>
-          <p class="fs-card__desc">Modern responsive websites — Angular or React, custom to your brand.</p>
+          <span class="fs-card__cat">{{ service.category }}</span>
+          <h3 class="fs-card__title">{{ service.title }}</h3>
+          <p class="fs-card__desc">{{ service.description }}</p>
+
           <div class="fs-card__rating">
-            <span class="fs-card__stars">★★★★★</span>
-            <span class="fs-card__reviews">(48 reviews)</span>
+            <span class="fs-card__stars">{{ getStars(service.averageRating) }}</span>
+            <span class="fs-card__reviews">({{ service.reviewCount }} reviews)</span>
           </div>
+
           <div class="fs-card__footer">
             <div class="fs-card__provider">
-              <div class="fs-card__avatar">AM</div>
-              <span>Ahmad M.</span>
+              <div class="fs-card__avatar" [ngClass]="getCategoryClass(service.category)">
+                {{ service.providerInitials }}
+              </div>
+              <span>{{ service.providerName }}</span>
             </div>
-            <div class="fs-card__price">120 JD<span>/project</span></div>
+            <div class="fs-card__price">{{ service.price }} JD</div>
           </div>
         </div>
       </div>
-      <!-- Card 2 -->
-      <div class="fs-card">
-        <div class="fs-card__top fs-card__top--blue">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
-        </div>
-        <div class="fs-card__body">
-          <span class="fs-card__cat">Tutoring</span>
-          <h3 class="fs-card__title">Math &amp; physics private tutoring</h3>
-          <p class="fs-card__desc">Tawjihi and university-level, online or in-person in Amman.</p>
-          <div class="fs-card__rating">
-            <span class="fs-card__stars">★★★★★</span>
-            <span class="fs-card__reviews">(63 reviews)</span>
-          </div>
-          <div class="fs-card__footer">
-            <div class="fs-card__provider">
-              <div class="fs-card__avatar fs-card__avatar--blue">SA</div>
-              <span>Sara A.</span>
-            </div>
-            <div class="fs-card__price">15 JD<span>/hour</span></div>
-          </div>
-        </div>
-      </div>
-      <!-- Card 3 -->
-      <div class="fs-card">
-        <div class="fs-card__top fs-card__top--amber">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>
-        </div>
-        <div class="fs-card__body">
-          <span class="fs-card__cat">Home Repair</span>
-          <h3 class="fs-card__title">Plumbing &amp; maintenance service</h3>
-          <p class="fs-card__desc">Fast, reliable home maintenance — available same-day across Zarqa.</p>
-          <div class="fs-card__rating">
-            <span class="fs-card__stars">★★★★☆</span>
-            <span class="fs-card__reviews">(29 reviews)</span>
-          </div>
-          <div class="fs-card__footer">
-            <div class="fs-card__provider">
-              <div class="fs-card__avatar fs-card__avatar--amber">KH</div>
-              <span>Khalid H.</span>
-            </div>
-            <div class="fs-card__price">25 JD<span>/visit</span></div>
-          </div>
-        </div>
-      </div>
+
+      <!-- Empty state -->
+      <p *ngIf="featuredServices.length === 0" class="fs-empty">
+        No featured services available right now.
+      </p>
     </div>
   </div>
 </section>

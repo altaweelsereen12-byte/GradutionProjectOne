@@ -1,4 +1,5 @@
-﻿using GraduationProjectDomain.Dtos;
+﻿using GraduationProjectDomain;
+using GraduationProjectDomain.Dtos;
 using GraduationProjectDomain.Entity;
 using GraduationProjectInfastructure.Interface;
 using Microsoft.AspNetCore.Mvc;
@@ -11,6 +12,7 @@ public class ServicesController : ControllerBase
 {
     private readonly IRepository<ServiceOffering> _serviceRepo;
     private readonly IRepository<Cart> _cartRepo;
+    private readonly IRepository<Order> _orderRepo;
     private readonly IRepository<CartItem> _cartItemRepo;
     private readonly IUnitOfWork _unitOfWork;
 
@@ -18,12 +20,14 @@ public class ServicesController : ControllerBase
         IUnitOfWork unitOfWork,
         IRepository<ServiceOffering> serviceRepo,
         IRepository<Cart> cartRepo,
+        IRepository<Order> orderRepo,
         IRepository<CartItem> cartItemRepo)
     {
         _unitOfWork = unitOfWork;
         _serviceRepo = serviceRepo;
         _cartRepo = cartRepo;
         _cartItemRepo = cartItemRepo;
+        _orderRepo = orderRepo;
     }
 
     // ─────────────────────────────────────────
@@ -57,7 +61,7 @@ public class ServicesController : ControllerBase
     // ─────────────────────────────────────────
     // GET api/services/{id}
     // ─────────────────────────────────────────
-    [HttpGet("{id}")]
+    [HttpGet("get/{id}")]
     public async Task<IActionResult> GetById(int id)
     {
         var service = await _serviceRepo.Query()
@@ -117,7 +121,7 @@ public class ServicesController : ControllerBase
     // ─────────────────────────────────────────
     // POST api/services
     // ─────────────────────────────────────────
-    [HttpPost]
+    [HttpPost("create")]
     public async Task<IActionResult> Create([FromBody] CreateServiceOfferingDto dto)
     {
         var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
@@ -143,7 +147,7 @@ public class ServicesController : ControllerBase
     // ─────────────────────────────────────────
     // DELETE api/services/{id}
     // ─────────────────────────────────────────
-    [HttpDelete("{id}")]
+    [HttpDelete("delete/{id}")]
     public async Task<IActionResult> Delete(int id)
     {
         var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
@@ -153,6 +157,11 @@ public class ServicesController : ControllerBase
 
         if (service == null)
             return NotFound(new { message = "Service not found or not yours" });
+        var orderhaveService = _orderRepo.Query().Include(x => x.OrderItems).Any(x => !(x.OrderItems.Any(v => v.ServiceOfferingId.HasValue && v.ServiceOfferingId == id) &&
+       x.Status == (int)OrderStatus.Delivered || x.Status == (int)OrderStatus.Cancelled)); 
+
+        if(orderhaveService)
+            return NotFound(new { message = "Service have active order you cant delete " });
 
         _serviceRepo.Delete(service);
         await _unitOfWork.SaveChangesAsync();
@@ -219,5 +228,31 @@ public class ServicesController : ControllerBase
         await _unitOfWork.SaveChangesAsync();
 
         return Ok(new { message = "Service added to cart", cartId = cart.Id });
+    }
+    [HttpGet("featured")]
+    public async Task<IActionResult> GetFeaturedServices()
+    {
+        var services = await _serviceRepo.Query()
+            .Where(s => s.IsAvailable)
+            .Include(s => s.Provider)
+            .Include(s => s.ServiceRatings)
+            .OrderByDescending(s => s.ServiceRatings.Average(r => (double?)r.Stars) ?? 0)
+            .Take(3)
+            .Select(s => new FeaturedServiceDto
+            {
+                Id = s.Id,
+                Title = s.Title,
+                Description = s.Description,
+                Category = s.Category,
+                Price = s.Price,
+                ImageUrl = s.ImageUrl,
+                ProviderName = s.Provider.FirstName + " " + s.Provider.LastName.Substring(0, 1) + ".",
+                ProviderInitials = (s.Provider.FirstName.Substring(0, 1) + s.Provider.LastName.Substring(0, 1)).ToUpper(),
+                AverageRating = s.ServiceRatings.Any() ? Math.Round(s.ServiceRatings.Average(r => (double)r.Stars), 1) : 0,
+                ReviewCount = s.ServiceRatings.Count()
+            })
+            .ToListAsync();
+
+        return Ok(services);
     }
 }

@@ -26,11 +26,11 @@ export class HomeComponent implements AfterViewInit {
   favoritesService = inject(FavoritesService);
   isLoadingSearch = false;
   private router = inject(Router);
-  private route = inject(ActivatedRoute);  
+  private route = inject(ActivatedRoute);
   user: UserToken = new UserToken();
   isLogged: boolean = false;
   private tokenKey = 'jwtToken'; // مفتاح تخزين التوكن
-  topProducts: topProduct[]=[]
+  topProducts: topProduct[] = []
   mainProducts: any;
   ngOnInit() {
     this.user = this.getLoggedInUser();
@@ -41,6 +41,8 @@ export class HomeComponent implements AfterViewInit {
     console.log(this.user)
     this.getTopProduct()
     this.getMainProduct();
+    this.getFeaturedServices();
+
   }
   isLogin = true;
   isforgot = false;
@@ -63,6 +65,11 @@ export class HomeComponent implements AfterViewInit {
 
 
   }
+  featuredServices: any[] = [];
+  isLoadingServices = false;
+
+// في ngOnInit أضف:
+
   getMainProduct() {
     this.isLoadingSearch = true;
 
@@ -310,11 +317,40 @@ export class HomeComponent implements AfterViewInit {
     }, 50);
   }
 
-  // في AuthService أو AppComponent بعد نجاح الـ login أضف:
 
-// في constructor:
+// الميثود:
+getFeaturedServices(): void {
+  this.isLoadingServices = true;
+  this.http.get<any[]>('https://localhost:44343/api/services/featured')
+    .subscribe({
+      next: (res) => {
+        this.isLoadingServices = false;
+        this.featuredServices = res ?? [];
+      },
+      error: () => {
+        this.isLoadingServices = false;
+        this.toastr.error('Failed to load featured services.');
+      }
+    });
+}
 
-// بعد نجاح الـ login:
+/** تحويل رقم التقييم إلى نجوم */
+getStars(rating: number): string {
+  const full = Math.round(rating);
+  const empty = 5 - full;
+  return '★'.repeat(full) + '☆'.repeat(empty);
+}
 
-// عند logout:
+/** لون الكارت حسب الكاتيغوري */
+getCategoryClass(category: string): string {
+  const map: Record<string, string> = {
+    'Tech & IT': 'fs-card__top--teal',
+    'Tutoring': 'fs-card__top--blue',
+    'Home Repair': 'fs-card__top--amber',
+    'Cleaning': 'fs-card__top--green',
+    'Design': 'fs-card__top--purple',
+  };
+  return map[category] ?? 'fs-card__top--teal';
+}
+
 }

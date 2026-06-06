@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -97,4 +98,21 @@ namespace GraduationProjectDomain.Dtos
             public int UserStars { get; set; }        // 0 = not rated yet
         }
     }
+    // ── DTO ──────────────────────────────────────────────────────────────
+    public class FeaturedServiceDto
+    {
+        public int Id { get; set; }
+        public string Title { get; set; } = null!;
+        public string Description { get; set; } = null!;
+        public string Category { get; set; } = null!;
+        public decimal Price { get; set; }
+        public string? ImageUrl { get; set; }
+        public string ProviderName { get; set; } = null!;
+        public string ProviderInitials { get; set; } = null!;
+        public double AverageRating { get; set; }
+        public int ReviewCount { get; set; }
 }
+
+// ── Controller ───────────────────────────────────────────────────────
+
+    }
