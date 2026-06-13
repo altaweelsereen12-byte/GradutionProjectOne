@@ -43,7 +43,7 @@ export class AuthRegisterComponent implements OnInit {
     //add notification
     return;
 
-    //}
+    }
     this.registerService.register(this.input).subscribe({
       next: (res) => {
         console.log('✅ Registration successful', res);
@@ -57,5 +57,5 @@ this.router.navigate(['/user-login']);
   //whether it succeeded or failed
 
   
-}
+
 }

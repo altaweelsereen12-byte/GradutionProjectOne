@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "mantis-free-version": {
+    "sharumi": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -17,21 +17,19 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "allowedCommonJsDependencies": ["bezier-easing", "apexcharts"],
-            "outputPath": "dist",
+            "allowedCommonJsDependencies": [ "bezier-easing", "apexcharts" ],
+            "outputPath": "dist/sharumi/browser",
             "index": "src/index.html",
             "main": "src/main.ts",
             "polyfills": "src/polyfills.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
-            "assets": ["src/favicon.ico", "src/assets"],
+            "assets": [ "src/favicon.ico", "src/assets" ],
             "styles": [
               "src/styles.scss",
               "node_modules/@fortawesome/fontawesome-free/css/all.min.css",
               "node_modules/ngx-toastr/toastr.css",
               "node_modules/ng-zorro-antd/ng-zorro-antd.min.css"
-
-
             ],
             "scripts": []
           },
@@ -40,13 +38,13 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "1mb",
-                  "maximumError": "1mb"
+                  "maximumWarning": "2mb",
+                  "maximumError": "5mb"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "2kb",
-                  "maximumError": "4kb"
+                  "maximumWarning": "6kb",
+                  "maximumError": "10kb"
                 }
               ],
               "fileReplacements": [
@@ -72,10 +70,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "mantis-free-version:build:production"
+              "buildTarget": "sharumi:build:production"
             },
             "development": {
-              "buildTarget": "mantis-free-version:build:development"
+              "buildTarget": "sharumi:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -83,13 +81,13 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "buildTarget": "mantis-free-version:build"
+            "buildTarget": "sharumi:build"
           }
         },
         "lint": {
           "builder": "@angular-eslint/builder:lint",
           "options": {
-            "lintFilePatterns": ["src/**/*.ts", "src/**/*.html"]
+            "lintFilePatterns": [ "src/**/*.ts", "src/**/*.html" ]
           }
         }
       }
@@ -97,6 +95,6 @@
   },
   "cli": {
     "analytics": "78098098-d354-45f7-8651-2271a72fc826",
-    "schematicCollections": ["@angular-eslint/schematics"]
+    "schematicCollections": [ "@angular-eslint/schematics" ]
   }
 }

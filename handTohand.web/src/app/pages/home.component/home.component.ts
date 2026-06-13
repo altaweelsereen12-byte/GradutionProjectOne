@@ -74,7 +74,7 @@ export class HomeComponent implements AfterViewInit {
     this.isLoadingSearch = true;
 
     this.http
-      .get<any>('https://localhost:44343/api/products/mainProductListForUser')
+      .get<any>('https://meryamtest-001-site1.etempurl.com/api/products/mainProductListForUser')
       .subscribe(res => {
         this.isLoadingSearch = false;
         this.mainProducts = res;
@@ -102,7 +102,7 @@ export class HomeComponent implements AfterViewInit {
     }
     this.isLoadingSearch = true;
 
-    this.http.post<any>('https://localhost:44343/api/UserAuth/register', this.registerModel)
+    this.http.post<any>('https://meryamtest-001-site1.etempurl.com/api/UserAuth/register', this.registerModel)
       .subscribe({
         next: (res) => {
           debugger
@@ -156,7 +156,7 @@ export class HomeComponent implements AfterViewInit {
   createLogin() {
     this.isLoadingSearch = true;
 
-    this.http.post<any>('https://localhost:44343/api/UserAuth/login', this.loginModel)
+    this.http.post<any>('https://meryamtest-001-site1.etempurl.com/api/UserAuth/login', this.loginModel)
       .subscribe({
         next: (res) => {
           this.isLoadingSearch = false;
@@ -210,7 +210,7 @@ export class HomeComponent implements AfterViewInit {
   verificationcode() {
     this.isLoadingSearch = true;
 
-    this.http.post<any>('https://localhost:44343/api/UserAuth/SendVerificationCode', this.resetInput).
+    this.http.post<any>('https://meryamtest-001-site1.etempurl.com/api/UserAuth/SendVerificationCode', this.resetInput).
       subscribe({
         next: (res) => {
           this.isLoadingSearch = false;
@@ -236,7 +236,7 @@ export class HomeComponent implements AfterViewInit {
   changePassword() {
     this.isLoadingSearch = true;
 
-    this.http.post<any>('https://localhost:44343/api/UserAuth/changePassword', this.resetInput).subscribe({
+    this.http.post<any>('https://meryamtest-001-site1.etempurl.com/api/UserAuth/changePassword', this.resetInput).subscribe({
       next: (res) => {
         this.isLoadingSearch = false;
 
@@ -263,7 +263,7 @@ export class HomeComponent implements AfterViewInit {
   getTopProduct() {
     this.isLoadingSearch = true;
 
-    this.http.get<any>('https://localhost:44343/api/admin/dashboard/topProducts')
+    this.http.get<any>('https://meryamtest-001-site1.etempurl.com/api/admin/dashboard/topProducts')
       .subscribe({
         next: (res) => {
           this.isLoadingSearch = false;
@@ -321,7 +321,7 @@ export class HomeComponent implements AfterViewInit {
 // الميثود:
 getFeaturedServices(): void {
   this.isLoadingServices = true;
-  this.http.get<any[]>('https://localhost:44343/api/services/featured')
+  this.http.get<any[]>('https://meryamtest-001-site1.etempurl.com/api/services/featured')
     .subscribe({
       next: (res) => {
         this.isLoadingServices = false;

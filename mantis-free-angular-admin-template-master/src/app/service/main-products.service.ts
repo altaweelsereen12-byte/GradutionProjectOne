@@ -13,21 +13,21 @@ export class MainProductsService {
   private tokenKey = 'jwtToken'; // مفتاح تخزين التوكن
 
   private http = inject(HttpClient);
-  private mainProductsUrl = 'https://localhost:44343/api/Products/listProducts'
-  private CreateModelUrl = 'https://localhost:44343/api/Products/Create'
-  private EditModelUrl ='https://localhost:44343/api/Products/Edit'
-  private OptionListlUrl ='https://localhost:44343/api/Products/option'
-  private subProductlUrl ='https://localhost:44343/api/Products/getsubProducts/'
-  private OptionValuesListlUrl ='https://localhost:44343/api/Products/optionValues'
-  private ProductsSearchlUrl = 'https://localhost:44343/api/products/search'
-  private ProductsCreateUrl = 'https://localhost:44343/api/products/CreateProduct'
-  private getProductUrl = 'https://localhost:44343/api/products/GetProduct'
-  private UpdateProductUrl ='https://localhost:44343/api/products/UpdateProduct'
-  private admainUrl = 'https://localhost:44343/api/Admin/listAdmins '
-  private DeleteUrl ='https://localhost:44343/api/Products/Delete'
-  private mainProductListUrl ='https://localhost:44343/api/Products/mainProductList'
-  private baseUrl = 'https://localhost:44343/api/products';
-  private deleteProductlUrl = 'https://localhost:44343/api/products/deleteProduct/';
+  private mainProductsUrl = 'https://meryamtest-001-site1.etempurl.com/api/Products/listProducts'
+  private CreateModelUrl = 'https://meryamtest-001-site1.etempurl.com/api/Products/Create'
+  private EditModelUrl ='https://meryamtest-001-site1.etempurl.com/api/Products/Edit'
+  private OptionListlUrl ='https://meryamtest-001-site1.etempurl.com/api/Products/option'
+  private subProductlUrl ='https://meryamtest-001-site1.etempurl.com/api/Products/getsubProducts/'
+  private OptionValuesListlUrl ='https://meryamtest-001-site1.etempurl.com/api/Products/optionValues'
+  private ProductsSearchlUrl = 'https://meryamtest-001-site1.etempurl.com/api/products/search'
+  private ProductsCreateUrl = 'https://meryamtest-001-site1.etempurl.com/api/products/CreateProduct'
+  private getProductUrl = 'https://meryamtest-001-site1.etempurl.com/api/products/GetProduct'
+  private UpdateProductUrl ='https://meryamtest-001-site1.etempurl.com/api/products/UpdateProduct'
+  private admainUrl = 'https://meryamtest-001-site1.etempurl.com/api/Admin/listAdmins '
+  private DeleteUrl ='https://meryamtest-001-site1.etempurl.com/api/Products/Delete'
+  private mainProductListUrl ='https://meryamtest-001-site1.etempurl.com/api/Products/mainProductList'
+  private baseUrl = 'https://meryamtest-001-site1.etempurl.com/api/products';
+  private deleteProductlUrl = 'https://meryamtest-001-site1.etempurl.com/api/products/deleteProduct/';
 
   //// عناوين الـ API
   //private readonly mainProductsUrl = `${environment.apiUrl}Products/listProducts`;

@@ -5,7 +5,7 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root'
 })
 export class SubProductService {
-  private baseUrl = 'http://localhost:44343/api/Products';
+  private baseUrl = 'https://meryamtest-001-site1.etempurl.com/api/Products';
 
   private http = inject(HttpClient);
 

@@ -15,7 +15,7 @@ export class UserLoginService {
   private http = inject(HttpClient);
   private tokenKey = 'userToken'; // مفتاح تخزين التوكن
 
-  private loginUrl = 'https://localhost:7170/api/UserAuth/login'
+  private loginUrl = 'https://meryamtest-001-site1.etempurl.com/api/UserAuth/login'
   login(loginInput: loginModel): Observable<any> {
     return this.http.post<any>(this.loginUrl, loginInput);
 
