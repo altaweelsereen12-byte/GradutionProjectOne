@@ -79,6 +79,11 @@ namespace ControlPanleAPI.Controllers
                     CustomerPhone = oi.Order.User.MobileNumber,
                     ShippingAddress = oi.Order.ShoppingAddress,
                     DeliveryInstructions = oi.Order.DeliveryInstructions,
+                    ServiceStatus=oi.ServiceStatus,
+                    ServiceCancelAt=oi.CancelledAt,
+                    ServiceCancelReason=oi.CancelReason
+                    
+
                 })
                 .ToListAsync();
 
@@ -90,9 +95,9 @@ namespace ControlPanleAPI.Controllers
         //  مقدّم الخدمة يغيّر حالة الأوردر المرتبط بخدمته
         //  (نغيّر حالة الـ Order كاملاً لأن الأوردر = طلب خدمة واحدة عادةً)
         // ══════════════════════════════════════════════════════════
-        [HttpPut("update-status/{orderId}")]
+        [HttpPut("update-status/{orderId}/{serviceId}")]
         public async Task<IActionResult> UpdateStatus(
-            int orderId,
+            int orderId,int? serviceId,
             [FromBody] UpdateServiceOrderStatusDto dto)
         {
             var providerId = GetUserId();
@@ -114,18 +119,33 @@ namespace ControlPanleAPI.Controllers
             // لا تسمح بتغيير حالة أوردر ملغي أو مسلّم
             if (order.Status == (int)OrderStatus.Cancelled || order.Status == (int)OrderStatus.Delivered)
                 return BadRequest(new { message = "Cannot change status of a completed/cancelled order." });
+            if (serviceId.HasValue) {
+                var service = _orderItemRepo.Query().Where(x => x.ServiceOfferingId == serviceId).FirstOrDefault();
+               
+                if (service == null) return NotFound(); 
 
-            order.Status = dto.Status;
-            order.UpdatedAt = DateTime.UtcNow;
+                if(service.ServiceStatus.HasValue && ( service.ServiceStatus.Value == (int)OrderStatus.Delivered||service.ServiceStatus== (int)OrderStatus.Cancelled))
+                    return BadRequest(new { message = "Cannot change status of a completed/cancelled service." });
 
-            if (dto.Status == 5) // Cancelled
-            {
-                order.CancelReason = dto.CancelReason;
-                order.CancelledAt = DateTime.UtcNow;
-                order.CancelledBy = "Provider";
+                if(dto.Status==(int)OrderStatus.Delivered)
+                    order.Status = (int)OrderStatus.Delivered;
+
+                service.ServiceStatus = dto.Status;
+                service.UpdatedAt = DateTime.UtcNow;
+
+                if (dto.Status == 5) // Cancelled
+                {
+                    service.CancelReason = dto.CancelReason;
+                    service.CancelledAt = DateTime.UtcNow;
+                    service.CancelledBy = "Provider";
+                }
+
+                _orderRepo.Update(order);
+                _orderItemRepo.Update(service);
+
+
             }
 
-            _orderRepo.Update(order);
             await _unitOfWork.SaveChangesAsync();
 
             return Ok(new { success = true, message = "Status updated successfully." });

@@ -16,7 +16,7 @@ export class OrderService {
   }
 
   getOrderItems(orderId: number) {
-    return this.http.get<OrderItemModel[]>(`${this.apiUrl}/${orderId}/items`);
+    return this.http.get<OrderItemModel[]>(`${this.apiUrl}/orderItems/${orderId}`);
   }
 
   updateOrderStatus(orderId: number, status: number, cancelReason?: string): Observable<any> {

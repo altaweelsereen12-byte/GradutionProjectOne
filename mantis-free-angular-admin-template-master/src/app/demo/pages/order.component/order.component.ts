@@ -151,6 +151,7 @@ export class OrderComponent {
       case 3: return 'Shipped';
       case 4: return 'Delivered';
       case 5: return 'Cancelled';
+      case 6: return 'Delivered Waiting Service Done';
       default: return 'Unknown';
     }
   }

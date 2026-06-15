@@ -326,22 +326,22 @@ requestActionError = '';
 // ── 4. Getters (أضفها بعد المتغيرات مباشرة) ─────────────────────
 
   get pendingRequestsCount(): number {
-  return this.serviceRequests.filter(r => r.orderStatus === 1).length;
+    return this.serviceRequests.filter(r => r.serviceStatus === 1).length;
 }
 
   get activeRequestsCount(): number {
-  return this.serviceRequests.filter(r => r.orderStatus === 2 || r.orderStatus === 3).length;
+    return this.serviceRequests.filter(r => r.serviceStatus === 2 || r.serviceStatus === 3).length;
 }
 
   get doneRequestsCount(): number {
-  return this.serviceRequests.filter(r => r.orderStatus === 4 || r.orderStatus === 5).length;
+    return this.serviceRequests.filter(r => r.serviceStatus === 4 || r.serviceStatus === 5).length;
 }
 
   get filteredRequests(): ServiceRequestForProvider[] {
-  switch (this.requestFilter) {
-    case 'pending': return this.serviceRequests.filter(r => r.orderStatus === 1);
-    case 'active': return this.serviceRequests.filter(r => r.orderStatus === 2 || r.orderStatus === 3);
-    case 'done': return this.serviceRequests.filter(r => r.orderStatus === 4 || r.orderStatus === 5);
+    switch (this.requestFilter) {
+      case 'pending': return this.serviceRequests.filter(r => r.serviceStatus === 1);
+      case 'active': return this.serviceRequests.filter(r => r.serviceStatus === 2 || r.serviceStatus === 3);
+      case 'done': return this.serviceRequests.filter(r => r.serviceStatus === 4 || r.serviceStatus === 5);
     default: return this.serviceRequests;
   }
 }
@@ -358,11 +358,11 @@ loadServiceRequests(): void {
 }
 
 // تغيير الحالة بدون إلغاء (Accept / Shipped / Delivered)
-changeRequestStatus(req: ServiceRequestForProvider, newStatus: number): void {
-  this.servicesService.updateStatus(req.orderId, { status: newStatus }).subscribe({
+  changeRequestStatus(req: ServiceRequestForProvider, newStatus: number): void {
+    this.servicesService.updateStatus(req.orderId, req.serviceOfferingId, { status: newStatus }).subscribe({
     next: () => {
       this.toastr.success('Status updated ✔️');
-      req.orderStatus = newStatus;   // تحديث فوري بدون re-fetch
+      req.serviceStatus = newStatus;   // تحديث فوري بدون re-fetch
     },
     error: err => this.toastr.error(err.error?.message || 'Failed to update status')
   });
@@ -388,7 +388,7 @@ confirmCancelRequest(): void {
   this.requestActionLoading = true;
   this.requestActionError = '';
 
-  this.servicesService.updateStatus(this.selectedRequest.orderId, {
+  this.servicesService.updateStatus(this.selectedRequest.orderId, this.selectedRequest.serviceOfferingId, {
     status: 5,
     cancelReason: this.cancelReasonInput.trim()
   }).subscribe({
@@ -396,7 +396,7 @@ confirmCancelRequest(): void {
       this.requestActionLoading = false;
       this.showCancelRequestModal = false;
       this.toastr.success('Request cancelled.');
-      this.selectedRequest!.orderStatus = 5;
+      this.selectedRequest!.serviceStatus = 5;
       this.selectedRequest!.cancelReason = this.cancelReasonInput;
       this.selectedRequest = null;
     },

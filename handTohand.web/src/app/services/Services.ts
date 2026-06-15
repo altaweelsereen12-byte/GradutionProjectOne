@@ -73,6 +73,10 @@ export interface ServiceRequestForProvider {
   customerPhone?: string;
   shippingAddress?: string;
   deliveryInstructions?: string;
+  serviceStatus: number;
+  serviceCancelReason?: string;
+  serviceCancelAt?: Date;
+
 }
 
 export interface UpdateServiceStatusDto {
@@ -192,9 +196,9 @@ export class ServicesService {
   }
 
   /** تحديث حالة أوردر */
-  updateStatus(orderId: number, dto: UpdateServiceStatusDto): Observable<any> {
+  updateStatus(orderId: number,serviceId:number, dto: UpdateServiceStatusDto): Observable<any> {
     return this.http.put(
-      `${this.BASE}/update-status/${orderId}`,
+      `${this.BASE}/update-status/${orderId}/${serviceId}`,
       dto,
       { headers: this.headers() }
     );

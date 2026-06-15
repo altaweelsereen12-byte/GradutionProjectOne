@@ -321,10 +321,10 @@
           <div class="req-list">
             <div class="req-card"
                  *ngFor="let r of filteredRequests"
-                 [class.req-pending]="r.orderStatus === 1"
-                 [class.req-processing]="r.orderStatus === 2"
-                 [class.req-delivered]="r.orderStatus === 4"
-                 [class.req-cancelled]="r.orderStatus === 5">
+                 [class.req-pending]="r.serviceStatus === 1"
+                 [class.req-processing]="r.serviceStatus === 2"
+                 [class.req-delivered]="r.serviceStatus === 4"
+                 [class.req-cancelled]="r.serviceStatus === 5">
 
               <!-- Card header -->
               <div class="req-card-head">
@@ -334,13 +334,13 @@
                 </div>
                 <span class="status-badge"
                       [ngClass]="{
-                        'pending':    r.orderStatus === 1,
-                        'processing': r.orderStatus === 2,
-                        'shipped':    r.orderStatus === 3,
-                        'delivered':  r.orderStatus === 4,
-                        'cancelled':  r.orderStatus === 5
+                        'pending':    r.serviceStatus === 1,
+                        'processing': r.serviceStatus === 2,
+                        'shipped':    r.serviceStatus === 3,
+                        'delivered':  r.serviceStatus === 4,
+                        'cancelled':  r.serviceStatus === 5
                       }">
-                  {{ getStatusText(r.orderStatus) }}
+                  {{ getStatusText(r.serviceStatus) }}
                 </span>
               </div>
 
@@ -373,12 +373,29 @@
                     JOD {{ r.unitPrice | number:'1.2-2' }}
                   </span>
                 </div>
+
+                <div class="req-detail-chip">
+                  <span class="chip-lbl">Order Status</span>
+                  <span class="chip-val" style="color:var(--accent); font-weight:700">
+                    <span class="status-badge"
+                          [ngClass]="{
+  'pending':    r.orderStatus === 1,
+  'processing': r.orderStatus === 2,
+  'shipped':    r.orderStatus === 3,
+  'delivered':  r.orderStatus === 4,
+  'cancelled':  r.orderStatus === 5
+}">
+                      {{ getStatusText(r.orderStatus) }}
+                    </span>
+                  </span>
+                </div>
               </div>
 
               <!-- Address / notes -->
               <div class="req-address" *ngIf="r.shippingAddress">
                 📍 {{ r.shippingAddress }}
               </div>
+              
               <div class="req-notes" *ngIf="r.notes">
                 🗒 <em>{{ r.notes }}</em>
               </div>
@@ -387,25 +404,25 @@
               </div>
 
               <!-- Cancel reason -->
-              <div class="req-cancel-reason" *ngIf="r.orderStatus === 5 && r.cancelReason">
-                ✕ Cancelled: {{ r.cancelReason }}
+              <div class="req-cancel-reason" *ngIf="r.serviceStatus === 5 && r.cancelReason">
+                ✕ Cancelled: {{ r.serviceCancelReason }}
               </div>
 
               <!-- Actions -->
               <div class="req-actions"
-                   *ngIf="r.orderStatus !== 4 && r.orderStatus !== 5">
+                   *ngIf="r.serviceStatus !== 4 && r.serviceStatus !== 5">
                 <button class="req-action-btn processing"
-                        *ngIf="r.orderStatus === 1"
+                        *ngIf="r.serviceStatus === 1"
                         (click)="changeRequestStatus(r, 2)">
                   ⚙️ Accept & Process
                 </button>
                 <button class="req-action-btn shipped"
-                        *ngIf="r.orderStatus === 2"
+                        *ngIf="r.serviceStatus === 2"
                         (click)="changeRequestStatus(r, 3)">
                   🚀 Mark as On The Way
                 </button>
                 <button class="req-action-btn delivered"
-                        *ngIf="r.orderStatus === 3"
+                        *ngIf="r.serviceStatus === 3"
                         (click)="changeRequestStatus(r, 4)">
                   ✅ Mark as Delivered
                 </button>

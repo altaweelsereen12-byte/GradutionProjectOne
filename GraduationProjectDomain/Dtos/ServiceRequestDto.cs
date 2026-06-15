@@ -39,6 +39,10 @@ namespace GraduationProjectDomain.Dtos
             public string? CustomerPhone { get; set; }
             public string? ShippingAddress { get; set; }
             public string? DeliveryInstructions { get; set; }
+            public int? ServiceStatus { get; set; }
+  public string ?ServiceCancelReason {  get; set; } 
+  public DateTime? ServiceCancelAt { get; set; }     
+
         }
 
         /// <summary>DTO لتحديث حالة أوردر-إيتم خدمة</summary>

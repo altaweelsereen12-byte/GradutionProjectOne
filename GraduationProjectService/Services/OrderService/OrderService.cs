@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -170,7 +171,9 @@ namespace GraduationProjectService.Services.OrderService
                         UnitPrice = service.Price,
                         Quantity = item.Quantity ?? 1,
                         SubTotal = subTotal,
-                        Notes = item.Notes
+                        Notes = item.Notes,                                       
+                        ServiceStatus = 1,   // Pending
+
                     });
 
                     totalAmount += subTotal;
@@ -218,6 +221,7 @@ namespace GraduationProjectService.Services.OrderService
         {
             var order = await _orderRepository.Query()
                 .Include(o => o.OrderItems)
+                .ThenInclude(x=>x.ServiceOffering)
                 .FirstOrDefaultAsync(o => o.Id == orderId);
 
             if (order == null)
@@ -256,8 +260,14 @@ namespace GraduationProjectService.Services.OrderService
                     _ProductVariantRepository.Update(variant);
                 }
             }
+            if (order.OrderItems.
+              Any(x => x.ServiceOfferingId.HasValue && x.ServiceStatus.HasValue&& x.ServiceStatus!=(long) OrderStatus.Delivered&&x.ServiceStatus!=(long) OrderStatus.Cancelled))
+            {
 
-            order.Status = request.Status;
+                order.Status =(int) OrderStatus.ProductDeliveredWaitingServiceDone;
+            }
+            else { 
+            order.Status = request.Status; }
             order.UpdatedAt = DateTime.UtcNow;
 
             await _unitOfWork.SaveChangesAsync();

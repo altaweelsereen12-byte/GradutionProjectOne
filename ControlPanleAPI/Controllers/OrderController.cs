@@ -170,6 +170,7 @@ namespace HandToHand.API.Controllers
             if (request.Status == 5 && string.IsNullOrWhiteSpace(request.CancelReason))
                 return BadRequest(new { message = "Cancel reason is required when cancelling an order" });
 
+
             await _orderService.UpdateOrderStatusAsync(orderId, request, updatedBy);
 
             return Ok(new { message = "Order status updated successfully" });

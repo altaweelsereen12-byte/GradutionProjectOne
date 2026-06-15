@@ -17,6 +17,11 @@ namespace GraduationProjectDomain.Entity
         public int Quantity { get; set; }
         public decimal SubTotal { get; set; }
         public string? Notes { get; set; }              // ✅ جديد للخدمات
+        public int ?ServiceStatus { get; set; }
+        public string? CancelledBy { get; set; }
+        public DateTime? CancelledAt { get; set; }
+        public string? CancelReason { get; set; }
+        public DateTime? UpdatedAt { get; set; }
 
         public virtual Order Order { get; set; } = null!;
         public virtual ProductVariant? ProductVariant { get; set; }
