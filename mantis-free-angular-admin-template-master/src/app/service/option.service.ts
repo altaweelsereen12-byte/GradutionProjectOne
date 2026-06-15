@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class OptionService {
-  private apiUrl = 'https://meryamtest-001-site1.atempurl.com/api/Option'; // عدّل الـ URL حسب المشروع
+  private apiUrl = 'https://meryamtest-001-site1.etempurl.com/api/Option'; // عدّل الـ URL حسب المشروع
 
   constructor(private http: HttpClient) { }
 

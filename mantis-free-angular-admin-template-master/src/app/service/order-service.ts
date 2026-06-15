@@ -8,7 +8,7 @@ import { Observable } from "rxjs";
 })
 export class OrderService {
   private tokenKey = 'jwtToken'; // مفتاح تخزين التوكن
-  private apiUrl = 'https://meryamtest-001-site1.atempurl.com/api/orders';
+  private apiUrl = 'https://meryamtest-001-site1.etempurl.com/api/orders';
   private http = inject(HttpClient);
 
   getPagedOrders(page: number, pageSize: number) {

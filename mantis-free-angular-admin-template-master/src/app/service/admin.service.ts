@@ -8,7 +8,7 @@ import { AdminDto } from '../model-view/admin.model';
 })
 export class AdminService {
 
-  private apiUrl = 'https://meryamtest-001-site1.atempurl.com/api/Admin';
+  private apiUrl = 'https://meryamtest-001-site1.etempurl.com/api/Admin';
 
   private http = inject(HttpClient);
 
