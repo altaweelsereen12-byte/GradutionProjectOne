@@ -17,7 +17,7 @@ import { UserToken } from '../model/register-model';
 @Injectable({ providedIn: 'root' })
 export class CommentService {
   private http = inject(HttpClient);
-  private base = 'https://localhost:44343/api';   // غيّر للـ URL الحقيقي إذا لزم
+  private base = 'https://sharumi-shop-eta.vercel.app/api';   // غيّر للـ URL الحقيقي إذا لزم
 
 
   private tokenKey = 'jwtToken'; // مفتاح تخزين التوكن

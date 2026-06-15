@@ -47,7 +47,7 @@ export class SearchResults implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
 
-  readonly BASE_URL = 'https://localhost:44343/api/GlobalSearch';
+  readonly BASE_URL = 'https://sharumi-shop-eta.vercel.app/api/GlobalSearch';
 
   // ── State ──────────────────────────────────────────────────────
   query = '';

@@ -96,8 +96,8 @@ export class ServicesService {
   private http = inject(HttpClient);
 
 
-  private api = 'https://localhost:44343/api/services';
-  private readonly BASE = 'https://localhost:44343/api/ServiceRequests';
+  private api = 'https://sharumi-shop-eta.vercel.app/api/services';
+  private readonly BASE = 'https://sharumi-shop-eta.vercel.app/api/ServiceRequests';
 
   private tokenKey = 'jwtToken'; // مفتاح تخزين التوكن
   getToken(): string | null {

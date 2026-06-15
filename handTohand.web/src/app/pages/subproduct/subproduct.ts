@@ -40,7 +40,7 @@ export class Subproduct {
     this.isLoadingSearch = true;
 
     this.http
-      .get<any[]>('https://localhost:44343/api/products/getSubProductListbyMain/' + id)
+      .get<any[]>('https://sharumi-shop-eta.vercel.app/api/products/getSubProductListbyMain/' + id)
       .subscribe(res => {
         this.isLoadingSearch = false;
 

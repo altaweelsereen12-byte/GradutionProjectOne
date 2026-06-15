@@ -250,7 +250,7 @@ export class Checkout implements OnInit, OnDestroy {
     const headers = new HttpHeaders({ Authorization: `Bearer ${token}` });
     this.isLoadingSearch = true;
 
-    this.http.post(`https://localhost:44343/api/orders/create`, orderData, { headers }).subscribe({
+    this.http.post(`https://sharumi-shop-eta.vercel.app/api/orders/create`, orderData, { headers }).subscribe({
       next: (res: any) => {
         this.isLoadingSearch = false;
         if (res?.success) {
@@ -273,7 +273,7 @@ export class Checkout implements OnInit, OnDestroy {
     const headers = new HttpHeaders({ Authorization: `Bearer ${token}` });
     this.isLoadingSearch = true;
 
-    this.http.get(`https://localhost:44343/api/cart/userDetails`, { headers }).subscribe({
+    this.http.get(`https://sharumi-shop-eta.vercel.app/api/cart/userDetails`, { headers }).subscribe({
       next: (res: any) => {
         this.isLoadingSearch = false;
         this.user = res;
@@ -294,7 +294,7 @@ export class Checkout implements OnInit, OnDestroy {
     const headers = new HttpHeaders({ Authorization: `Bearer ${token}` });
     this.isLoadingSearch = true;
 
-    this.http.get(`https://localhost:44343/api/cart/cartItem`, { headers }).subscribe({
+    this.http.get(`https://sharumi-shop-eta.vercel.app/api/cart/cartItem`, { headers }).subscribe({
       next: (res: any) => {
         this.isLoadingSearch = false;
         this.cartItems = res.items || [];

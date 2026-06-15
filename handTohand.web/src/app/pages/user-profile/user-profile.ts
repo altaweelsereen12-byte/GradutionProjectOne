@@ -128,7 +128,7 @@ export class UserProfile {
   openItemsModal(orderId: number,order:any) {
     this.isLoadingSearch = true;
     this.selectedOrderForOrder = order;
-    this.http.get<OrderItemModel[]>(`https://localhost:44343/api/orders/orderItems/${orderId}`)
+    this.http.get<OrderItemModel[]>(`https://sharumi-shop-eta.vercel.app/api/orders/orderItems/${orderId}`)
       .subscribe(items => {
         this.isLoadingSearch = false;
 
@@ -144,7 +144,7 @@ export class UserProfile {
     this.selectedOrderForInvoice = order;
     this.isLoadingSearch = true;
 
-    this.http.get<OrderItemModel[]>(`https://localhost:44343/api/orders/orderItems/${order.id}`)
+    this.http.get<OrderItemModel[]>(`https://sharumi-shop-eta.vercel.app/api/orders/orderItems/${order.id}`)
       .subscribe(items => {
         this.isLoadingSearch = false;
 
@@ -165,7 +165,7 @@ export class UserProfile {
     });
     this.isLoadingSearch = true;
 
-    this.http.get(`https://localhost:44343/api/cart/userDetails`, {
+    this.http.get(`https://sharumi-shop-eta.vercel.app/api/cart/userDetails`, {
       headers: headers,
     }).subscribe({
       next: (res: any) => {
@@ -188,7 +188,7 @@ export class UserProfile {
     });
     this.isLoadingSearch = true;
 
-    this.http.get<PagedOrdersModel>(`https://localhost:44343/api/orders/userOrders?page=${this.page}&pageSize=${this.pageSize}`,
+    this.http.get<PagedOrdersModel>(`https://sharumi-shop-eta.vercel.app/api/orders/userOrders?page=${this.page}&pageSize=${this.pageSize}`,
       { headers: headers })
       .subscribe(res => {
         this.isLoadingSearch = false;
@@ -234,7 +234,7 @@ export class UserProfile {
 
           this.isLoadingSearch = true;
 
-          this.http.put(`https://localhost:44343/api/orders/updateOrderStatus/${orderId}`, { status, cancelReason }, {
+          this.http.put(`https://sharumi-shop-eta.vercel.app/api/orders/updateOrderStatus/${orderId}`, { status, cancelReason }, {
             headers: headers
           }).subscribe(() => {
             this.isLoadingSearch = false;
@@ -261,7 +261,7 @@ export class UserProfile {
         this.isLoadingSearch = true;
 
         // الحالات الأخرى
-        this.http.put(`https://localhost:44343/api/orders/updateOrderStatus/${orderId}`, { status }).subscribe(() => {
+        this.http.put(`https://sharumi-shop-eta.vercel.app/api/orders/updateOrderStatus/${orderId}`, { status }).subscribe(() => {
           this.isLoadingSearch = false;
 
           this.toastr.success('Updated successfully ✔️')
@@ -283,7 +283,7 @@ export class UserProfile {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`
     });
-    this.http.post(`https://localhost:44343/api/UserAuth/updateProfile`, this.editUser, { headers: headers }).subscribe(() => {
+    this.http.post(`https://sharumi-shop-eta.vercel.app/api/UserAuth/updateProfile`, this.editUser, { headers: headers }).subscribe(() => {
       this.isLoadingSearch = false;
 
       this.toastr.success('Updated successfully ✔️')

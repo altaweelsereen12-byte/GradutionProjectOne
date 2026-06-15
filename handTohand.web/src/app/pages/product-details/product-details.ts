@@ -94,7 +94,7 @@ export class ProductDetails {
     this.isLoadingSearch = true;
 
     this.http
-      .get<ProductResultItemDto>('https://localhost:44343/api/products/GetProductUser/' + id)
+      .get<ProductResultItemDto>('https://sharumi-shop-eta.vercel.app/api/products/GetProductUser/' + id)
       .subscribe(res => {
         this.isLoadingSearch = false;
 
@@ -182,7 +182,7 @@ export class ProductDetails {
     });
     this.isLoadingSearch = true;
 
-    this.http.post(`https://localhost:44343/api/cart/add`, null, {
+    this.http.post(`https://sharumi-shop-eta.vercel.app/api/cart/add`, null, {
       headers: headers,
       params: {
         productVariantId: this.selectedVariant?.id,

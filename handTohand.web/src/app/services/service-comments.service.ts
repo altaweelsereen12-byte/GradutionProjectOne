@@ -7,7 +7,7 @@ import { ServiceCommentDto, ServiceRatingStatsDto } from './Services';
 
 @Injectable({ providedIn: 'root' })
 export class ServiceCommentsService {
-  private base = 'https://localhost:44343/api/service-comments';
+  private base = 'https://sharumi-shop-eta.vercel.app/api/service-comments';
   private http = inject(HttpClient);
 
   private authHeaders(): HttpHeaders {
