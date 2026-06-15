@@ -1,4 +1,5 @@
 {
+  "outputDirectory": "dist/handTohand.web",
   "rewrites": [
     {
       "source": "/(.*)",
