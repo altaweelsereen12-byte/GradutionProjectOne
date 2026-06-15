@@ -65,6 +65,7 @@ export class UserProfile {
 
   loadMyServices() {
     this.isServicesLoading = true;
+    this.serviceError = null;
     this.servicesService.getMyServices().subscribe({
       next: (data) => { this.myServices = data; this.isServicesLoading = false; },
       error: () => { this.isServicesLoading = false; }
@@ -98,10 +99,21 @@ export class UserProfile {
   }
 
   deleteService(id: number) {
+    this.serviceLoading = true;
+
     if (!confirm('Delete this service?')) return;
     this.servicesService.delete(id).subscribe({
-      next: () => this.loadMyServices()
+
+      next: () => {
+        this.serviceLoading = false;
+        this.loadMyServices()
+      } ,
+      error: (err) => {
+        this.serviceError = err.error?.message || 'Something went wrong';
+        this.serviceLoading = false;
+      }
     });
+  
   }
   getStatusText(status: number): string {
     switch (status) {

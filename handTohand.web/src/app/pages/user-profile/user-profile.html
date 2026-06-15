@@ -241,6 +241,7 @@
           <p>No services added yet</p>
           <button class="btn-outline-sage" (click)="openAddServiceModal()">Add Your First Service</button>
         </div>
+        <div class="alert alert-danger" *ngIf="serviceError">{{ serviceError }}</div>
 
         <div *ngIf="!isServicesLoading && myServices.length > 0" class="service-grid">
           <div class="service-card" *ngFor="let s of myServices">

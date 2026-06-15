@@ -161,7 +161,7 @@ public class ServicesController : ControllerBase
        x.Status == (int)OrderStatus.Delivered || x.Status == (int)OrderStatus.Cancelled)); 
 
         if(orderhaveService)
-            return NotFound(new { message = "Service have active order you cant delete " });
+            return NotFound(new { message = "The service have an active order you can't delete it ... " });
 
         _serviceRepo.Delete(service);
         await _unitOfWork.SaveChangesAsync();
