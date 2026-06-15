@@ -10,7 +10,7 @@ import { Observable } from 'rxjs';
 export class RegisterService {
   private http = inject(HttpClient); //inject:to use HttpClient-service here
 
-  private registerUrl: string ='https://meryamtest-001-site1.etempurl.com/api/login/register'//api endpoint
+  private registerUrl: string ='https://meryamtest-001-site1.atempurl.com/api/login/register'//api endpoint
   register(input: RegistrationModel): Observable<any> {
     const payload = JSON.parse(JSON.stringify(input)); // ensures plain object
     return this.http.post(this.registerUrl, payload, {

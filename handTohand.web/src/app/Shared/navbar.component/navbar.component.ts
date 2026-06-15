@@ -57,7 +57,7 @@ export class NavbarComponent {
     }
     this.isLoadingSearch = true;
 
-    this.http.post<any>('https://sharumi-shop-eta.vercel.app/api/UserAuth/register', this.registerModel)
+    this.http.post<any>('https://meryamtest-001-site1.atempurl.com/api/UserAuth/register', this.registerModel)
       .subscribe({
         next: (res) => {
           debugger
@@ -111,7 +111,7 @@ export class NavbarComponent {
   createLogin() {
     this.isLoadingSearch = true;
 
-    this.http.post<any>('https://sharumi-shop-eta.vercel.app/api/UserAuth/login', this.loginModel)
+    this.http.post<any>('https://meryamtest-001-site1.atempurl.com/api/UserAuth/login', this.loginModel)
       .subscribe({
         next: (res) => {
           this.isLoadingSearch = false;
@@ -158,7 +158,7 @@ export class NavbarComponent {
   verificationcode() {
     this.isLoadingSearch = true;
 
-    this.http.post<any>('https://sharumi-shop-eta.vercel.app/api/UserAuth/SendVerificationCode', this.resetInput).
+    this.http.post<any>('https://meryamtest-001-site1.atempurl.com/api/UserAuth/SendVerificationCode', this.resetInput).
       subscribe({
         next: (res) => {
           this.isLoadingSearch = false;
@@ -184,7 +184,7 @@ export class NavbarComponent {
   changePassword() {
     this.isLoadingSearch = true;
 
-    this.http.post<any>('https://sharumi-shop-eta.vercel.app/api/UserAuth/changePassword', this.resetInput).subscribe({
+    this.http.post<any>('https://meryamtest-001-site1.atempurl.com/api/UserAuth/changePassword', this.resetInput).subscribe({
       next: (res) => {
         this.isLoadingSearch = false;
 

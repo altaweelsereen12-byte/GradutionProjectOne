@@ -15,7 +15,7 @@ export class LoginService {
   private http = inject(HttpClient);
   private tokenKey = 'jwtToken'; // مفتاح تخزين التوكن
 
-  private loginUrl = 'https://meryamtest-001-site1.etempurl.com/api/Login/login'
+  private loginUrl = 'https://meryamtest-001-site1.atempurl.com/api/Login/login'
   login(loginInput: loginModel): Observable<any> {
     const payload = JSON.parse(JSON.stringify(loginInput)); // ensures plain object
 
@@ -26,7 +26,7 @@ export class LoginService {
   }
 
   
-  private sendvercodeUrl = 'https://meryamtest-001-site1.etempurl.com/api/login/SendVerificationCode'
+  private sendvercodeUrl = 'https://meryamtest-001-site1.atempurl.com/api/login/SendVerificationCode'
 
   sendVerificationCode(vc: changepasswordModel): Observable<any> {
     const payload = JSON.parse(JSON.stringify(vc)); // ensures plain object
@@ -35,7 +35,7 @@ export class LoginService {
 
     });
   }
-  private changePasswordUrl = 'https://meryamtest-001-site1.etempurl.com/api/login/changePassword'
+  private changePasswordUrl = 'https://meryamtest-001-site1.atempurl.com/api/login/changePassword'
 
   changePassword(cp: changepasswordModel): Observable<any> {
     const payload = JSON.parse(JSON.stringify(cp)); // ensures plain object

@@ -44,8 +44,9 @@ export class Cart {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`
     });
+ 
     this.isLoadingSearch = true;
-    this.http.get(`https://sharumi-shop-eta.vercel.app/api/cart/cartItem`, {
+    this.http.get(`https://meryamtest-001-site1.atempurl.com/api/cart/cartItem`, {
       headers: headers,
     }).subscribe({
       next: (res: any) => {
@@ -110,7 +111,7 @@ export class Cart {
       Authorization: `Bearer ${token}`
     });
     this.isLoadingSearch = true;
-    this.http.delete(`https://sharumi-shop-eta.vercel.app/api/cart/remove/${item.id}`, {
+    this.http.delete(`https://meryamtest-001-site1.atempurl.com/api/cart/remove/${item.id}`, {
       headers: headers,
     }).subscribe({
       next: () => {
@@ -143,7 +144,7 @@ export class Cart {
     });
     this.isLoadingSearch = true;
     this.http.put(
-      `https://sharumi-shop-eta.vercel.app/api/cart/update/${item.id}`,
+      `https://meryamtest-001-site1.atempurl.com/api/cart/update/${item.id}`,
       { quantity: item.quantity }, { headers }
     ).subscribe({
       next: (res: any) => {

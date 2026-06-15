@@ -65,7 +65,7 @@ export class DefaultComponent {
     totalOrdered: number;
   }[] = [];
 
-  private apiUrl = 'https://meryamtest-001-site1.etempurl.com/api/admin/dashboard';
+  private apiUrl = 'https://meryamtest-001-site1.atempurl.com/api/admin/dashboard';
 
 
   ngOnInit(): void {
