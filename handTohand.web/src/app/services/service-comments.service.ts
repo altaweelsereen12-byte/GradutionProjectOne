@@ -7,7 +7,7 @@ import { ServiceCommentDto, ServiceRatingStatsDto } from './Services';
 
 @Injectable({ providedIn: 'root' })
 export class ServiceCommentsService {
-  private base = 'https://meryamtest-001-site1.atempurl.com/api/service-comments';
+  private base = 'https://meryamtest-001-site1.etempurl.com/api/service-comments';
   private http = inject(HttpClient);
 
   private authHeaders(): HttpHeaders {

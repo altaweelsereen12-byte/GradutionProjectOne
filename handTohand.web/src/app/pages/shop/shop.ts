@@ -106,16 +106,16 @@ export class Shop implements OnInit {
   }
   loadAllOptions() {
     // مثال: جلب الخيارات من API
-    this.http.get<OptionsModel[]>('https://meryamtest-001-site1.atempurl.com/api/Products/option').subscribe(res => this.allOptions = res);
+    this.http.get<OptionsModel[]>('https://meryamtest-001-site1.etempurl.com/api/Products/option').subscribe(res => this.allOptions = res);
   }
   
 
   AllsubProducts() {
-    this.http.get<SubProductsModel[]>('https://meryamtest-001-site1.atempurl.com/api/Products/getsubProducts').subscribe(res => this.subProducts = res);
+    this.http.get<SubProductsModel[]>('https://meryamtest-001-site1.etempurl.com/api/Products/getsubProducts').subscribe(res => this.subProducts = res);
   }
   loadAllValues() {
     // مثال: جلب الخيارات من API
-    this.http.get<OptionValuesModel[]>('https://meryamtest-001-site1.atempurl.com/api/Products/optionValues').subscribe(res => this.allOptionValues = res);
+    this.http.get<OptionValuesModel[]>('https://meryamtest-001-site1.etempurl.com/api/Products/optionValues').subscribe(res => this.allOptionValues = res);
   }
 
   openedOptionId: number | null = null;
@@ -166,7 +166,7 @@ export class Shop implements OnInit {
     this.isLoadingSearch = true;
 
     this.resultProduct.items = [];
-    this.http.post<any>('https://meryamtest-001-site1.atempurl.com/api/products/searchUser', this.filters)
+    this.http.post<any>('https://meryamtest-001-site1.etempurl.com/api/products/searchUser', this.filters)
 .subscribe(res => {
       if (res) {
         this.resultProduct.items = res.items.map((p: any) => ({

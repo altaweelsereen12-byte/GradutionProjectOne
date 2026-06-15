@@ -250,7 +250,7 @@ export class Checkout implements OnInit, OnDestroy {
     const headers = new HttpHeaders({ Authorization: `Bearer ${token}` });
     this.isLoadingSearch = true;
 
-    this.http.post(`https://meryamtest-001-site1.atempurl.com/api/orders/create`, orderData, { headers }).subscribe({
+    this.http.post(`https://meryamtest-001-site1.etempurl.com/api/orders/create`, orderData, { headers }).subscribe({
       next: (res: any) => {
         this.isLoadingSearch = false;
         if (res?.success) {
@@ -273,7 +273,7 @@ export class Checkout implements OnInit, OnDestroy {
     const headers = new HttpHeaders({ Authorization: `Bearer ${token}` });
     this.isLoadingSearch = true;
 
-    this.http.get(`https://meryamtest-001-site1.atempurl.com/api/cart/userDetails`, { headers }).subscribe({
+    this.http.get(`https://meryamtest-001-site1.etempurl.com/api/cart/userDetails`, { headers }).subscribe({
       next: (res: any) => {
         this.isLoadingSearch = false;
         this.user = res;
@@ -294,7 +294,7 @@ export class Checkout implements OnInit, OnDestroy {
     const headers = new HttpHeaders({ Authorization: `Bearer ${token}` });
     this.isLoadingSearch = true;
 
-    this.http.get(`https://meryamtest-001-site1.atempurl.com/api/cart/cartItem`, { headers }).subscribe({
+    this.http.get(`https://meryamtest-001-site1.etempurl.com/api/cart/cartItem`, { headers }).subscribe({
       next: (res: any) => {
         this.isLoadingSearch = false;
         this.cartItems = res.items || [];

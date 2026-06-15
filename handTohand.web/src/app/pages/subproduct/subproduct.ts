@@ -40,7 +40,7 @@ export class Subproduct {
     this.isLoadingSearch = true;
 
     this.http
-      .get<any[]>('https://meryamtest-001-site1.atempurl.com/api/products/getSubProductListbyMain/' + id)
+      .get<any[]>('https://meryamtest-001-site1.etempurl.com/api/products/getSubProductListbyMain/' + id)
       .subscribe(res => {
         this.isLoadingSearch = false;
 

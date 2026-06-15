@@ -96,8 +96,8 @@ export class ServicesService {
   private http = inject(HttpClient);
 
 
-  private api = 'https://meryamtest-001-site1.atempurl.com/api/services';
-  private readonly BASE = 'https://meryamtest-001-site1.atempurl.com/api/ServiceRequests';
+  private api = 'https://meryamtest-001-site1.etempurl.com/api/services';
+  private readonly BASE = 'https://meryamtest-001-site1.etempurl.com/api/ServiceRequests';
 
   private tokenKey = 'jwtToken'; // مفتاح تخزين التوكن
   getToken(): string | null {

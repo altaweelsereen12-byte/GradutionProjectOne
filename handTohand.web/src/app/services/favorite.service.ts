@@ -18,7 +18,7 @@ export class FavoritesService {
   private favoriteIds = new Set<number>();
 
   private http = inject(HttpClient);
-  private readonly API = 'https://meryamtest-001-site1.atempurl.com/api/favorites';   // غيّر للـ URL الحقيقي إذا لزم
+  private readonly API = 'https://meryamtest-001-site1.etempurl.com/api/favorites';   // غيّر للـ URL الحقيقي إذا لزم
 
 
   private tokenKey = 'jwtToken'; // مفتاح تخزين التوكن

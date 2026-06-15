@@ -47,7 +47,7 @@ export class SearchResults implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
 
-  readonly BASE_URL = 'https://meryamtest-001-site1.atempurl.com/api/GlobalSearch';
+  readonly BASE_URL = 'https://meryamtest-001-site1.etempurl.com/api/GlobalSearch';
 
   // ── State ──────────────────────────────────────────────────────
   query = '';

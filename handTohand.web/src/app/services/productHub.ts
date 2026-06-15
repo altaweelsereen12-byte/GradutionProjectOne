@@ -17,7 +17,7 @@ import { UserToken } from '../model/register-model';
 @Injectable({ providedIn: 'root' })
 export class CommentService {
   private http = inject(HttpClient);
-  private base = 'https://meryamtest-001-site1.atempurl.com/api';   // غيّر للـ URL الحقيقي إذا لزم
+  private base = 'https://meryamtest-001-site1.etempurl.com/api';   // غيّر للـ URL الحقيقي إذا لزم
 
 
   private tokenKey = 'jwtToken'; // مفتاح تخزين التوكن
