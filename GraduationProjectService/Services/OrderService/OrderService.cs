@@ -19,6 +19,7 @@ namespace GraduationProjectService.Services.OrderService
         private readonly IRepository<ServiceOffering> _serviceOfferingRepository;
         private readonly IRepository<CartItem> _CartItemRepository;
         private readonly IRepository<Cart> _CartRepository;
+        private readonly IRepository<OrderItem> _OrderItemRepository;
         private readonly IUnitOfWork _unitOfWork;
 
         public OrderService(IRepository<Order> orderRepository,
@@ -26,6 +27,7 @@ namespace GraduationProjectService.Services.OrderService
             IRepository<ServiceOffering> serviceOfferingRepository,
             IRepository<CartItem> cartItemRepository,
             IRepository<Cart> cartRepository,
+            IRepository<OrderItem> orderItemRepository,
             IUnitOfWork unitOfWork)
         {
             _orderRepository = orderRepository;
@@ -34,6 +36,7 @@ namespace GraduationProjectService.Services.OrderService
             _CartRepository = cartRepository;
             _unitOfWork = unitOfWork;
             _serviceOfferingRepository = serviceOfferingRepository;
+            _OrderItemRepository=orderItemRepository;
         }
 
 
@@ -247,6 +250,27 @@ namespace GraduationProjectService.Services.OrderService
                     .Where(i => i.ProductVariantId != null)
                     .Select(i => i.ProductVariantId!.Value)
                     .ToList();
+
+                var serviceIds = order.OrderItems.Where(i => i.ServiceOfferingId != null)
+                    .Select(i => i.ServiceOfferingId!.Value)
+                    .ToList();
+                if (serviceIds != null && serviceIds.Count > 0)
+                {
+                    var services = await _serviceOfferingRepository.Query()
+                       .Where(v => serviceIds.Contains(v.Id))
+                       .ToListAsync();
+
+                    foreach (var item in order.OrderItems)
+                    {
+                        if (item.ServiceOfferingId.HasValue)
+                        {
+                            var service = services?.First(v => v.Id == item.ServiceOfferingId);
+
+                            item.ServiceStatus = (int)OrderStatus.Cancelled;
+                            _OrderItemRepository.Update(item);  
+                        }
+                    }
+                }
                 if (variantIds != null && variantIds.Count > 0)
                 {
                     var variants = await _ProductVariantRepository.Query()
@@ -264,11 +288,12 @@ namespace GraduationProjectService.Services.OrderService
                         }
                     }
                 }
+
             }
             if (order.OrderItems.
               Any(x => x.ServiceOfferingId.HasValue && x.ServiceStatus.HasValue&& x.ServiceStatus!=(long) OrderStatus.Delivered&&x.ServiceStatus!=(long) OrderStatus.Cancelled))
             {
-
+                
                 order.Status =(int) OrderStatus.ProductDeliveredWaitingServiceDone;
             }
             else { 
