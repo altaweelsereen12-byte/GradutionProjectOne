@@ -1,114 +1,212 @@
-<div class="container my-4" *ngIf="tokenuser.given_name =='SuperAdmin'">
+<div class="dashboard" *ngIf="tokenuser.given_name == 'SuperAdmin'">
 
-  <!-- ===== Summary Cards ===== -->
-  <div class="row g-3 mb-4">
+  <!-- ===== Header ===== -->
+  <div class="dash-header">
+    <div class="dash-header__left">
+      <h1 class="dash-title">Dashboard</h1>
+      <span class="dash-date">{{ today | date:'EEEE, MMM d, y' }}</span>
+    </div>
+    <div class="dash-header__right">
+      <span class="dash-badge dash-badge--blue">
+        <i nz-icon nzType="crown" nzTheme="outline"></i>
+        Super Admin
+      </span>
+    </div>
+  </div>
 
-    <!-- Orders Today -->
-    <div class="col-md-3 col-sm-6">
-      <div class="card shadow-sm text-center p-3">
-        <i nz-icon nzType="shopping-cart" nzTheme="outline" class="card-icon"></i>
-        <h5>Orders Today</h5>
-        <h3>{{ productsWithOrdersToday }}</h3>
-      </div>
+  <!-- ===== Orders Section ===== -->
+  <div class="dash-section">
+    <div class="dash-section__title">
+      <i nz-icon nzType="shopping-cart" nzTheme="outline"></i>
+      Orders overview
     </div>
 
-    <!-- Pending -->
-    <div class="col-md-3 col-sm-6">
-      <div class="card shadow-sm text-center p-3 pending">
-        <i nz-icon nzType="clock-circle" nzTheme="outline" class="card-icon"></i>
-        <h5>Pending Orders</h5>
-        <h3>{{ pendingOrders }}</h3>
+    <div class="stat-grid">
+
+      <div class="stat-card stat-card--blue">
+        <div class="stat-card__icon stat-card__icon--blue">
+          <i nz-icon nzType="shopping-cart" nzTheme="outline"></i>
+        </div>
+        <div class="stat-card__body">
+          <span class="stat-card__label">Orders today</span>
+          <span class="stat-card__value">{{ productsWithOrdersToday }}</span>
+        </div>
       </div>
+
+      <div class="stat-card stat-card--amber">
+        <div class="stat-card__icon stat-card__icon--amber">
+          <i nz-icon nzType="clock-circle" nzTheme="outline"></i>
+        </div>
+        <div class="stat-card__body">
+          <span class="stat-card__label">Pending</span>
+          <span class="stat-card__value">{{ pendingOrders }}</span>
+        </div>
+      </div>
+
+      <div class="stat-card stat-card--cyan">
+        <div class="stat-card__icon stat-card__icon--cyan">
+          <i nz-icon nzType="sync" nzTheme="outline" class="spin"></i>
+        </div>
+        <div class="stat-card__body">
+          <span class="stat-card__label">Processing</span>
+          <span class="stat-card__value">{{ processingOrders }}</span>
+        </div>
+      </div>
+
+      <div class="stat-card stat-card--purple">
+        <div class="stat-card__icon stat-card__icon--purple">
+          <i nz-icon nzType="car" nzTheme="outline"></i>
+        </div>
+        <div class="stat-card__body">
+          <span class="stat-card__label">Shipped</span>
+          <span class="stat-card__value">{{ shippedOrders }}</span>
+        </div>
+      </div>
+
+      <div class="stat-card stat-card--green">
+        <div class="stat-card__icon stat-card__icon--green">
+          <i nz-icon nzType="check-circle" nzTheme="outline"></i>
+        </div>
+        <div class="stat-card__body">
+          <span class="stat-card__label">Delivered</span>
+          <span class="stat-card__value">{{ deliveredOrders }}</span>
+        </div>
+      </div>
+
+      <div class="stat-card stat-card--red">
+        <div class="stat-card__icon stat-card__icon--red">
+          <i nz-icon nzType="close-circle" nzTheme="outline"></i>
+        </div>
+        <div class="stat-card__body">
+          <span class="stat-card__label">Cancelled</span>
+          <span class="stat-card__value">{{ cancelledOrders }}</span>
+        </div>
+      </div>
+
+      <div class="stat-card stat-card--gray">
+        <div class="stat-card__icon stat-card__icon--gray">
+          <i nz-icon nzType="shop" nzTheme="outline"></i>
+        </div>
+        <div class="stat-card__body">
+          <span class="stat-card__label">Product owners</span>
+          <span class="stat-card__value">{{ adminsCount }}</span>
+        </div>
+      </div>
+
+      <div class="stat-card stat-card--teal">
+        <div class="stat-card__icon stat-card__icon--teal">
+          <i nz-icon nzType="user" nzTheme="outline"></i>
+        </div>
+        <div class="stat-card__body">
+          <span class="stat-card__label">New users today</span>
+          <span class="stat-card__value">{{ usersToday }}</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== Charts Row ===== -->
+  <div class="chart-row">
+
+    <div class="chart-card">
+      <div class="chart-card__head">
+        <i nz-icon nzType="line-chart" nzTheme="outline"></i>
+        Monthly sales
+      </div>
+      <canvas id="salesChart"></canvas>
     </div>
 
-    <!-- Processing -->
-    <div class="col-md-3 col-sm-6">
-      <div class="card shadow-sm text-center p-3 processing">
-        <i nz-icon nzType="sync" nzTheme="outline" class="card-icon spin"></i>
-        <h5>Processing Orders</h5>
-        <h3>{{ processingOrders }}</h3>
+    <div class="chart-card">
+      <div class="chart-card__head">
+        <i nz-icon nzType="trophy" nzTheme="outline"></i>
+        Top products
       </div>
-    </div>
-
-    <!-- Shipped -->
-    <div class="col-md-3 col-sm-6">
-      <div class="card shadow-sm text-center p-3 shipped">
-        <i nz-icon nzType="car" nzTheme="outline" class="card-icon"></i>
-        <h5>Shipped Orders</h5>
-        <h3>{{ shippedOrders }}</h3>
-      </div>
-    </div>
-
-    <!-- Delivered -->
-    <div class="col-md-3 col-sm-6">
-      <div class="card shadow-sm text-center p-3 delivered">
-        <i nz-icon nzType="check-circle" nzTheme="outline" class="card-icon"></i>
-        <h5>Delivered Orders</h5>
-        <h3>{{ deliveredOrders }}</h3>
-      </div>
-    </div>
-
-    <!-- Cancelled -->
-    <div class="col-md-3 col-sm-6">
-      <div class="card shadow-sm text-center p-3 cancelled">
-        <i nz-icon nzType="close-circle" nzTheme="outline" class="card-icon"></i>
-        <h5>Cancelled Orders</h5>
-        <h3>{{ cancelledOrders }}</h3>
-      </div>
-    </div>
-
-    <!-- Products Owner -->
-    <div class="col-md-3 col-sm-6">
-      <div class="card shadow-sm text-center p-3">
-        <i nz-icon nzType="shop" nzTheme="outline" class="card-icon"></i>
-        <h5>Products Owner</h5>
-        <h3>{{ adminsCount }}</h3>
-      </div>
-    </div>
-
-    <!-- Users Today -->
-    <div class="col-md-3 col-sm-6">
-      <div class="card shadow-sm text-center p-3">
-        <i nz-icon nzType="user" nzTheme="outline" class="card-icon"></i>
-        <h5>Users Today</h5>
-        <h3>{{ usersToday }}</h3>
-      </div>
+      <ul class="rank-list">
+        <li class="rank-list__item" *ngFor="let p of topProducts; let i = index">
+          <span class="rank-list__num">#{{ i + 1 }}</span>
+          <span class="rank-list__name">{{ p.productName }}</span>
+          <span class="rank-badge">{{ p.totalOrdered }}</span>
+        </li>
+      </ul>
     </div>
 
   </div>
 
-  <!-- ===== Charts & Lists ===== -->
-  <div class="row g-3 mb-4">
-
-    <!-- Monthly Sales -->
-    <div class="col-lg-6 col-md-12">
-      <div class="card shadow-sm p-3">
-        <h5>
-          <i nz-icon nzType="line-chart" nzTheme="outline" class="me-2"></i>
-          Monthly Sales
-        </h5>
-        <canvas id="salesChart"></canvas>
-      </div>
+  <!-- ===== Services Section ===== -->
+  <div class="dash-section">
+    <div class="dash-section__title">
+      <i nz-icon nzType="tool" nzTheme="outline"></i>
+      Services overview
     </div>
 
-    <!-- Top Products -->
-    <div class="col-lg-6 col-md-12">
-      <div class="card shadow-sm p-3">
-        <h5>
-          <i nz-icon nzType="appstore" nzTheme="outline" class="me-2"></i>
-          Top Products
-        </h5>
-        <ul class="list-group list-group-flush">
-          <li class="list-group-item" *ngFor="let p of topProducts">
-            {{ p.productName }}
-            <span class="badge bg-primary float-end">
-              {{ p.totalOrdered }}
-            </span>
-          </li>
-        </ul>
-      </div>
-    </div>
+    <div class="stat-grid stat-grid--4">
 
+      <div class="stat-card stat-card--blue">
+        <div class="stat-card__icon stat-card__icon--blue">
+          <i nz-icon nzType="tool" nzTheme="outline"></i>
+        </div>
+        <div class="stat-card__body">
+          <span class="stat-card__label">Services today</span>
+          <span class="stat-card__value">{{ totalServiceRequestsToday }}</span>
+        </div>
+      </div>
+
+      <div class="stat-card stat-card--amber">
+        <div class="stat-card__icon stat-card__icon--amber">
+          <i nz-icon nzType="clock-circle" nzTheme="outline"></i>
+        </div>
+        <div class="stat-card__body">
+          <span class="stat-card__label">Pending</span>
+          <span class="stat-card__value">{{ pendingServices }}</span>
+        </div>
+      </div>
+
+      <div class="stat-card stat-card--green">
+        <div class="stat-card__icon stat-card__icon--green">
+          <i nz-icon nzType="check-circle" nzTheme="outline"></i>
+        </div>
+        <div class="stat-card__body">
+          <span class="stat-card__label">Done</span>
+          <span class="stat-card__value">{{ acceptedServices }}</span>
+        </div>
+      </div>
+
+      <div class="stat-card stat-card--red">
+        <div class="stat-card__icon stat-card__icon--red">
+          <i nz-icon nzType="close-circle" nzTheme="outline"></i>
+        </div>
+        <div class="stat-card__body">
+          <span class="stat-card__label">Cancelled</span>
+          <span class="stat-card__value">{{ rejectedServices }}</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== Top Services ===== -->
+  <div class="chart-card chart-card--full">
+    <div class="chart-card__head">
+      <i nz-icon nzType="appstore" nzTheme="outline"></i>
+      Top requested services
+    </div>
+    <ul class="service-list">
+      <li class="service-list__item" *ngFor="let s of topServices">
+        <img *ngIf="s.imageUrl"
+             [src]="s.imageUrl"
+             class="service-list__thumb"
+             alt="service" />
+        <div class="service-list__icon" *ngIf="!s.imageUrl">
+          <i nz-icon nzType="tool" nzTheme="outline"></i>
+        </div>
+        <div class="service-list__info">
+          <span class="service-list__name">{{ s.title }}</span>
+          <span class="service-list__meta">{{ s.category }} &mdash; ${{ s.price }}</span>
+        </div>
+        <span class="rank-badge rank-badge--teal">{{ s.totalRequested }} req</span>
+      </li>
+    </ul>
   </div>
 
 </div>

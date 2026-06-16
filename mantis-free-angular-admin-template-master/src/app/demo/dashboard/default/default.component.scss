@@ -1,175 +1,467 @@
-.card {
-  .card-body.dashboard-card {
-    padding: 18px;
-    padding-bottom: 20px;
-  }
-}
+// ─── Design Tokens ──────────────────────────────────────────────────────────
 
-.user-group {
-  img {
-    position: relative;
-    width: 35px;
-    height: 35px;
-    border-radius: 50%;
-    z-index: 2;
-    transition: all 0.1s ease-in-out;
-    border: 2px solid var(--bs-white);
-    + img {
-      margin-left: -14px;
-    }
-    &:hover {
-      z-index: 5;
-    }
-  }
-}
+$font-sans: 'Inter', 'Segoe UI', sans-serif;
 
-.badge-circle {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
+// Palette
+$blue: #378ADD;
+$blue-bg: #E6F1FB;
+$blue-text: #185FA5;
 
-/* ===== General ===== */
-.container {
-  max-width: 1400px;
-}
+$amber: #EF9F27;
+$amber-bg: #FAEEDA;
+$amber-text: #854F0B;
 
-h5 {
-  font-weight: 600;
-  color: #6c757d;
-  margin-bottom: 0.5rem;
-}
+$cyan: #0dcaf0;
+$cyan-bg: #e0f8fd;
+$cyan-text: #0a7d99;
 
-/* ===== Cards ===== */
-.card {
-  border: none;
-  border-radius: 16px;
-  background: linear-gradient(145deg, #ffffff, #f3f4f6);
-  transition: all 0.35s ease;
-  position: relative;
-  overflow: hidden;
-}
+$purple: #7F77DD;
+$purple-bg: #EEEDFE;
+$purple-text: #534AB7;
 
-/* subtle top line */
-.card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  background: linear-gradient(90deg, #0d6efd, #6610f2);
-  opacity: 0.85;
-}
+$green: #1D9E75;
+$green-bg: #E1F5EE;
+$green-text: #0F6E56;
 
-.card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.12);
-}
+$teal: #17b8a6;
+$teal-bg: #e0f7f5;
+$teal-text: #0d7a72;
 
-/* ===== Numbers ===== */
-.card h3 {
-  font-size: 2.2rem;
-  font-weight: 700;
-  margin: 0;
-  color: #212529;
-}
+$red: #E24B4A;
+$red-bg: #FCEBEB;
+$red-text: #A32D2D;
 
-/* ===== Summary Cards Spacing ===== */
-.row.g-3 > div {
-  display: flex;
-}
+$gray: #888780;
+$gray-bg: #F1EFE8;
+$gray-text: #5F5E5A;
 
-.row.g-3 .card {
-  width: 100%;
-}
+// Layout
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 16px;
 
-/* ===== Status Color Variations ===== */
-.card.pending::before {
-  background: linear-gradient(90deg, #ffc107, #ffca2c);
-}
-
-.card.processing::before {
-  background: linear-gradient(90deg, #0dcaf0, #31d2f2);
-}
-
-.card.shipped::before {
-  background: linear-gradient(90deg, #0d6efd, #3d8bfd);
-}
-
-.card.delivered::before {
-  background: linear-gradient(90deg, #198754, #2fb380);
-}
-
-.card.cancelled::before {
-  background: linear-gradient(90deg, #dc3545, #ff6b6b);
-}
-
-/* ===== Charts ===== */
-canvas {
-  max-height: 320px;
-}
-
-/* ===== List (Top Products) ===== */
-.list-group-item {
-  border: none;
-  padding: 0.75rem 0;
-  font-weight: 500;
-}
-
-.list-group-item:not(:last-child) {
-  border-bottom: 1px dashed #dee2e6;
-}
-
-.badge {
-  font-size: 0.9rem;
-  padding: 0.5em 0.75em;
-  border-radius: 10px;
-}
-
-/* ===== Section Titles ===== */
-.card > h5 {
-  font-size: 1.1rem;
-  color: #495057;
-  margin-bottom: 1rem;
-}
-
-/* ===== Responsive ===== */
-@media (max-width: 768px) {
-  .card h3 {
-    font-size: 1.8rem;
-  }
-}
-.card-icon {
-  font-size: 2.2rem;
-  margin-bottom: 0.5rem;
-  color: #0d6efd;
-}
-
-.processing .card-icon {
-  color: #0dcaf0;
-}
-
-.shipped .card-icon {
-  color: #0d6efd;
-}
-
-.delivered .card-icon {
-  color: #198754;
-}
-
-.cancelled .card-icon {
-  color: #dc3545;
-}
-
-/* spinning animation for processing */
-.spin {
-  animation: spin 2s linear infinite;
-}
+// ─── Utility ────────────────────────────────────────────────────────────────
 
 @keyframes spin {
-  100% {
+  to {
     transform: rotate(360deg);
+  }
+}
+
+.spin {
+  display: inline-block;
+  animation: spin 1.8s linear infinite;
+}
+
+// ─── Dashboard Shell ────────────────────────────────────────────────────────
+
+.dashboard {
+  padding: 1.75rem 2rem;
+  max-width: 1400px;
+  font-family: $font-sans;
+
+  @media (max-width: 768px) {
+    padding: 1rem;
+  }
+}
+
+// ─── Header ─────────────────────────────────────────────────────────────────
+
+.dash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  &__left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+.dash-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.dash-date {
+  font-size: 13px;
+  color: $gray-text;
+  font-weight: 400;
+}
+
+.dash-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+
+  &--blue {
+    background: $blue-bg;
+    color: $blue-text;
+  }
+}
+
+// ─── Section ────────────────────────────────────────────────────────────────
+
+.dash-section {
+  margin-bottom: 1.5rem;
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: $gray-text;
+    margin-bottom: 0.85rem;
+
+    [nz-icon] {
+      font-size: 14px;
+    }
+  }
+}
+
+// ─── Stat Grid ──────────────────────────────────────────────────────────────
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+
+  &--4 {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
+
+// ─── Stat Card ──────────────────────────────────────────────────────────────
+
+.stat-card {
+  background: #fff;
+  border-radius: $radius-lg;
+  border: 1px solid #f0f0f0;
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    border-radius: $radius-lg 0 0 $radius-lg;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+  }
+  // Color variants — accent bar
+  &--blue::after {
+    background: $blue;
+  }
+
+  &--amber::after {
+    background: $amber;
+  }
+
+  &--cyan::after {
+    background: $cyan;
+  }
+
+  &--purple::after {
+    background: $purple;
+  }
+
+  &--green::after {
+    background: $green;
+  }
+
+  &--teal::after {
+    background: $teal;
+  }
+
+  &--red::after {
+    background: $red;
+  }
+
+  &--gray::after {
+    background: $gray;
+  }
+
+  &__icon {
+    width: 42px;
+    height: 42px;
+    border-radius: $radius-sm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+
+    &--blue {
+      background: $blue-bg;
+      color: $blue-text;
+    }
+
+    &--amber {
+      background: $amber-bg;
+      color: $amber-text;
+    }
+
+    &--cyan {
+      background: $cyan-bg;
+      color: $cyan-text;
+    }
+
+    &--purple {
+      background: $purple-bg;
+      color: $purple-text;
+    }
+
+    &--green {
+      background: $green-bg;
+      color: $green-text;
+    }
+
+    &--teal {
+      background: $teal-bg;
+      color: $teal-text;
+    }
+
+    &--red {
+      background: $red-bg;
+      color: $red-text;
+    }
+
+    &--gray {
+      background: $gray-bg;
+      color: $gray-text;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  &__label {
+    font-size: 12px;
+    font-weight: 500;
+    color: $gray-text;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__value {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+}
+
+// ─── Chart Row ──────────────────────────────────────────────────────────────
+
+.chart-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 1.5rem;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ─── Chart Card ─────────────────────────────────────────────────────────────
+
+.chart-card {
+  background: #fff;
+  border-radius: $radius-lg;
+  border: 1px solid #f0f0f0;
+  padding: 1.25rem 1.5rem;
+
+  &--full {
+    width: 100%;
+    margin-bottom: 1.5rem;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin-bottom: 1.1rem;
+
+    [nz-icon] {
+      font-size: 16px;
+      color: $blue-text;
+    }
+  }
+
+  canvas {
+    max-height: 300px;
+    width: 100% !important;
+  }
+}
+
+// ─── Rank List (Top Products) ────────────────────────────────────────────────
+
+.rank-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px dashed #f0f0f0;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__num {
+    font-size: 12px;
+    font-weight: 700;
+    color: $gray-text;
+    min-width: 24px;
+  }
+
+  &__name {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1a1a2e;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+// ─── Rank Badge ─────────────────────────────────────────────────────────────
+
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background: $blue-bg;
+  color: $blue-text;
+  flex-shrink: 0;
+  white-space: nowrap;
+
+  &--teal {
+    background: $teal-bg;
+    color: $teal-text;
+  }
+}
+
+// ─── Service List ────────────────────────────────────────────────────────────
+
+.service-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid #f5f5f5;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__thumb {
+    width: 42px;
+    height: 42px;
+    border-radius: $radius-sm;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid #f0f0f0;
+  }
+
+  &__icon {
+    width: 42px;
+    height: 42px;
+    border-radius: $radius-sm;
+    background: $blue-bg;
+    color: $blue-text;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a2e;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__meta {
+    font-size: 12px;
+    color: $gray-text;
+  }
+}
+
+// ─── Responsive ─────────────────────────────────────────────────────────────
+
+@media (max-width: 576px) {
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat-card__value {
+    font-size: 1.35rem;
+  }
+
+  .dash-title {
+    font-size: 1.3rem;
   }
 }

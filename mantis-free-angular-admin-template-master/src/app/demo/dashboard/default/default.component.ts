@@ -1,6 +1,4 @@
-// angular import
 import { CommonModule } from '@angular/common';
-// project import
 import { IconService, IconDirective } from '@ant-design/icons-angular';
 import {
   FallOutline,
@@ -26,23 +24,39 @@ export class DefaultComponent implements OnInit, AfterViewInit {
   private iconService = inject(IconService);
   private http = inject(HttpClient);
   private loginservice = inject(LoginService);
-
+  today: Date;
   tokenuser: any;
 
-  // ================== COUNTERS ==================
+  // ── Orders ────────────────────────────────────────────────────────────────
   productsWithOrdersToday = 0;
   pendingOrders = 0;
   processingOrders = 0;
   shippedOrders = 0;
   deliveredOrders = 0;
   cancelledOrders = 0;
+
+  // ── Users ─────────────────────────────────────────────────────────────────
   usersToday = 0;
   adminsCount = 0;
 
-  // ================== CHART ==================
+  // ── Services ✅ ───────────────────────────────────────────────────────────
+  totalServiceRequestsToday = 0;
+  pendingServices = 0;
+  acceptedServices = 0;
+  rejectedServices = 0;
+  topServices: {
+    serviceId: number;
+    title: string;
+    category: string;
+    price: number;
+    imageUrl: string;
+    totalRequested: number;
+  }[] = [];
+
+  // ── Chart ─────────────────────────────────────────────────────────────────
   salesChart!: Chart;
 
-  // ================== TABLE ==================
+  // ── Top Products Table ────────────────────────────────────────────────────
   topProducts: { productName: string; totalOrdered: number }[] = [];
 
   private apiUrl = 'https://meryamtest-001-site1.etempurl.com/api/admin/dashboard';
@@ -51,6 +65,7 @@ export class DefaultComponent implements OnInit, AfterViewInit {
     this.iconService.addIcon(
       ...[RiseOutline, FallOutline, SettingOutline, GiftOutline, MessageOutline]
     );
+    this.today = new Date()
   }
 
   ngOnInit(): void {
@@ -58,14 +73,15 @@ export class DefaultComponent implements OnInit, AfterViewInit {
     this.loadDashboardCounters();
     this.loadUsersInfo();
     this.loadTopProducts();
+    this.loadServicesSummary();   // ✅ جديد
+    this.loadTopServices();       // ✅ جديد
   }
 
-  // Chart depends on the DOM being ready — use AfterViewInit
   ngAfterViewInit(): void {
     this.loadMonthlySalesChart();
   }
 
-  // ================== DASHBOARD COUNTERS ==================
+  // ── Dashboard counters ────────────────────────────────────────────────────
   loadDashboardCounters(): void {
     this.http.get<any>(`${this.apiUrl}/orders-summary`).subscribe(res => {
       this.productsWithOrdersToday = res.totalOrdersToday ?? 0;
@@ -73,12 +89,11 @@ export class DefaultComponent implements OnInit, AfterViewInit {
       this.processingOrders = res.processing ?? 0;
       this.shippedOrders = res.shipped ?? 0;
       this.deliveredOrders = res.delivered ?? 0;
-      // API returns "canceled" (single l) — map to component property
-      this.cancelledOrders = res.canceled ?? 0;
+      this.cancelledOrders = res.cancelled ?? 0;
     });
   }
 
-  // ================== USERS & ADMINS ==================
+  // ── Users & admins ────────────────────────────────────────────────────────
   loadUsersInfo(): void {
     this.http.get<any>(`${this.apiUrl}/users-summary`).subscribe(res => {
       this.usersToday = res.usersToday ?? 0;
@@ -86,30 +101,26 @@ export class DefaultComponent implements OnInit, AfterViewInit {
     });
   }
 
-  // ================== MONTHLY SALES CHART ==================
+  // ── Monthly sales chart ───────────────────────────────────────────────────
   loadMonthlySalesChart(): void {
     this.http.get<any[]>(`${this.apiUrl}/monthly-sales`).subscribe(data => {
       const labels = data.map(x => `Day ${x.day}`);
       const values = data.map(x => x.totalSales);
 
-      if (this.salesChart) {
-        this.salesChart.destroy();
-      }
+      if (this.salesChart) this.salesChart.destroy();
 
       this.salesChart = new Chart('salesChart', {
         type: 'line',
         data: {
           labels,
-          datasets: [
-            {
-              label: 'Sales',
-              data: values,
-              tension: 0.4,
-              fill: true,
-              borderColor: '#4a90d9',
-              backgroundColor: 'rgba(74,144,217,0.15)'
-            }
-          ]
+          datasets: [{
+            label: 'Sales',
+            data: values,
+            tension: 0.4,
+            fill: true,
+            borderColor: '#4a90d9',
+            backgroundColor: 'rgba(74,144,217,0.15)'
+          }]
         },
         options: {
           responsive: true,
@@ -120,10 +131,27 @@ export class DefaultComponent implements OnInit, AfterViewInit {
     });
   }
 
-  // ================== TOP PRODUCTS ==================
+  // ── Top products ──────────────────────────────────────────────────────────
   loadTopProducts(): void {
     this.http.get<any[]>(`${this.apiUrl}/top-products`).subscribe(res => {
       this.topProducts = res;
+    });
+  }
+
+  // ── ✅ Services summary ───────────────────────────────────────────────────
+  loadServicesSummary(): void {
+    this.http.get<any>(`${this.apiUrl}/services-summary`).subscribe(res => {
+      this.totalServiceRequestsToday = res.totalRequestsToday ?? 0;
+      this.pendingServices = res.pending ?? 0;
+      this.acceptedServices = res.accepted ?? 0;
+      this.rejectedServices = res.rejected ?? 0;
+    });
+  }
+
+  // ── ✅ Top services ───────────────────────────────────────────────────────
+  loadTopServices(): void {
+    this.http.get<any[]>(`${this.apiUrl}/top-services`).subscribe(res => {
+      this.topServices = res;
     });
   }
 }
