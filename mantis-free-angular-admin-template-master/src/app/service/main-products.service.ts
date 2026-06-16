@@ -22,6 +22,7 @@ export class MainProductsService {
   private ProductsSearchlUrl = 'https://meryamtest-001-site1.etempurl.com/api/products/search'
   private ProductsCreateUrl = 'https://meryamtest-001-site1.etempurl.com/api/products/CreateProduct'
   private getProductUrl = 'https://meryamtest-001-site1.etempurl.com/api/products/GetProduct'
+  //private UpdateProductUrl ='https://localhost:44343/api/products/UpdateProduct'
   private UpdateProductUrl ='https://meryamtest-001-site1.etempurl.com/api/products/UpdateProduct'
   private admainUrl = 'https://meryamtest-001-site1.etempurl.com/api/Admin/listAdmins '
   private DeleteUrl ='https://meryamtest-001-site1.etempurl.com/api/Products/Delete'

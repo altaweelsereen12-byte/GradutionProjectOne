@@ -219,6 +219,7 @@ export class ManageProductComponent implements OnInit {
 
     // Variants
     this.product.variants.forEach((variant, vIndex) => {
+      formData.append(`variants[${vIndex}].id`, variant.id?.toString());
       formData.append(`variants[${vIndex}].price`, variant.price?.toString());
       formData.append(`variants[${vIndex}].quantity`, variant.quantity?.toString());
       if (variant.sku) formData.append(`variants[${vIndex}].sku`, variant?.sku);
@@ -255,8 +256,7 @@ export class ManageProductComponent implements OnInit {
             this.toastr.error('Failed to update product ❌');
 
           }
-          this.toastr.success('Product updated successfully ✔️');
-          console.log(res);
+        
         },
         error: (err) => {
           this.isLoadingSearch = false;
