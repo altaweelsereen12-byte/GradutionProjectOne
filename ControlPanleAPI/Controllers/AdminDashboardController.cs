@@ -11,61 +11,49 @@ using TopProductDto = GraduationProjectDomain.Dtos.WebDto.TopProductDto;
 
 namespace ControlPanleAPI.Controllers
 {
-
-
-
     [Route("api/admin/dashboard")]
     [ApiController]
     public class AdminDashboardController : ControllerBase
     {
         private readonly IRepository<Order> _orderRepository;
-        private readonly IRepository<OrderItem> _OrderItemRepository;
+        private readonly IRepository<OrderItem> _orderItemRepository;
         private readonly IRepository<Product> _productRepository;
         private readonly IRepository<User> _userRepository;
-        private readonly IRepository<Admin> _AdminRepository;
-        private readonly IRepository<ProductVariant> _ProductVariantRepository;
+        private readonly IRepository<Admin> _adminRepository;
+        private readonly IRepository<ProductVariant> _productVariantRepository;
 
         public AdminDashboardController(
             IRepository<Order> orderRepository,
             IRepository<Product> productRepository,
             IRepository<User> userRepository,
-            IRepository<Admin> AdminRepository,
+            IRepository<Admin> adminRepository,
             IRepository<OrderItem> orderItemRepository,
             IRepository<ProductVariant> productVariantRepository)
         {
             _orderRepository = orderRepository;
             _productRepository = productRepository;
             _userRepository = userRepository;
-            _AdminRepository = AdminRepository;
-            _OrderItemRepository = orderItemRepository;
-            _ProductVariantRepository = productVariantRepository;
+            _adminRepository = adminRepository;
+            _orderItemRepository = orderItemRepository;
+            _productVariantRepository = productVariantRepository;
         }
 
-        // 1️⃣ Orders summary today
+        // ─── 1. Orders summary for today ────────────────────────────────────────
         [HttpGet("orders-summary")]
         public async Task<IActionResult> GetOrdersSummary()
         {
-            var today = DateTime.Now.Date;
+            var today = DateTime.UtcNow.Date;   // consistent UTC
 
-            var totalOrdersToday = await _orderRepository.Query()
-                .Where(o => o.CreatedAt.Date == today)
-                .CountAsync();
+            var orders = _orderRepository.Query();
 
-            var pending = await _orderRepository.Query()
-                .Where(o => o.CreatedAt.Date == today && o.Status == 1)
-                .CountAsync();
-            var processing = await _orderRepository.Query()
-                .Where(o => o.CreatedAt.Date == today && o.Status == 2)
-                .CountAsync();
-            var shipped = await _orderRepository.Query()
-                .Where(o => o.CreatedAt.Date == today && o.Status == 3)
-                .CountAsync();
-            var delivered = await _orderRepository.Query()
-                .Where(o => o.CreatedAt.Date <= today && o.Status == 4)
-                .CountAsync();
-            var canceled = await _orderRepository.Query()
-                .Where(o => o.CreatedAt.Date == today && o.Status == 5)
-                .CountAsync();
+            var totalOrdersToday = await orders.CountAsync(o => o.CreatedAt.Date == today);
+            var pending = await orders.CountAsync(o => o.CreatedAt.Date == today && o.Status == 1);
+            var processing = await orders.CountAsync(o => o.CreatedAt.Date == today && o.Status == 2);
+            var shipped = await orders.CountAsync(o => o.CreatedAt.Date == today && o.Status == 3);
+            // Delivered: all time (status == 4), not just today — intentional
+            var delivered = await orders.CountAsync(o => o.Status == 4);
+            // FIX: was "canceled" (one l) — now "cancelled" to match Angular binding
+            var cancelled = await orders.CountAsync(o => o.CreatedAt.Date == today && o.Status == 5);
 
             return Ok(new
             {
@@ -74,18 +62,16 @@ namespace ControlPanleAPI.Controllers
                 processing,
                 shipped,
                 delivered,
-                canceled
+                cancelled   // ← was "canceled"
             });
         }
 
-        
-
-        // 3️⃣ Monthly sales chart
+        // ─── 2. Monthly sales chart ──────────────────────────────────────────────
         [HttpGet("monthly-sales")]
         public async Task<IActionResult> GetMonthlySales()
         {
             var now = DateTime.UtcNow;
-            var startOfMonth = new DateTime(now.Year, now.Month, 1);
+            var startOfMonth = new DateTime(now.Year, now.Month, 1, 0, 0, 0, DateTimeKind.Utc);
             var endOfMonth = startOfMonth.AddMonths(1).AddDays(-1);
 
             var sales = await _orderRepository.Query()
@@ -96,12 +82,13 @@ namespace ControlPanleAPI.Controllers
                     day = g.Key,
                     totalSales = g.Sum(o => o.TotalAmount)
                 })
+                .OrderBy(x => x.day)   // FIX: sort by day so chart renders in order
                 .ToListAsync();
 
             return Ok(sales);
         }
 
-        // 4️⃣ Most ordered products
+        // ─── 3. Top 10 ordered products (admin dashboard list) ──────────────────
         [HttpGet("top-products")]
         public async Task<IActionResult> GetTopProducts()
         {
@@ -121,11 +108,12 @@ namespace ControlPanleAPI.Controllers
             return Ok(products);
         }
 
+        // ─── 4. Top 3 products for the storefront (with full variant details) ───
         [HttpGet("topProducts")]
         public async Task<IActionResult> GetTopProductsUser()
         {
             var topProductsQuery =
-                from oi in _OrderItemRepository.Query()                
+                from oi in _orderItemRepository.Query()
                 group oi by oi.ProductVariantId into g
                 orderby g.Sum(x => x.Quantity) descending
                 select new
@@ -135,19 +123,17 @@ namespace ControlPanleAPI.Controllers
                 };
 
             var products = await (
-                from pv in _ProductVariantRepository.Query()
-                join tp in topProductsQuery.Take(3)
-                    on pv.Id equals tp.ProductVariantId
+                from pv in _productVariantRepository.Query()
+                join tp in topProductsQuery.Take(3) on pv.Id equals tp.ProductVariantId
                 select new TopProductDto
                 {
                     ProductId = pv.Id,
                     ProductName = pv.Product.Name,
                     TotalOrdered = tp.TotalOrdered,
-
                     ProductVariant = new ProductVariantDto
                     {
-                        Id=pv.Id,
-                        Price=pv.Price,
+                        Id = pv.Id,
+                        Price = pv.Price,
                         Product = new ProductDto
                         {
                             Id = pv.Product.Id,
@@ -159,7 +145,6 @@ namespace ControlPanleAPI.Controllers
                                     Id = img.Id,
                                     ImageUrl = img.ImageUrl
                                 }).ToList(),
-
                             SubProduct = new SubProductDto
                             {
                                 Id = pv.Product.SubProduct.Id,
@@ -170,7 +155,6 @@ namespace ControlPanleAPI.Controllers
                                 }
                             }
                         },
-
                         VariantOptions = pv.VariantOptions.Select(vo => new VariantOptionsDto
                         {
                             Id = vo.Id,
@@ -191,19 +175,17 @@ namespace ControlPanleAPI.Controllers
             return Ok(products);
         }
 
-
+        // ─── 5. Users & admins summary ──────────────────────────────────────────
         [HttpGet("users-summary")]
         public async Task<IActionResult> GetTodaySummary()
         {
             var today = DateTime.UtcNow.Date;
 
             var usersTodayTask = _userRepository.Query()
-                .Where(u => u.CreatedDate.Date == today)
-                .CountAsync();
+                                    .CountAsync(u => u.CreatedDate.Date == today);
 
-            var adminsCountTask = _AdminRepository.Query()
-                .Where(u => u.RoleId == (int)RoleEnum.ProductOwner)
-                .CountAsync();
+            var adminsCountTask = _adminRepository.Query()
+                                    .CountAsync(u => u.RoleId == (int)RoleEnum.ProductOwner);
 
             await Task.WhenAll(usersTodayTask, adminsCountTask);
 
@@ -213,12 +195,5 @@ namespace ControlPanleAPI.Controllers
                 adminsCount = adminsCountTask.Result
             });
         }
-
-     
     }
-
-
 }
-
-
-
