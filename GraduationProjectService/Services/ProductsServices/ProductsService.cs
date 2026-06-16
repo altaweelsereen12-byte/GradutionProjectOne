@@ -450,7 +450,7 @@ namespace GraduationProjectService.Services.ProductsServices
 
         public async Task<Product> UpdateProductAsync(ProductCreateDto dto)
         {
-            var product = await _ProductRepository.Query(true) // tracking = true
+            var product = await _ProductRepository.Query(true)
                 .FirstOrDefaultAsync(x => x.Id == dto.Id);
 
             if (product == null)
@@ -480,7 +480,7 @@ namespace GraduationProjectService.Services.ProductsServices
 
                     _ProductImagesRepository.Add(new ProductImage
                     {
-                        Product = product, // 🔥 Navigation property
+                        Product = product,
                         ImageUrl = Convert.ToBase64String(ms.ToArray()),
                         CreatedAt = DateTime.Now
                     });
@@ -502,13 +502,14 @@ namespace GraduationProjectService.Services.ProductsServices
                 var oldOptions = _ProductOptionValueRepository.Query()
                     .Where(pv => pv.ProductId == product.Id)
                     .ToList();
+
                 _ProductOptionValueRepository.Delete(oldOptions);
 
                 foreach (var valId in existingOptionValues)
                 {
                     _ProductOptionValueRepository.Add(new ProductOptionValue
                     {
-                        Product = product, // 🔥 Navigation property
+                        Product = product,
                         OptionValueId = valId
                     });
                 }
@@ -520,20 +521,23 @@ namespace GraduationProjectService.Services.ProductsServices
                 foreach (var v in dto.Variants)
                 {
                     ProductVariant variant = null;
+                    bool isNew = false;
 
-                    if (v.Id > 0)
+                    if (v.Id.HasValue && v.Id > 0)
                     {
                         variant = await _ProductVariantsRepository.Query(true)
                             .FirstOrDefaultAsync(x => x.Id == v.Id.Value);
-                        if (variant == null) throw new Exception($"Variant not found: {v.Id}");
+
+                        if (variant == null)
+                            throw new Exception($"Variant not found: {v.Id}");
                     }
                     else
                     {
                         variant = new ProductVariant
                         {
-                            Product = product // 🔥 Navigation property
+                            Product = product
                         };
-                        _ProductVariantsRepository.Add(variant);
+                        isNew = true;
                     }
 
                     // تحقق من SKU uniqueness
@@ -541,7 +545,9 @@ namespace GraduationProjectService.Services.ProductsServices
                     {
                         var exists = await _ProductVariantsRepository
                             .Any(x => x.SKU == v.SKU && x.Id != variant.Id);
-                        if (exists) throw new Exception($"SKU already exists: {v.SKU}");
+
+                        if (exists)
+                            throw new Exception($"SKU already exists: {v.SKU}");
                     }
 
                     variant.SKU = v.SKU;
@@ -550,7 +556,11 @@ namespace GraduationProjectService.Services.ProductsServices
                     variant.Barcode = v.Barcode;
                     variant.ImageUrl = v.ImageUrl;
 
-                    _ProductVariantsRepository.Update(variant);
+                    // ✅ Add or Update based on whether the variant is new
+                    if (isNew)
+                        _ProductVariantsRepository.Add(variant);
+                    else
+                        _ProductVariantsRepository.Update(variant);
 
                     // تحديث VariantOptions
                     if (v.OptionValueIds?.Any() == true)
@@ -563,17 +573,21 @@ namespace GraduationProjectService.Services.ProductsServices
                         if (vals.Count != v.OptionValueIds.Length)
                             throw new Exception("Invalid option value id in variant");
 
-                        var oldVariantOptions = _VariantOptionRepository.Query()
-                            .Where(vo => vo.VariantId == variant.Id)
-                            .ToList();
+                        // ✅ Only delete old VariantOptions if the variant already exists in DB
+                        if (!isNew)
+                        {
+                            var oldVariantOptions = _VariantOptionRepository.Query()
+                                .Where(vo => vo.VariantId == variant.Id)
+                                .ToList();
 
-                        _VariantOptionRepository.Delete(oldVariantOptions);
+                            _VariantOptionRepository.Delete(oldVariantOptions);
+                        }
 
                         foreach (var valId in vals)
                         {
                             _VariantOptionRepository.Add(new VariantOption
                             {
-                                Variant = variant, // 🔥 Navigation property
+                                Variant = variant,
                                 OptionValueId = valId
                             });
                         }

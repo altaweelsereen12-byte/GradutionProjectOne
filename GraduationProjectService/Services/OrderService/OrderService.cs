@@ -247,17 +247,22 @@ namespace GraduationProjectService.Services.OrderService
                     .Where(i => i.ProductVariantId != null)
                     .Select(i => i.ProductVariantId!.Value)
                     .ToList();
-
-                var variants = await _ProductVariantRepository.Query()
-                    .Where(v => variantIds.Contains(v.Id))
-                    .ToListAsync();
-
-                foreach (var item in order.OrderItems)
+                if (variantIds != null && variantIds.Count > 0)
                 {
-                    var variant = variants.First(v => v.Id == item.ProductVariantId);
-                    variant.Quantity += item.Quantity;
+                    var variants = await _ProductVariantRepository.Query()
+                        .Where(v => variantIds.Contains(v.Id))
+                        .ToListAsync();
 
-                    _ProductVariantRepository.Update(variant);
+                    foreach (var item in order.OrderItems)
+                    {
+                        if (item.ProductVariantId.HasValue)
+                        {
+                            var variant = variants?.First(v => v.Id == item.ProductVariantId);
+                            variant.Quantity += item.Quantity;
+
+                            _ProductVariantRepository.Update(variant);
+                        }
+                    }
                 }
             }
             if (order.OrderItems.
