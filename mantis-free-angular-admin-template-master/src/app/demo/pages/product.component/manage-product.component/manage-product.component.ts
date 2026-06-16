@@ -244,7 +244,7 @@ export class ManageProductComponent implements OnInit {
       // تعديل المنتج
       this.ProductsService.UpdateProduct(formData).subscribe({
         next: (res) => {
-          if (res && res.id) {
+          if (res && res.productId) {
             this.isLoadingSearch = false;
 
             this.toastr.success('Product updated successfully ✔️');
