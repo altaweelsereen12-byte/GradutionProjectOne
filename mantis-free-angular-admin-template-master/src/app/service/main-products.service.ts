@@ -19,7 +19,7 @@ export class MainProductsService {
   private OptionListlUrl ='https://meryamtest-001-site1.etempurl.com/api/Products/option'
   private subProductlUrl ='https://meryamtest-001-site1.etempurl.com/api/Products/getsubProducts/'
   private OptionValuesListlUrl ='https://meryamtest-001-site1.etempurl.com/api/Products/optionValues'
-  private ProductsSearchlUrl = 'https://localhost:44343/api/products/search'
+  private ProductsSearchlUrl = 'https://meryamtest-001-site1.etempurl.com/api/products/search'
   //private ProductsSearchlUrl = 'https://meryamtest-001-site1.etempurl.com/api/products/search'
   private ProductsCreateUrl = 'https://meryamtest-001-site1.etempurl.com/api/products/CreateProduct'
   private getProductUrl = 'https://meryamtest-001-site1.etempurl.com/api/products/GetProduct'
