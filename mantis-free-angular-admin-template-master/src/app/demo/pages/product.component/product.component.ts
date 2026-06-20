@@ -155,7 +155,8 @@ export class ProductComponent {
 
 
   nextPage() {
-    if (this.page < this.totalPages) {
+    debugger
+    if (this.page < this.resultProduct.totalPages) {
       this.filters.page++;
       this.searchProducts();
     }

@@ -132,7 +132,7 @@
       <div class="pagination" *ngIf="resultProduct.totalPages > 1">
         <button (click)="prevPage()" [disabled]="page === 1">Previous</button>
         <span>Page {{ page }} of {{ resultProduct.totalPages }}</span>
-        <button (click)="nextPage()" [disabled]="page === totalPages">Next</button>
+        <button (click)="nextPage()" [disabled]="page === resultProduct.totalPages">Next</button>
       </div>
 
     </app-card>
