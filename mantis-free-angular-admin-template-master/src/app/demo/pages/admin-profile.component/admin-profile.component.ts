@@ -58,7 +58,7 @@ export class AdminProfileComponent {
       error: () => {
         this.isLoadingSearch = false;
 
-      this.showErrorAlert('فشل تحميل بيانات الإدمن');
+      this.showErrorAlert('faild, please try again later');
       this.isLoading = false;
     }
   });
@@ -86,12 +86,12 @@ export class AdminProfileComponent {
     // 🔥 **استدعاء API**
     this.adminService.updateAdmin(adminId, this.currentAdminInput).subscribe({
       next: () => {
-        this.showSuccessAlert('تم تحديث البيانات بنجاح');
+        this.showSuccessAlert('The data have been updated sucessfully');
         this.closeModal();
         this.isLoading = false;
       },
       error: () => {
-        this.showErrorAlert('فشل تحديث بيانات الإدمن');
+        this.showErrorAlert('faild, please try again later');
         this.isLoading = false;
       }
     });
@@ -106,19 +106,19 @@ export class AdminProfileComponent {
 
   private showSuccessAlert(message: string) {
     Swal.fire({
-      title: 'نجاح!',
+      title: 'success!',
       text: message,
       icon: 'success',
-      confirmButtonText: 'موافق'
+      confirmButtonText: 'confirm'
     });
   }
 
   private showErrorAlert(message: string) {
     Swal.fire({
-      title: 'خطأ!',
+      title: 'Fail!',
       text: message,
       icon: 'error',
-      confirmButtonText: 'موافق'
+      confirmButtonText: 'confirm'
     });
   }
 }

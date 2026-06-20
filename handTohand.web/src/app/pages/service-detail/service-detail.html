@@ -170,9 +170,9 @@
           <div class="c-meta">
             <span class="c-name">{{ comment.userName }}</span>
             <span class="c-date">{{ comment.createdAt | date:'dd MMM yyyy' }}</span>
-            @if (isOwner(comment.userId)) {
+            <!--@if (isOwner(comment.userId)) {
             <button class="btn-del" (click)="deleteComment(comment.id)">Delete</button>
-            }
+            }-->
           </div>
 
           <p class="c-text">{{ comment.content }}</p>

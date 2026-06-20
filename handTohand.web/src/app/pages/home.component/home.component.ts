@@ -203,10 +203,17 @@ export class HomeComponent implements AfterViewInit {
   logout() {
     localStorage.removeItem(this.tokenKey);
     this.favoritesService.clearFavorites();
+    this.reloadComponent()
 
   }
 
 
+  reloadComponent(): void {
+    const currentUrl = this.router.url;
+    this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
+      this.router.navigate([currentUrl]);
+    });
+  }
   verificationcode() {
     this.isLoadingSearch = true;
 

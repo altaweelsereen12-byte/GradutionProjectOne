@@ -66,7 +66,7 @@ public class RatingsController : ControllerBase
     public async Task<IActionResult> Upsert(UpsertRatingDto dto)
     {
         if (dto.Stars < 1 || dto.Stars > 5)
-            return BadRequest("التقييم يجب أن يكون بين 1 و 5");
+            return BadRequest("the rate should be btween 1 -5");
 
         var existing = await _ratingRepository.Query()
             .FirstOrDefaultAsync(r =>
