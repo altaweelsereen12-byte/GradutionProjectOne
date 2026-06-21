@@ -149,6 +149,8 @@ export class ProductComponent {
   prevPage() {
     if (this.page > 1) {
       this.filters.page--;
+      this.page = this.filters.page;
+
       this.searchProducts();
     }
   }
@@ -158,6 +160,7 @@ export class ProductComponent {
     debugger
     if (this.page < this.resultProduct.totalPages) {
       this.filters.page++;
+      this.page = this.filters.page;
       this.searchProducts();
     }
   }
