@@ -29,12 +29,12 @@
               <td>
                 <span class="badge"
                       [ngClass]="{
-                        'bg-warning': order.status === 1,
+                        'bg-warning': order.status === 1|| order.status === 6,
                         'bg-dark': order.status === 2,
                         'bg-info': order.status === 3,
                         'bg-primary': order.status === 4,
                         'bg-danger': order.status === 5
-                        'bg-warning': order.status === 6
+                      
                       }">
                   {{ getStatusText(order.status) }}
                 </span>
