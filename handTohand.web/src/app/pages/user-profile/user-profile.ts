@@ -122,7 +122,7 @@ export class UserProfile {
       case 3: return 'Shipped';
       case 4: return 'Delivered';
       case 5: return 'Cancelled';
-      default: return 'Unknown';
+      default: return 'Pending';
     }
   }
   openItemsModal(orderId: number,order:any) {

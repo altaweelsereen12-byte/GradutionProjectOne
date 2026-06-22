@@ -120,14 +120,14 @@ namespace ControlPanleAPI.Controllers
             if (order.Status == (int)OrderStatus.Cancelled || order.Status == (int)OrderStatus.Delivered)
                 return BadRequest(new { message = "Cannot change status of a completed/cancelled order." });
             if (serviceId.HasValue) {
-                var service = _orderItemRepo.Query().Where(x => x.ServiceOfferingId == serviceId).FirstOrDefault();
+                var service = _orderItemRepo.Query().Where(x => x.ServiceOfferingId == serviceId&& x.OrderId==order.Id).FirstOrDefault();
                
                 if (service == null) return NotFound(); 
 
                 if(service.ServiceStatus.HasValue && ( service.ServiceStatus.Value == (int)OrderStatus.Delivered||service.ServiceStatus== (int)OrderStatus.Cancelled))
                     return BadRequest(new { message = "Cannot change status of a completed/cancelled service." });
 
-                if(dto.Status==(int)OrderStatus.Delivered)
+                if(dto.Status==(int)OrderStatus.Delivered && order.Status== (int)OrderStatus.ProductDeliveredWaitingServiceDone)
                     order.Status = (int)OrderStatus.Delivered;
 
                 service.ServiceStatus = dto.Status;
